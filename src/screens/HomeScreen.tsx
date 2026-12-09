@@ -119,6 +119,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
     tools: [
       { emoji: '👨‍👩‍👧', title: 'Familjens krisplan', text: 'Mötesplats, telefonnummer och vem som hämtar barnen', route: 'Family Plan' },
       { emoji: '🎒', title: 'Hemberedskap', text: 'Checklista, kalkylator, strömavbrott, långvarig kris, larm och skyddsrum', route: 'Home Preparedness' },
+      { emoji: '🚰', title: 'Vatten i kris', text: 'Närmaste tappställe, vattenkiosk och nödvattenstation – med karta och vägbeskrivning', route: 'Water Crisis' },
       { emoji: '🔥', title: 'Brand i hemmet', text: 'Rädda, varna, larma, släck – och en plan för att ta sig ut', route: 'Home Fire' },
       { emoji: '🚗', title: 'Bilen på vintern', text: 'Packa bilen, få stopp eller bli stående länge i kyla', route: 'Winter Car' },
       { emoji: '⛈️', title: 'Väder och natur', text: 'Storm, översvämning, skogsbrand, värmebölja och snöoväder', route: 'Natural Hazards' },
