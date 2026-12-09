@@ -73,6 +73,8 @@ export const MODULE_TIER: Record<Route, Tier> = {
   'Right Of Access': 'free',
   Lost: 'free',
   Scams: 'free',
+  'Water Crisis': 'free',
+  'Water Site': 'free',
   'Domestic Violence': 'free',
   // Delvis spärrade inne i skärmen (se FEATURE_TIER):
   'Self-Help Exercises': 'free',
@@ -125,6 +127,9 @@ export const ALWAYS_FREE: Route[] = [
   'Lost',
   // Våld i nära relationer: alltid gratis och utan inloggning (REDO_PLAN.md modul 40).
   'Domestic Violence',
+  // Vatten i kris: var man hittar vatten vid en störning ska alltid gå att nå (beslut 2026-12-09).
+  'Water Crisis',
+  'Water Site',
 ];
 
 /** Skärmar som kräver en nivå men spärras inne i skärmen, så att stödlinjerna alltid syns. */

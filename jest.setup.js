@@ -146,6 +146,7 @@ jest.mock('@maplibre/maplibre-react-native', () => {
     RasterDEMSource: passthrough('RasterDEMSource'),
     Layer: passthrough('Layer'),
     NativeUserLocation: passthrough('NativeUserLocation'),
+    Marker: passthrough('Marker'),
     LocationManager: { requestPermissions: jest.fn(() => Promise.resolve(true)), getCurrentPosition: jest.fn(() => Promise.resolve(undefined)) },
     useCurrentPosition: jest.fn(() => ({
       coords: { latitude: 63.2, longitude: 12.6, accuracy: 6, altitude: 900, altitudeAccuracy: null, heading: 47, speed: 1.2 },

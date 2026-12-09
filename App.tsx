@@ -54,6 +54,8 @@ import IceSafetyScreen from './src/screens/IceSafetyScreen';
 import RightOfAccessScreen from './src/screens/RightOfAccessScreen';
 import LostScreen from './src/screens/LostScreen';
 import ScamsScreen from './src/screens/ScamsScreen';
+import WaterCrisisScreen from './src/screens/WaterCrisisScreen';
+import WaterSiteScreen from './src/screens/WaterSiteScreen';
 import DomesticViolenceScreen from './src/screens/DomesticViolenceScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
 import MentalHealthScreen from './src/screens/MentalHealthScreen';
@@ -200,6 +202,8 @@ function RootNavigator() {
             <Stack.Screen name="Walk Safe" component={WalkSafeScreen} options={{ title: 'Håll mig i handen' }} />
             <Stack.Screen name="Winter Car" component={WinterCarScreen} options={{ title: 'Bilen på vintern' }} />
             <Stack.Screen name="Home Preparedness" component={HomePreparednessScreen} options={{ title: 'Hemberedskap' }} />
+            <Stack.Screen name="Water Crisis" component={WaterCrisisScreen} options={{ title: 'Vatten i kris' }} />
+            <Stack.Screen name="Water Site" component={WaterSiteScreen} options={{ title: 'Vattenplats' }} />
             <Stack.Screen name="Crisis Management" component={CrisisManagementScreen} options={{ title: 'Krishantering' }} />
             <Stack.Screen name="Work Safety" component={WorkSafety} options={{ title: 'Före och efter arbetet' }} />
             <Stack.Screen name="Whistleblower" component={Whistleblower} options={{ title: 'Visselblåsning' }} />

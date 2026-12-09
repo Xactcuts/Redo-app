@@ -24,6 +24,8 @@ export const SHARP_SCREENS: Partial<Record<Route, keyof Colors>> = {
   'Source Criticism': 'accent',
   Scams: 'accent',
   Volunteering: 'accent',
+  'Water Crisis': 'accent',
+  'Water Site': 'accent',
   'Mountain Safety': 'success',
   'Sea Rescue': 'success',
   'Trail Map': 'success',

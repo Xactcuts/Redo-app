@@ -55,6 +55,10 @@ export type RootStackParamList = {
   'Walk Safe': undefined;
   'Winter Car': { tab?: 'kit' | 'event' | 'before' | 'ev' } | undefined;
   'Home Preparedness': { tab?: 'list' | 'calc' | 'power' | 'long' | 'war' } | undefined;
+  /** Vatten i kris: startsida med lista eller karta. */
+  'Water Crisis': { tab?: 'list' | 'map' } | undefined;
+  /** En vattenplats, `id` i vattenplatser.json. */
+  'Water Site': { id: string };
   'Work Safety': { tab?: 'before' | 'after' | 'tools' } | undefined;
   'Crisis Management': { role?: 'fellow' | 'colleague' | 'manager' } | undefined;
   Settings: undefined;

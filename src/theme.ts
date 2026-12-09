@@ -146,6 +146,20 @@ export const brand = { shield: '#0E5E66', letter: '#F2B544' };
  */
 export const signal = { red: '#C62828', blue: '#1F5FA8', amber: '#8A5A00', green: '#1E7A4C', onSignal: '#FFFFFF' };
 
+/**
+ * Markörer i Vatten i kris, samma i båda teman (kartan är alltid ljus). Vit bokstav i varje markör,
+ * minst 4,5:1. Rött används inte – det är bara för SOS och larm.
+ */
+export const waterMarker = {
+  tappstalle: signal.green,
+  vattenkiosk: signal.blue,
+  nodvattenstation: signal.amber,
+  trygghetspunkt: '#5B3C88',
+  onMarker: '#FFFFFF',
+  /** Användarens position. */
+  me: '#14180F',
+};
+
 /** Blandar två färger: amount = 0 ger a, 1 ger b. */
 export function mix(a: string, b: string, amount: number) {
   const ch = (h: string, i: number) => parseInt(h.slice(i, i + 2), 16);
