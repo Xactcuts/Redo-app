@@ -1,0 +1,1457 @@
+{
+  "kalla": "SCB, Län och kommuner 2026 i kodnummerordning (scb.se)",
+  "kontrollerad": "2026-12-09",
+  "anmarkning": "webbplats är bara ifylld där adressen är kontrollerad (samma domän som kommunens källa i vattenplatser.json). Övriga är null med flit.",
+  "kommuner": [
+    {
+      "kod": "0114",
+      "namn": "Upplands Väsby",
+      "webbplats": null
+    },
+    {
+      "kod": "0115",
+      "namn": "Vallentuna",
+      "webbplats": null
+    },
+    {
+      "kod": "0117",
+      "namn": "Österåker",
+      "webbplats": null
+    },
+    {
+      "kod": "0120",
+      "namn": "Värmdö",
+      "webbplats": null
+    },
+    {
+      "kod": "0123",
+      "namn": "Järfälla",
+      "webbplats": null
+    },
+    {
+      "kod": "0125",
+      "namn": "Ekerö",
+      "webbplats": null
+    },
+    {
+      "kod": "0126",
+      "namn": "Huddinge",
+      "webbplats": null
+    },
+    {
+      "kod": "0127",
+      "namn": "Botkyrka",
+      "webbplats": null
+    },
+    {
+      "kod": "0128",
+      "namn": "Salem",
+      "webbplats": null
+    },
+    {
+      "kod": "0136",
+      "namn": "Haninge",
+      "webbplats": null
+    },
+    {
+      "kod": "0138",
+      "namn": "Tyresö",
+      "webbplats": null
+    },
+    {
+      "kod": "0139",
+      "namn": "Upplands-Bro",
+      "webbplats": null
+    },
+    {
+      "kod": "0140",
+      "namn": "Nykvarn",
+      "webbplats": null
+    },
+    {
+      "kod": "0160",
+      "namn": "Täby",
+      "webbplats": null
+    },
+    {
+      "kod": "0162",
+      "namn": "Danderyd",
+      "webbplats": null
+    },
+    {
+      "kod": "0163",
+      "namn": "Sollentuna",
+      "webbplats": null
+    },
+    {
+      "kod": "0180",
+      "namn": "Stockholm",
+      "webbplats": null
+    },
+    {
+      "kod": "0181",
+      "namn": "Södertälje",
+      "webbplats": null
+    },
+    {
+      "kod": "0182",
+      "namn": "Nacka",
+      "webbplats": null
+    },
+    {
+      "kod": "0183",
+      "namn": "Sundbyberg",
+      "webbplats": null
+    },
+    {
+      "kod": "0184",
+      "namn": "Solna",
+      "webbplats": null
+    },
+    {
+      "kod": "0186",
+      "namn": "Lidingö",
+      "webbplats": null
+    },
+    {
+      "kod": "0187",
+      "namn": "Vaxholm",
+      "webbplats": null
+    },
+    {
+      "kod": "0188",
+      "namn": "Norrtälje",
+      "webbplats": null
+    },
+    {
+      "kod": "0191",
+      "namn": "Sigtuna",
+      "webbplats": null
+    },
+    {
+      "kod": "0192",
+      "namn": "Nynäshamn",
+      "webbplats": null
+    },
+    {
+      "kod": "0305",
+      "namn": "Håbo",
+      "webbplats": null
+    },
+    {
+      "kod": "0319",
+      "namn": "Älvkarleby",
+      "webbplats": null
+    },
+    {
+      "kod": "0330",
+      "namn": "Knivsta",
+      "webbplats": null
+    },
+    {
+      "kod": "0331",
+      "namn": "Heby",
+      "webbplats": null
+    },
+    {
+      "kod": "0360",
+      "namn": "Tierp",
+      "webbplats": null
+    },
+    {
+      "kod": "0380",
+      "namn": "Uppsala",
+      "webbplats": null
+    },
+    {
+      "kod": "0381",
+      "namn": "Enköping",
+      "webbplats": null
+    },
+    {
+      "kod": "0382",
+      "namn": "Östhammar",
+      "webbplats": "https://www.osthammar.se"
+    },
+    {
+      "kod": "0428",
+      "namn": "Vingåker",
+      "webbplats": null
+    },
+    {
+      "kod": "0461",
+      "namn": "Gnesta",
+      "webbplats": null
+    },
+    {
+      "kod": "0480",
+      "namn": "Nyköping",
+      "webbplats": null
+    },
+    {
+      "kod": "0481",
+      "namn": "Oxelösund",
+      "webbplats": null
+    },
+    {
+      "kod": "0482",
+      "namn": "Flen",
+      "webbplats": null
+    },
+    {
+      "kod": "0483",
+      "namn": "Katrineholm",
+      "webbplats": null
+    },
+    {
+      "kod": "0484",
+      "namn": "Eskilstuna",
+      "webbplats": null
+    },
+    {
+      "kod": "0486",
+      "namn": "Strängnäs",
+      "webbplats": null
+    },
+    {
+      "kod": "0488",
+      "namn": "Trosa",
+      "webbplats": null
+    },
+    {
+      "kod": "0509",
+      "namn": "Ödeshög",
+      "webbplats": null
+    },
+    {
+      "kod": "0512",
+      "namn": "Ydre",
+      "webbplats": null
+    },
+    {
+      "kod": "0513",
+      "namn": "Kinda",
+      "webbplats": null
+    },
+    {
+      "kod": "0560",
+      "namn": "Boxholm",
+      "webbplats": null
+    },
+    {
+      "kod": "0561",
+      "namn": "Åtvidaberg",
+      "webbplats": null
+    },
+    {
+      "kod": "0562",
+      "namn": "Finspång",
+      "webbplats": null
+    },
+    {
+      "kod": "0563",
+      "namn": "Valdemarsvik",
+      "webbplats": null
+    },
+    {
+      "kod": "0580",
+      "namn": "Linköping",
+      "webbplats": null
+    },
+    {
+      "kod": "0581",
+      "namn": "Norrköping",
+      "webbplats": null
+    },
+    {
+      "kod": "0582",
+      "namn": "Söderköping",
+      "webbplats": null
+    },
+    {
+      "kod": "0583",
+      "namn": "Motala",
+      "webbplats": null
+    },
+    {
+      "kod": "0584",
+      "namn": "Vadstena",
+      "webbplats": null
+    },
+    {
+      "kod": "0586",
+      "namn": "Mjölby",
+      "webbplats": null
+    },
+    {
+      "kod": "0604",
+      "namn": "Aneby",
+      "webbplats": null
+    },
+    {
+      "kod": "0617",
+      "namn": "Gnosjö",
+      "webbplats": null
+    },
+    {
+      "kod": "0642",
+      "namn": "Mullsjö",
+      "webbplats": null
+    },
+    {
+      "kod": "0643",
+      "namn": "Habo",
+      "webbplats": null
+    },
+    {
+      "kod": "0662",
+      "namn": "Gislaved",
+      "webbplats": null
+    },
+    {
+      "kod": "0665",
+      "namn": "Vaggeryd",
+      "webbplats": null
+    },
+    {
+      "kod": "0680",
+      "namn": "Jönköping",
+      "webbplats": null
+    },
+    {
+      "kod": "0682",
+      "namn": "Nässjö",
+      "webbplats": null
+    },
+    {
+      "kod": "0683",
+      "namn": "Värnamo",
+      "webbplats": null
+    },
+    {
+      "kod": "0684",
+      "namn": "Sävsjö",
+      "webbplats": null
+    },
+    {
+      "kod": "0685",
+      "namn": "Vetlanda",
+      "webbplats": null
+    },
+    {
+      "kod": "0686",
+      "namn": "Eksjö",
+      "webbplats": null
+    },
+    {
+      "kod": "0687",
+      "namn": "Tranås",
+      "webbplats": null
+    },
+    {
+      "kod": "0760",
+      "namn": "Uppvidinge",
+      "webbplats": null
+    },
+    {
+      "kod": "0761",
+      "namn": "Lessebo",
+      "webbplats": null
+    },
+    {
+      "kod": "0763",
+      "namn": "Tingsryd",
+      "webbplats": null
+    },
+    {
+      "kod": "0764",
+      "namn": "Alvesta",
+      "webbplats": null
+    },
+    {
+      "kod": "0765",
+      "namn": "Älmhult",
+      "webbplats": null
+    },
+    {
+      "kod": "0767",
+      "namn": "Markaryd",
+      "webbplats": null
+    },
+    {
+      "kod": "0780",
+      "namn": "Växjö",
+      "webbplats": null
+    },
+    {
+      "kod": "0781",
+      "namn": "Ljungby",
+      "webbplats": null
+    },
+    {
+      "kod": "0821",
+      "namn": "Högsby",
+      "webbplats": null
+    },
+    {
+      "kod": "0834",
+      "namn": "Torsås",
+      "webbplats": null
+    },
+    {
+      "kod": "0840",
+      "namn": "Mörbylånga",
+      "webbplats": null
+    },
+    {
+      "kod": "0860",
+      "namn": "Hultsfred",
+      "webbplats": null
+    },
+    {
+      "kod": "0861",
+      "namn": "Mönsterås",
+      "webbplats": null
+    },
+    {
+      "kod": "0862",
+      "namn": "Emmaboda",
+      "webbplats": null
+    },
+    {
+      "kod": "0880",
+      "namn": "Kalmar",
+      "webbplats": null
+    },
+    {
+      "kod": "0881",
+      "namn": "Nybro",
+      "webbplats": null
+    },
+    {
+      "kod": "0882",
+      "namn": "Oskarshamn",
+      "webbplats": null
+    },
+    {
+      "kod": "0883",
+      "namn": "Västervik",
+      "webbplats": null
+    },
+    {
+      "kod": "0884",
+      "namn": "Vimmerby",
+      "webbplats": null
+    },
+    {
+      "kod": "0885",
+      "namn": "Borgholm",
+      "webbplats": null
+    },
+    {
+      "kod": "0980",
+      "namn": "Gotland",
+      "webbplats": null
+    },
+    {
+      "kod": "1060",
+      "namn": "Olofström",
+      "webbplats": null
+    },
+    {
+      "kod": "1080",
+      "namn": "Karlskrona",
+      "webbplats": null
+    },
+    {
+      "kod": "1081",
+      "namn": "Ronneby",
+      "webbplats": null
+    },
+    {
+      "kod": "1082",
+      "namn": "Karlshamn",
+      "webbplats": "https://www.karlshamn.se"
+    },
+    {
+      "kod": "1083",
+      "namn": "Sölvesborg",
+      "webbplats": null
+    },
+    {
+      "kod": "1214",
+      "namn": "Svalöv",
+      "webbplats": null
+    },
+    {
+      "kod": "1230",
+      "namn": "Staffanstorp",
+      "webbplats": null
+    },
+    {
+      "kod": "1231",
+      "namn": "Burlöv",
+      "webbplats": null
+    },
+    {
+      "kod": "1233",
+      "namn": "Vellinge",
+      "webbplats": null
+    },
+    {
+      "kod": "1256",
+      "namn": "Östra Göinge",
+      "webbplats": null
+    },
+    {
+      "kod": "1257",
+      "namn": "Örkelljunga",
+      "webbplats": null
+    },
+    {
+      "kod": "1260",
+      "namn": "Bjuv",
+      "webbplats": null
+    },
+    {
+      "kod": "1261",
+      "namn": "Kävlinge",
+      "webbplats": null
+    },
+    {
+      "kod": "1262",
+      "namn": "Lomma",
+      "webbplats": null
+    },
+    {
+      "kod": "1263",
+      "namn": "Svedala",
+      "webbplats": null
+    },
+    {
+      "kod": "1264",
+      "namn": "Skurup",
+      "webbplats": null
+    },
+    {
+      "kod": "1265",
+      "namn": "Sjöbo",
+      "webbplats": null
+    },
+    {
+      "kod": "1266",
+      "namn": "Hörby",
+      "webbplats": null
+    },
+    {
+      "kod": "1267",
+      "namn": "Höör",
+      "webbplats": null
+    },
+    {
+      "kod": "1270",
+      "namn": "Tomelilla",
+      "webbplats": null
+    },
+    {
+      "kod": "1272",
+      "namn": "Bromölla",
+      "webbplats": null
+    },
+    {
+      "kod": "1273",
+      "namn": "Osby",
+      "webbplats": null
+    },
+    {
+      "kod": "1275",
+      "namn": "Perstorp",
+      "webbplats": null
+    },
+    {
+      "kod": "1276",
+      "namn": "Klippan",
+      "webbplats": null
+    },
+    {
+      "kod": "1277",
+      "namn": "Åstorp",
+      "webbplats": null
+    },
+    {
+      "kod": "1278",
+      "namn": "Båstad",
+      "webbplats": null
+    },
+    {
+      "kod": "1280",
+      "namn": "Malmö",
+      "webbplats": null
+    },
+    {
+      "kod": "1281",
+      "namn": "Lund",
+      "webbplats": null
+    },
+    {
+      "kod": "1282",
+      "namn": "Landskrona",
+      "webbplats": null
+    },
+    {
+      "kod": "1283",
+      "namn": "Helsingborg",
+      "webbplats": null
+    },
+    {
+      "kod": "1284",
+      "namn": "Höganäs",
+      "webbplats": null
+    },
+    {
+      "kod": "1285",
+      "namn": "Eslöv",
+      "webbplats": null
+    },
+    {
+      "kod": "1286",
+      "namn": "Ystad",
+      "webbplats": null
+    },
+    {
+      "kod": "1287",
+      "namn": "Trelleborg",
+      "webbplats": null
+    },
+    {
+      "kod": "1290",
+      "namn": "Kristianstad",
+      "webbplats": null
+    },
+    {
+      "kod": "1291",
+      "namn": "Simrishamn",
+      "webbplats": null
+    },
+    {
+      "kod": "1292",
+      "namn": "Ängelholm",
+      "webbplats": null
+    },
+    {
+      "kod": "1293",
+      "namn": "Hässleholm",
+      "webbplats": null
+    },
+    {
+      "kod": "1315",
+      "namn": "Hylte",
+      "webbplats": null
+    },
+    {
+      "kod": "1380",
+      "namn": "Halmstad",
+      "webbplats": null
+    },
+    {
+      "kod": "1381",
+      "namn": "Laholm",
+      "webbplats": null
+    },
+    {
+      "kod": "1382",
+      "namn": "Falkenberg",
+      "webbplats": null
+    },
+    {
+      "kod": "1383",
+      "namn": "Varberg",
+      "webbplats": null
+    },
+    {
+      "kod": "1384",
+      "namn": "Kungsbacka",
+      "webbplats": null
+    },
+    {
+      "kod": "1401",
+      "namn": "Härryda",
+      "webbplats": null
+    },
+    {
+      "kod": "1402",
+      "namn": "Partille",
+      "webbplats": null
+    },
+    {
+      "kod": "1407",
+      "namn": "Öckerö",
+      "webbplats": null
+    },
+    {
+      "kod": "1415",
+      "namn": "Stenungsund",
+      "webbplats": "https://www.stenungsund.se"
+    },
+    {
+      "kod": "1419",
+      "namn": "Tjörn",
+      "webbplats": null
+    },
+    {
+      "kod": "1421",
+      "namn": "Orust",
+      "webbplats": null
+    },
+    {
+      "kod": "1427",
+      "namn": "Sotenäs",
+      "webbplats": null
+    },
+    {
+      "kod": "1430",
+      "namn": "Munkedal",
+      "webbplats": null
+    },
+    {
+      "kod": "1435",
+      "namn": "Tanum",
+      "webbplats": null
+    },
+    {
+      "kod": "1438",
+      "namn": "Dals-Ed",
+      "webbplats": null
+    },
+    {
+      "kod": "1439",
+      "namn": "Färgelanda",
+      "webbplats": null
+    },
+    {
+      "kod": "1440",
+      "namn": "Ale",
+      "webbplats": null
+    },
+    {
+      "kod": "1441",
+      "namn": "Lerum",
+      "webbplats": null
+    },
+    {
+      "kod": "1442",
+      "namn": "Vårgårda",
+      "webbplats": null
+    },
+    {
+      "kod": "1443",
+      "namn": "Bollebygd",
+      "webbplats": null
+    },
+    {
+      "kod": "1444",
+      "namn": "Grästorp",
+      "webbplats": null
+    },
+    {
+      "kod": "1445",
+      "namn": "Essunga",
+      "webbplats": null
+    },
+    {
+      "kod": "1446",
+      "namn": "Karlsborg",
+      "webbplats": null
+    },
+    {
+      "kod": "1447",
+      "namn": "Gullspång",
+      "webbplats": null
+    },
+    {
+      "kod": "1452",
+      "namn": "Tranemo",
+      "webbplats": null
+    },
+    {
+      "kod": "1460",
+      "namn": "Bengtsfors",
+      "webbplats": null
+    },
+    {
+      "kod": "1461",
+      "namn": "Mellerud",
+      "webbplats": null
+    },
+    {
+      "kod": "1462",
+      "namn": "Lilla Edet",
+      "webbplats": null
+    },
+    {
+      "kod": "1463",
+      "namn": "Mark",
+      "webbplats": null
+    },
+    {
+      "kod": "1465",
+      "namn": "Svenljunga",
+      "webbplats": null
+    },
+    {
+      "kod": "1466",
+      "namn": "Herrljunga",
+      "webbplats": null
+    },
+    {
+      "kod": "1470",
+      "namn": "Vara",
+      "webbplats": null
+    },
+    {
+      "kod": "1471",
+      "namn": "Götene",
+      "webbplats": null
+    },
+    {
+      "kod": "1472",
+      "namn": "Tibro",
+      "webbplats": null
+    },
+    {
+      "kod": "1473",
+      "namn": "Töreboda",
+      "webbplats": null
+    },
+    {
+      "kod": "1480",
+      "namn": "Göteborg",
+      "webbplats": null
+    },
+    {
+      "kod": "1481",
+      "namn": "Mölndal",
+      "webbplats": null
+    },
+    {
+      "kod": "1482",
+      "namn": "Kungälv",
+      "webbplats": null
+    },
+    {
+      "kod": "1484",
+      "namn": "Lysekil",
+      "webbplats": null
+    },
+    {
+      "kod": "1485",
+      "namn": "Uddevalla",
+      "webbplats": null
+    },
+    {
+      "kod": "1486",
+      "namn": "Strömstad",
+      "webbplats": null
+    },
+    {
+      "kod": "1487",
+      "namn": "Vänersborg",
+      "webbplats": null
+    },
+    {
+      "kod": "1488",
+      "namn": "Trollhättan",
+      "webbplats": null
+    },
+    {
+      "kod": "1489",
+      "namn": "Alingsås",
+      "webbplats": null
+    },
+    {
+      "kod": "1490",
+      "namn": "Borås",
+      "webbplats": null
+    },
+    {
+      "kod": "1491",
+      "namn": "Ulricehamn",
+      "webbplats": null
+    },
+    {
+      "kod": "1492",
+      "namn": "Åmål",
+      "webbplats": null
+    },
+    {
+      "kod": "1493",
+      "namn": "Mariestad",
+      "webbplats": null
+    },
+    {
+      "kod": "1494",
+      "namn": "Lidköping",
+      "webbplats": null
+    },
+    {
+      "kod": "1495",
+      "namn": "Skara",
+      "webbplats": null
+    },
+    {
+      "kod": "1496",
+      "namn": "Skövde",
+      "webbplats": null
+    },
+    {
+      "kod": "1497",
+      "namn": "Hjo",
+      "webbplats": null
+    },
+    {
+      "kod": "1498",
+      "namn": "Tidaholm",
+      "webbplats": null
+    },
+    {
+      "kod": "1499",
+      "namn": "Falköping",
+      "webbplats": null
+    },
+    {
+      "kod": "1715",
+      "namn": "Kil",
+      "webbplats": null
+    },
+    {
+      "kod": "1730",
+      "namn": "Eda",
+      "webbplats": null
+    },
+    {
+      "kod": "1737",
+      "namn": "Torsby",
+      "webbplats": null
+    },
+    {
+      "kod": "1760",
+      "namn": "Storfors",
+      "webbplats": null
+    },
+    {
+      "kod": "1761",
+      "namn": "Hammarö",
+      "webbplats": null
+    },
+    {
+      "kod": "1762",
+      "namn": "Munkfors",
+      "webbplats": "https://www.munkfors.se"
+    },
+    {
+      "kod": "1763",
+      "namn": "Forshaga",
+      "webbplats": null
+    },
+    {
+      "kod": "1764",
+      "namn": "Grums",
+      "webbplats": null
+    },
+    {
+      "kod": "1765",
+      "namn": "Årjäng",
+      "webbplats": null
+    },
+    {
+      "kod": "1766",
+      "namn": "Sunne",
+      "webbplats": null
+    },
+    {
+      "kod": "1780",
+      "namn": "Karlstad",
+      "webbplats": null
+    },
+    {
+      "kod": "1781",
+      "namn": "Kristinehamn",
+      "webbplats": null
+    },
+    {
+      "kod": "1782",
+      "namn": "Filipstad",
+      "webbplats": null
+    },
+    {
+      "kod": "1783",
+      "namn": "Hagfors",
+      "webbplats": null
+    },
+    {
+      "kod": "1784",
+      "namn": "Arvika",
+      "webbplats": null
+    },
+    {
+      "kod": "1785",
+      "namn": "Säffle",
+      "webbplats": null
+    },
+    {
+      "kod": "1814",
+      "namn": "Lekeberg",
+      "webbplats": null
+    },
+    {
+      "kod": "1860",
+      "namn": "Laxå",
+      "webbplats": null
+    },
+    {
+      "kod": "1861",
+      "namn": "Hallsberg",
+      "webbplats": null
+    },
+    {
+      "kod": "1862",
+      "namn": "Degerfors",
+      "webbplats": null
+    },
+    {
+      "kod": "1863",
+      "namn": "Hällefors",
+      "webbplats": null
+    },
+    {
+      "kod": "1864",
+      "namn": "Ljusnarsberg",
+      "webbplats": null
+    },
+    {
+      "kod": "1880",
+      "namn": "Örebro",
+      "webbplats": null
+    },
+    {
+      "kod": "1881",
+      "namn": "Kumla",
+      "webbplats": null
+    },
+    {
+      "kod": "1882",
+      "namn": "Askersund",
+      "webbplats": null
+    },
+    {
+      "kod": "1883",
+      "namn": "Karlskoga",
+      "webbplats": null
+    },
+    {
+      "kod": "1884",
+      "namn": "Nora",
+      "webbplats": null
+    },
+    {
+      "kod": "1885",
+      "namn": "Lindesberg",
+      "webbplats": null
+    },
+    {
+      "kod": "1904",
+      "namn": "Skinnskatteberg",
+      "webbplats": null
+    },
+    {
+      "kod": "1907",
+      "namn": "Surahammar",
+      "webbplats": null
+    },
+    {
+      "kod": "1960",
+      "namn": "Kungsör",
+      "webbplats": null
+    },
+    {
+      "kod": "1961",
+      "namn": "Hallstahammar",
+      "webbplats": null
+    },
+    {
+      "kod": "1962",
+      "namn": "Norberg",
+      "webbplats": null
+    },
+    {
+      "kod": "1980",
+      "namn": "Västerås",
+      "webbplats": null
+    },
+    {
+      "kod": "1981",
+      "namn": "Sala",
+      "webbplats": null
+    },
+    {
+      "kod": "1982",
+      "namn": "Fagersta",
+      "webbplats": null
+    },
+    {
+      "kod": "1983",
+      "namn": "Köping",
+      "webbplats": null
+    },
+    {
+      "kod": "1984",
+      "namn": "Arboga",
+      "webbplats": null
+    },
+    {
+      "kod": "2021",
+      "namn": "Vansbro",
+      "webbplats": null
+    },
+    {
+      "kod": "2023",
+      "namn": "Malung-Sälen",
+      "webbplats": null
+    },
+    {
+      "kod": "2026",
+      "namn": "Gagnef",
+      "webbplats": null
+    },
+    {
+      "kod": "2029",
+      "namn": "Leksand",
+      "webbplats": null
+    },
+    {
+      "kod": "2031",
+      "namn": "Rättvik",
+      "webbplats": null
+    },
+    {
+      "kod": "2034",
+      "namn": "Orsa",
+      "webbplats": null
+    },
+    {
+      "kod": "2039",
+      "namn": "Älvdalen",
+      "webbplats": null
+    },
+    {
+      "kod": "2061",
+      "namn": "Smedjebacken",
+      "webbplats": null
+    },
+    {
+      "kod": "2062",
+      "namn": "Mora",
+      "webbplats": null
+    },
+    {
+      "kod": "2080",
+      "namn": "Falun",
+      "webbplats": null
+    },
+    {
+      "kod": "2081",
+      "namn": "Borlänge",
+      "webbplats": null
+    },
+    {
+      "kod": "2082",
+      "namn": "Säter",
+      "webbplats": null
+    },
+    {
+      "kod": "2083",
+      "namn": "Hedemora",
+      "webbplats": null
+    },
+    {
+      "kod": "2084",
+      "namn": "Avesta",
+      "webbplats": null
+    },
+    {
+      "kod": "2085",
+      "namn": "Ludvika",
+      "webbplats": null
+    },
+    {
+      "kod": "2101",
+      "namn": "Ockelbo",
+      "webbplats": null
+    },
+    {
+      "kod": "2104",
+      "namn": "Hofors",
+      "webbplats": null
+    },
+    {
+      "kod": "2121",
+      "namn": "Ovanåker",
+      "webbplats": null
+    },
+    {
+      "kod": "2132",
+      "namn": "Nordanstig",
+      "webbplats": null
+    },
+    {
+      "kod": "2161",
+      "namn": "Ljusdal",
+      "webbplats": null
+    },
+    {
+      "kod": "2180",
+      "namn": "Gävle",
+      "webbplats": null
+    },
+    {
+      "kod": "2181",
+      "namn": "Sandviken",
+      "webbplats": null
+    },
+    {
+      "kod": "2182",
+      "namn": "Söderhamn",
+      "webbplats": null
+    },
+    {
+      "kod": "2183",
+      "namn": "Bollnäs",
+      "webbplats": null
+    },
+    {
+      "kod": "2184",
+      "namn": "Hudiksvall",
+      "webbplats": null
+    },
+    {
+      "kod": "2260",
+      "namn": "Ånge",
+      "webbplats": null
+    },
+    {
+      "kod": "2262",
+      "namn": "Timrå",
+      "webbplats": null
+    },
+    {
+      "kod": "2280",
+      "namn": "Härnösand",
+      "webbplats": null
+    },
+    {
+      "kod": "2281",
+      "namn": "Sundsvall",
+      "webbplats": null
+    },
+    {
+      "kod": "2282",
+      "namn": "Kramfors",
+      "webbplats": null
+    },
+    {
+      "kod": "2283",
+      "namn": "Sollefteå",
+      "webbplats": null
+    },
+    {
+      "kod": "2284",
+      "namn": "Örnsköldsvik",
+      "webbplats": null
+    },
+    {
+      "kod": "2303",
+      "namn": "Ragunda",
+      "webbplats": null
+    },
+    {
+      "kod": "2305",
+      "namn": "Bräcke",
+      "webbplats": null
+    },
+    {
+      "kod": "2309",
+      "namn": "Krokom",
+      "webbplats": null
+    },
+    {
+      "kod": "2313",
+      "namn": "Strömsund",
+      "webbplats": null
+    },
+    {
+      "kod": "2321",
+      "namn": "Åre",
+      "webbplats": null
+    },
+    {
+      "kod": "2326",
+      "namn": "Berg",
+      "webbplats": null
+    },
+    {
+      "kod": "2361",
+      "namn": "Härjedalen",
+      "webbplats": null
+    },
+    {
+      "kod": "2380",
+      "namn": "Östersund",
+      "webbplats": null
+    },
+    {
+      "kod": "2401",
+      "namn": "Nordmaling",
+      "webbplats": null
+    },
+    {
+      "kod": "2403",
+      "namn": "Bjurholm",
+      "webbplats": null
+    },
+    {
+      "kod": "2404",
+      "namn": "Vindeln",
+      "webbplats": null
+    },
+    {
+      "kod": "2409",
+      "namn": "Robertsfors",
+      "webbplats": null
+    },
+    {
+      "kod": "2417",
+      "namn": "Norsjö",
+      "webbplats": null
+    },
+    {
+      "kod": "2418",
+      "namn": "Malå",
+      "webbplats": null
+    },
+    {
+      "kod": "2421",
+      "namn": "Storuman",
+      "webbplats": null
+    },
+    {
+      "kod": "2422",
+      "namn": "Sorsele",
+      "webbplats": null
+    },
+    {
+      "kod": "2425",
+      "namn": "Dorotea",
+      "webbplats": null
+    },
+    {
+      "kod": "2460",
+      "namn": "Vännäs",
+      "webbplats": null
+    },
+    {
+      "kod": "2462",
+      "namn": "Vilhelmina",
+      "webbplats": null
+    },
+    {
+      "kod": "2463",
+      "namn": "Åsele",
+      "webbplats": null
+    },
+    {
+      "kod": "2480",
+      "namn": "Umeå",
+      "webbplats": null
+    },
+    {
+      "kod": "2481",
+      "namn": "Lycksele",
+      "webbplats": null
+    },
+    {
+      "kod": "2482",
+      "namn": "Skellefteå",
+      "webbplats": null
+    },
+    {
+      "kod": "2505",
+      "namn": "Arvidsjaur",
+      "webbplats": null
+    },
+    {
+      "kod": "2506",
+      "namn": "Arjeplog",
+      "webbplats": null
+    },
+    {
+      "kod": "2510",
+      "namn": "Jokkmokk",
+      "webbplats": null
+    },
+    {
+      "kod": "2513",
+      "namn": "Överkalix",
+      "webbplats": null
+    },
+    {
+      "kod": "2514",
+      "namn": "Kalix",
+      "webbplats": null
+    },
+    {
+      "kod": "2518",
+      "namn": "Övertorneå",
+      "webbplats": null
+    },
+    {
+      "kod": "2521",
+      "namn": "Pajala",
+      "webbplats": null
+    },
+    {
+      "kod": "2523",
+      "namn": "Gällivare",
+      "webbplats": null
+    },
+    {
+      "kod": "2560",
+      "namn": "Älvsbyn",
+      "webbplats": null
+    },
+    {
+      "kod": "2580",
+      "namn": "Luleå",
+      "webbplats": null
+    },
+    {
+      "kod": "2581",
+      "namn": "Piteå",
+      "webbplats": null
+    },
+    {
+      "kod": "2582",
+      "namn": "Boden",
+      "webbplats": null
+    },
+    {
+      "kod": "2583",
+      "namn": "Haparanda",
+      "webbplats": null
+    },
+    {
+      "kod": "2584",
+      "namn": "Kiruna",
+      "webbplats": null
+    }
+  ]
+}
