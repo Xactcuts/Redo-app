@@ -1,0 +1,193 @@
+/**
+ * @format
+ */
+
+import React from 'react';
+import { Share } from 'react-native';
+import ReactTestRenderer from 'react-test-renderer';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  createUserWithEmailAndPassword,
+  deleteUser,
+  reauthenticateWithCredential,
+} from 'firebase/auth';
+import { doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore';
+import { clearLocalData, deleteAccount, deleteUserData, exportUserData } from '../src/data/userData';
+import { PRIVACY_VERSION } from '../src/data/privacyPolicy';
+import LoginScreen from '../src/screens/LoginScreen';
+import SettingsScreen from '../src/screens/SettingsScreen';
+
+let mockUser: any = null;
+jest.mock('../src/auth/AuthContext', () => ({
+  useAuth: () => ({ user: mockUser, initializing: false, refreshUser: jest.fn() }),
+}));
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useNavigation: () => ({ navigate: jest.fn() }),
+}));
+
+const user = { uid: 'u1', email: 'a@b.se', displayName: 'Anna', metadata: { creationTime: 'igår' } } as any;
+const ts = (iso: string) => ({ toDate: () => new Date(iso) });
+const fakeDoc = (id: string, data: object) => ({ id, data: () => data, ref: { id } });
+
+const texts = (r: ReactTestRenderer.ReactTestRenderer) =>
+  r.root.findAll((n) => typeof n.props.children === 'string').map((n) => n.props.children as string);
+const byLabel = (r: ReactTestRenderer.ReactTestRenderer, label: string) =>
+  r.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
+const byText = (r: ReactTestRenderer.ReactTestRenderer, label: string) =>
+  r.root.findAll((n) => typeof n.props.onPress === 'function' && n.findAll((c) => c.props.children === label).length > 0)[0];
+const input = (r: ReactTestRenderer.ReactTestRenderer, pred: (p: any) => boolean) =>
+  r.root.findAll((n) => typeof n.props.onChangeText === 'function' && pred(n.props))[0];
+
+beforeEach(async () => {
+  await AsyncStorage.clear();
+  jest.clearAllMocks();
+  mockUser = null;
+});
+
+describe('userData', () => {
+  test('export samlar allt och gör tidsstämplar till text', async () => {
+    (getDocs as jest.Mock)
+      .mockResolvedValueOnce({ docs: [fakeDoc('m1', { value: 4, createdAt: ts('2026-11-01T10:00:00Z') })] })
+      .mockResolvedValueOnce({ docs: [fakeDoc('s1', { substance: 'alcohol', amount: 2 })] });
+    (getDoc as jest.Mock)
+      .mockResolvedValueOnce({ exists: () => true, data: () => ({ reasons: ['Katten'] }) }) // main
+      .mockResolvedValueOnce({ exists: () => false }) // child
+      .mockResolvedValueOnce({ exists: () => true, data: () => ({ consent: { version: 'v1' } }) }); // profil
+    await AsyncStorage.setItem('cprTest:u1', JSON.stringify({ score: 12 }));
+    await AsyncStorage.setItem('cprTest:annan', JSON.stringify({ score: 1 }));
+
+    const data = await exportUserData(user);
+    expect(data.account.email).toBe('a@b.se');
+    expect(data.moods).toEqual([{ id: 'm1', value: 4, createdAt: '2026-11-01T10:00:00.000Z' }]);
+    expect(data.substanceLog).toHaveLength(1);
+    expect(data.safetyPlans).toEqual({ main: { reasons: ['Katten'] } });
+    expect(data.profile).toEqual({ consent: { version: 'v1' } });
+    expect(data.savedOnThisPhone).toEqual({ 'cprTest:u1': { score: 12 } }); // inte andra användares
+  });
+
+  test('radering tar bort alla dokument, planer, profil och lokal data', async () => {
+    const batches: any[] = [];
+    (writeBatch as jest.Mock).mockImplementation(() => {
+      const b = { delete: jest.fn(), commit: jest.fn(() => Promise.resolve()) };
+      batches.push(b);
+      return b;
+    });
+    (getDocs as jest.Mock)
+      .mockResolvedValueOnce({ docs: [fakeDoc('m1', {}), fakeDoc('m2', {})] })
+      .mockResolvedValueOnce({ docs: [] });
+    await AsyncStorage.setItem('safetyPlan:u1', '{}');
+    await AsyncStorage.setItem('firebase:authUser:x', 'behålls');
+
+    await deleteUserData('u1');
+    const deleted = batches.flatMap((b) => b.delete.mock.calls.map((c: any[]) => c[0]));
+    expect(deleted).toEqual(expect.arrayContaining([{ id: 'm1' }, { id: 'm2' }]));
+    expect(doc).toHaveBeenCalledWith(expect.anything(), 'users', 'u1', 'safetyPlan', 'main');
+    expect(doc).toHaveBeenCalledWith(expect.anything(), 'users', 'u1', 'safetyPlan', 'child');
+    expect(doc).toHaveBeenCalledWith(expect.anything(), 'users', 'u1');
+    expect(batches.every((b) => b.commit.mock.calls.length === 1)).toBe(true);
+    expect(await AsyncStorage.getItem('safetyPlan:u1')).toBeNull();
+    expect(await AsyncStorage.getItem('firebase:authUser:x')).toBe('behålls');
+  });
+
+  test('kontot raderas först efter att lösenordet har bekräftats', async () => {
+    (reauthenticateWithCredential as jest.Mock).mockRejectedValueOnce({ code: 'auth/wrong-password' });
+    await expect(deleteAccount(user, 'fel')).rejects.toEqual({ code: 'auth/wrong-password' });
+    expect(deleteUser).not.toHaveBeenCalled();
+
+    await deleteAccount(user, 'rätt');
+    expect(reauthenticateWithCredential).toHaveBeenLastCalledWith(user, { email: 'a@b.se', password: 'rätt' });
+    expect(deleteUser).toHaveBeenCalledWith(user);
+  });
+
+  test('rensa telefonen tar bara appens egna nycklar', async () => {
+    await AsyncStorage.setItem('firstAidChecklist:prepare:u1', '[1]');
+    await AsyncStorage.setItem('childPlan:u2', '{}');
+    await AsyncStorage.setItem('firebase:authUser:x', 'behålls');
+    expect(await clearLocalData()).toBe(2);
+    expect(await AsyncStorage.getItem('firebase:authUser:x')).toBe('behålls');
+  });
+});
+
+describe('Registrering kräver samtycke', () => {
+  test('utan kryss skapas inget konto; med kryss sparas samtycket', async () => {
+    (createUserWithEmailAndPassword as jest.Mock).mockResolvedValueOnce({ user: { uid: 'ny' } });
+    const navigation = { navigate: jest.fn(), goBack: jest.fn(), canGoBack: () => true } as any;
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await ReactTestRenderer.act(() => {
+      r = ReactTestRenderer.create(<LoginScreen navigation={navigation} route={{ key: 'l', name: 'Login' } as any} />);
+    });
+    await ReactTestRenderer.act(() => byText(r, 'Skapa konto').props.onPress());
+    await ReactTestRenderer.act(() => input(r, (p) => p.keyboardType === 'email-address').props.onChangeText('ny@b.se'));
+    await ReactTestRenderer.act(() => input(r, (p) => p.secureTextEntry).props.onChangeText('hemligt1'));
+
+    const submit = () => r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.findAll((c) => c.props.children === 'Skapa konto').length > 0)[0];
+    await ReactTestRenderer.act(async () => {
+      await submit().props.onPress();
+    });
+    expect(createUserWithEmailAndPassword).not.toHaveBeenCalled();
+    expect(texts(r)).toContain('Du behöver godkänna båda punkterna för att skapa ett konto.');
+
+    const boxes = r.root.findAll((n) => n.props.accessibilityRole === 'checkbox' && typeof n.props.onPress === 'function');
+    await ReactTestRenderer.act(() => boxes[0].props.onPress());
+    await ReactTestRenderer.act(() => boxes[1].props.onPress());
+    await ReactTestRenderer.act(async () => {
+      await submit().props.onPress();
+    });
+    expect(createUserWithEmailAndPassword).toHaveBeenCalled();
+    expect(setDoc).toHaveBeenCalledWith(
+      undefined,
+      { consent: expect.objectContaining({ version: PRIVACY_VERSION, ageConfirmed: true }) },
+      { merge: true },
+    );
+    expect(navigation.goBack).toHaveBeenCalled();
+    await ReactTestRenderer.act(() => r.unmount());
+  });
+});
+
+describe('Inställningar', () => {
+  const navigation = { navigate: jest.fn(), popToTop: jest.fn() } as any;
+  const route = { key: 's', name: 'Settings' } as any;
+
+  test('utan konto: uppmaning att logga in, men integritetspolicy och rensning finns', async () => {
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await ReactTestRenderer.act(() => {
+      r = ReactTestRenderer.create(<SettingsScreen navigation={navigation} route={route} />);
+    });
+    expect(texts(r)).toContain('Logga in för att hantera ditt konto och din sparade data');
+    await ReactTestRenderer.act(() => byLabel(r, 'Integritetspolicy').props.onPress());
+    expect(navigation.navigate).toHaveBeenCalledWith('Privacy Policy');
+    await ReactTestRenderer.act(() => r.unmount());
+  });
+
+  test('inloggad: ladda ner data delas som JSON, och radera konto kräver lösenord', async () => {
+    mockUser = user;
+    const shareSpy = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' } as any);
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await ReactTestRenderer.act(async () => {
+      r = ReactTestRenderer.create(<SettingsScreen navigation={navigation} route={route} />);
+    });
+
+    await ReactTestRenderer.act(async () => {
+      await byLabel(r, 'Ladda ner mina data').props.onPress();
+    });
+    const shared = JSON.parse((shareSpy.mock.calls[0][0] as any).message);
+    expect(shared.account.email).toBe('a@b.se');
+    expect(shared.privacyPolicyVersion).toBe(PRIVACY_VERSION);
+
+    await ReactTestRenderer.act(() => byLabel(r, 'Radera mitt konto').props.onPress());
+    await ReactTestRenderer.act(async () => {
+      await byText(r, 'Radera konto permanent').props.onPress();
+    });
+    expect(texts(r)).toContain('Skriv ditt lösenord för att bekräfta.');
+    expect(deleteUser).not.toHaveBeenCalled();
+
+    await ReactTestRenderer.act(() => input(r, (p) => p.accessibilityLabel === 'Lösenord för att radera kontot').props.onChangeText('rätt'));
+    await ReactTestRenderer.act(async () => {
+      await byText(r, 'Radera konto permanent').props.onPress();
+    });
+    expect(deleteUser).toHaveBeenCalled();
+    expect(navigation.popToTop).toHaveBeenCalled();
+    await ReactTestRenderer.act(() => r.unmount());
+  });
+});

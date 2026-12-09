@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Varje användare får bara läsa och skriva sin egen data under users/{uid}.
+// Klistra in i Firebase-konsolen: Firestore Database → Regler → Publicera.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

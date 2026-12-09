@@ -1,0 +1,90 @@
+// MALL – fyll i allt inom [hakparenteser] och låt gärna en jurist eller ert dataskyddsombud granska.
+// Höj PRIVACY_VERSION när policyn ändras i sak, så att användare kan ombes samtycka på nytt.
+
+export const PRIVACY_VERSION = '2026-11-29';
+
+export const CONTROLLER = {
+  name: '[Företagets/organisationens namn]',
+  orgNo: '[Organisationsnummer]',
+  email: '[kontakt@exempel.se]',
+  address: '[Postadress]',
+};
+
+export type PolicySection = { title: string; body: string[] };
+
+export const POLICY: PolicySection[] = [
+  {
+    title: 'Vem ansvarar för dina uppgifter?',
+    body: [
+      `${CONTROLLER.name} (org.nr ${CONTROLLER.orgNo}) är personuppgiftsansvarig för behandlingen av dina personuppgifter i appen. Du når oss på ${CONTROLLER.email} eller ${CONTROLLER.address}.`,
+    ],
+  },
+  {
+    title: 'Du kan använda mycket utan konto',
+    body: [
+      'Krisstöd, stödlinjer, övningar, artiklar, första hjälpen och HLR fungerar utan konto. Då sparar vi inga uppgifter om dig på våra servrar.',
+      'Vissa saker, som checklistor och testresultat, kan sparas lokalt på din telefon. Du kan rensa dem när du vill under Inställningar.',
+    ],
+  },
+  {
+    title: 'Din position',
+    body: [
+      'Sjöräddning, Fjällsäkerhet, Fjällkartan, Håll mig i handen och hjärtstartarkartan kan använda telefonens position, men bara om du tillåter det. Positionen sparas aldrig i appen eller hos oss.',
+      'Sjöräddning, Fjällsäkerhet och Håll mig i handen: positionen visas bara på skärmen. Den lämnar telefonen bara om du själv väljer att dela den via sms. Ringer du 112 kan telefonen skicka positionen till larmcentralen.',
+      'Hjärtstartarkartan: för att hitta hjärtstartare skickas din ungefärliga position (avrundad till ca 100 m) till OpenStreetMaps söktjänst Overpass API (overpass-api.de). [Kontrollera tjänstens villkor och var servrarna finns.]',
+      'Fjällkartan: din position visas bara på kartan i telefonen och skickas inte. För att visa kartan hämtas kartrutor för området du tittar på från OpenFreeMap (tiles.openfreemap.org) och terrängdata från Amazon Web Services (Mapzen Terrain Tiles). Tjänsterna ser alltså vilket område kartan visar, men inte din exakta position. Stugor, rastskydd och hjälptelefoner följer med appen och hämtas inte. Sparade kartområden finns bara i telefonen. [Kontrollera tjänsternas villkor och var servrarna finns.]',
+    ],
+  },
+  {
+    title: 'Vilka uppgifter sparar vi om du skapar ett konto?',
+    body: [
+      'Kontouppgifter: e-postadress, det namn du väljer och ett krypterat lösenord.',
+      'Det du själv för in: humörincheckningar med taggar och anteckningar, din säkerhetsplan och trygghetsplan med kontakter, och loggar om alkohol, droger och nikotin.',
+      'Uppgift om när och vilken version av policyn du har samtyckt till.',
+      'Flera av uppgifterna är hälsouppgifter, som enligt dataskyddsförordningen (GDPR) är känsliga personuppgifter.',
+    ],
+  },
+  {
+    title: 'Varför och med vilket stöd?',
+    body: [
+      'Vi behandlar uppgifterna för att du ska kunna spara och se din egen historik och dina planer i appen – inget annat.',
+      'Rättslig grund: ditt uttryckliga samtycke (artikel 6.1 a och 9.2 a i GDPR). Du kan när som helst återkalla samtycket genom att radera din data eller ditt konto under Inställningar.',
+      'Vi säljer aldrig dina uppgifter, använder dem inte för reklam och delar dem inte med andra än de leverantörer som behövs för att driva tjänsten.',
+    ],
+  },
+  {
+    title: 'Var lagras uppgifterna?',
+    body: [
+      'Uppgifterna lagras hos Google Firebase (Google Ireland Ltd), som är vårt personuppgiftsbiträde. [Ange vald region för Firestore, t.ex. europe-north1/eur3.]',
+      'Om uppgifter överförs utanför EU/EES sker det med stöd av EU-kommissionens standardavtalsklausuler eller annat godkänt skydd. [Kontrollera och beskriv.]',
+      'Uppgifterna är skyddade med kryptering vid överföring och regler som gör att bara du kan läsa din egen data.',
+    ],
+  },
+  {
+    title: 'Hur länge sparas uppgifterna?',
+    body: [
+      'Så länge du har ett konto. När du raderar din data eller ditt konto tas uppgifterna bort direkt från databasen. Säkerhetskopior hos leverantören rensas inom [ange tid, t.ex. 30 dagar].',
+      'Konton som inte har använts på [ange tid, t.ex. 24 månader] kan raderas efter att vi har skickat en påminnelse.',
+    ],
+  },
+  {
+    title: 'Dina rättigheter',
+    body: [
+      'Du har rätt att få tillgång till dina uppgifter, få dem rättade, raderade och att få ut dem i ett maskinläsbart format (dataportabilitet). Mycket av detta kan du göra själv under Inställningar.',
+      'Du har rätt att återkalla ditt samtycke. Det påverkar inte behandling som skett innan.',
+      'Om du är missnöjd med hur vi behandlar dina uppgifter kan du klaga till Integritetsskyddsmyndigheten (IMY), imy.se.',
+    ],
+  },
+  {
+    title: 'Barn och unga',
+    body: [
+      'För att skapa ett konto behöver du vara minst 13 år, eller ha samtycke från en vårdnadshavare. Du som är under 13 år kan använda allt i appen som inte kräver konto, till exempel BRIS och känsloövningarna.',
+    ],
+  },
+  {
+    title: 'Appen ersätter inte vård',
+    body: [
+      'Appen är ett stöd och ersätter inte kontakt med vården. Vi läser inte det du skriver och kan inte se om du mår dåligt. Vid akut fara – ring 112.',
+    ],
+  },
+];

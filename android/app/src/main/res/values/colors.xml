@@ -1,0 +1,8 @@
+<resources>
+    <!-- REDO, ljust tema "Dagberedskap" (REDO_TEMA.md). Fönstret visar redo_background innan appen har ritat. -->
+    <color name="redo_background">#EFEBDF</color>
+    <color name="redo_primary">#3D4A2E</color>
+    <color name="redo_accent">#F2B544</color>
+    <!-- Bakgrunden i den adaptiva appikonen: ljus ruta bakom skölden, i båda lägena. -->
+    <color name="redo_icon_background">#EFEBDF</color>
+</resources>
