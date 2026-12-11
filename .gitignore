@@ -78,3 +78,4 @@ yarn-error.log
 /Hemsida Backup/
 /claude-input/
 .claude/settings.local.json
+.claude/worktrees/
