@@ -160,6 +160,19 @@ export const waterMarker = {
   me: '#14180F',
 };
 
+/**
+ * Lampbilderna i drönarrapporten (Rapportera det som avviker), samma i båda teman. Bilderna visar
+ * lampor i mörker, så de ritas alltid på en mörk natthimmel – annars syns det vita ljuset inte i
+ * ljust tema. Rött och grönt här är bilder av en drönares lampor, inte text eller knappar.
+ */
+export const droneLight = {
+  sky: '#171B17',
+  frame: '#E8E2D2',
+  red: '#E5484D',
+  green: '#3FB950',
+  white: '#FFF6DC',
+};
+
 /** Blandar två färger: amount = 0 ger a, 1 ger b. */
 export function mix(a: string, b: string, amount: number) {
   const ch = (h: string, i: number) => parseInt(h.slice(i, i + 2), 16);

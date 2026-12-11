@@ -95,7 +95,7 @@ test('Brand i hemmet ligger i Hem och beredskap, och Totalförsvaret samlar läg
   const home = TOOL_GROUPS.find((g) => g.title === 'Hem och beredskap')!;
   expect(home.tools.map((t) => t.route)).toContain('Home Fire');
   const defence = TOOL_GROUPS.find((g) => g.title === 'Totalförsvaret')!;
-  expect(defence.tools.map((t) => t.route)).toEqual(['Situation', 'Warning Signals', 'Source Criticism', 'Total Defence', 'Volunteering']);
+  expect(defence.tools.map((t) => t.route)).toEqual(['Situation', 'Warning Signals', 'Source Criticism', 'Report Deviation', 'Total Defence', 'Volunteering']);
 });
 
 test('vid 7 / 7 leder beredskapskollen vidare till Hitta din roll', async () => {

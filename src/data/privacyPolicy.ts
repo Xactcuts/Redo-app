@@ -2,7 +2,8 @@
 // Höj PRIVACY_VERSION när policyn ändras i sak, så att användare kan ombes samtycka på nytt.
 
 // 2026-12-11: nytt avsnitt "Om du tipsar oss" (önskemål via mejl).
-export const PRIVACY_VERSION = '2026-12-11';
+// 2026-12-11b: drönarrapporten (Rapportera det som avviker) – positionen kan sparas i en lokal logg.
+export const PRIVACY_VERSION = '2026-12-11b';
 
 export const CONTROLLER = {
   name: '[Företagets/organisationens namn]',
@@ -30,7 +31,8 @@ export const POLICY: PolicySection[] = [
   {
     title: 'Din position',
     body: [
-      'Sjöräddning, Fjällsäkerhet, Fjällkartan, Håll mig i handen och hjärtstartarkartan kan använda telefonens position, men bara om du tillåter det. Positionen sparas aldrig i appen eller hos oss.',
+      'Sjöräddning, Fjällsäkerhet, Fjällkartan, Håll mig i handen, hjärtstartarkartan och drönarrapporten kan använda telefonens position, men bara om du tillåter det. Positionen sparas aldrig hos oss, och i appen bara om du själv sparar en drönarrapport i loggen.',
+      'Drönarrapporten (Rapportera det som avviker): positionen skrivs in i rapporten, som du själv kopierar, delar, skickar via sms eller klistrar in hos Polisen – appen skickar aldrig något själv. Väljer du att spara rapporten i loggen sparas den, med positionen, bara på din telefon. Du kan radera den i loggen eller med "Rensa data på den här telefonen" under Inställningar.',
       'Sjöräddning, Fjällsäkerhet och Håll mig i handen: positionen visas bara på skärmen. Den lämnar telefonen bara om du själv väljer att dela den via sms. Ringer du 112 kan telefonen skicka positionen till larmcentralen.',
       'Hjärtstartarkartan: för att hitta hjärtstartare skickas din ungefärliga position (avrundad till ca 100 m) till OpenStreetMaps söktjänst Overpass API (overpass-api.de). [Kontrollera tjänstens villkor och var servrarna finns.]',
       'Fjällkartan: din position visas bara på kartan i telefonen och skickas inte. För att visa kartan hämtas kartrutor för området du tittar på från OpenFreeMap (tiles.openfreemap.org) och terrängdata från Amazon Web Services (Mapzen Terrain Tiles). Tjänsterna ser alltså vilket område kartan visar, men inte din exakta position. Stugor, rastskydd och hjälptelefoner följer med appen och hämtas inte. Sparade kartområden finns bara i telefonen. [Kontrollera tjänsternas villkor och var servrarna finns.]',

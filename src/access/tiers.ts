@@ -69,6 +69,7 @@ export const MODULE_TIER: Record<Route, Tier> = {
   'Warning Signals': 'free',
   'Total Defence': 'free',
   'Source Criticism': 'free',
+  'Report Deviation': 'free',
   // Isvett: Om du går igenom och Hjälpa någon är gratis, Isen och Utrustning kräver Premium (FEATURE_TIER.iceSafety).
   'Ice Safety': 'free',
   'Right Of Access': 'free',
@@ -133,6 +134,9 @@ export const ALWAYS_FREE: Route[] = [
   'Water Site',
   // Visselblåsning: guiden och den lokala dokumentationen är gratis (beslut 2026-12-11).
   'Whistleblower',
+  // Rapportera det som avviker (drönarobservation): att kunna rapportera till Polisen får aldrig låsas.
+  // Sparade mottagare som "Skicka till vaktcentralen" blir Enterprise i del 2.
+  'Report Deviation',
 ];
 
 /** Skärmar som kräver en nivå men spärras inne i skärmen, så att stödlinjerna alltid syns. */
