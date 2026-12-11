@@ -116,5 +116,5 @@ test('integritetspolicyn beskriver tipsen och har en ny version', () => {
   const text = section!.body.join(' ');
   expect(text).toContain('skickas mejlet från din egen mejlapp och innehåller bara det du själv skriver, plus appversion och plattform');
   expect(text).toContain('Vi får då också din e-postadress. Vi använder den bara för att svara dig och raderar mejlet när ärendet är klart.');
-  expect(PRIVACY_VERSION).toBe('2026-12-11b');
+  expect(PRIVACY_VERSION).toBe('2026-12-11c');
 });

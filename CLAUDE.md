@@ -205,7 +205,7 @@ Principerna godkändes 2026-12-05 och gäller all ny kod och allt nytt innehåll
 - **`firebaseConfig.js`** innehåller fortfarande platshållare (`YOUR_API_KEY` osv.). Den använder `initializeAuth` med `getReactNativePersistence(AsyncStorage)` och exporterar `auth` och `db`. Typerna finns i `firebaseConfig.d.ts`.
 - **`src/auth/AuthContext.tsx`** innehåller `AuthProvider` och `useAuth()`, som ger `{ user, initializing, refreshUser }`.
 - **Firestore-sökvägar:**
-  - `users/{uid}` är profilen och innehåller samtycke: `recordConsent` och `loadConsent`, version `PRIVACY_VERSION = '2026-12-11b'` (höjd 2026-12-11 för "Om du tipsar oss" och igen, till 11b, för drönarloggen som sparar positioner lokalt).
+  - `users/{uid}` är profilen och innehåller samtycke: `recordConsent` och `loadConsent`, version `PRIVACY_VERSION = '2026-12-11c'` (höjd 2026-12-11 för "Om du tipsar oss", till 11b för drönarloggen som sparar positioner lokalt, och till 11c när personuppgiftsansvarig, region, USA-överföringen och 24 månader fylldes i). Testet i `__tests__/Feedback.test.tsx` kontrollerar versionen och måste ändras samtidigt.
   - `users/{uid}/moods`
   - `users/{uid}/substanceLog`
   - `users/{uid}/safetyPlan/main` är den vuxnas plan och `users/{uid}/safetyPlan/child` är barnets plan.
@@ -285,7 +285,7 @@ npm test
 - Nivåerna har inga riktiga köp än (fas 2). I testbygget (`ALLOW_TIER_OVERRIDE = true`) kan vem som helst välja nivå under Inställningar.
 - Larmdemon kräver nu nivån Företag. Välj den under Inställningar → Testa nivåer innan demon visas.
 - Firebase är inte inkopplat, eftersom `firebaseConfig.js` har platshållare. Inloggning och molnsparande fungerar därför inte på riktigt än.
-- Integritetspolicyn (`src/data/privacyPolicy.ts`) är en mall med `[platshållare]` för personuppgiftsansvarig, kontakt med mera.
+- Integritetspolicyn (`src/data/privacyPolicy.ts`) är delvis ifylld 2026-12-11: personuppgiftsansvarig (Xactcuts AB med org.nr, kontakt@getredo.app och postadress), Firestore i `eur3`, inloggningen via Firebase Authentication i USA (Data Privacy Framework och standardavtalsklausuler) och 24 månader för konton som inte används (påminnelse först, ingen automatisk radering). **Tre platshållare står kvar med `// KONTROLLERA`:** villkor och serverplats för Overpass, för OpenFreeMap och AWS (Mapzen Terrain Tiles), och hur länge säkerhetskopior finns kvar hos Google. Jurist- eller dataskyddsgranskning saknas.
 - Inte allt är genomklickat i emulatorn, t.ex. alla fördjupningsavsnitt, stödlinjerna och HLR.
 - Samtycke saknas för konton som skapades innan samtyckesrutorna fanns.
 - Hjärtstartarkartan använder OpenStreetMap, där många hjärtstartare saknas. Hjärtstartarregistret har ett API, men det kräver en nyckel från HLR-rådet och licensen kan vara CC BY-NC.
@@ -316,10 +316,10 @@ npm test
 ## Nästa steg
 
 1. Skapa ett Firebase-projekt och fyll i `firebaseConfig.js`. **Firestore-regionen är beslutad: `eur3`** (flera datacenter i Europa: Belgien och Nederländerna, med ett vittne i Finland). Den är vald av driftsäkerhetsskäl, eftersom REDO är ett larmsystem. Platsen går inte att ändra efteråt (se `DATASKYDD.md`). Eventuella Cloud Functions läggs i `europe-west1`, som hör ihop med `eur3`. Publicera `firestore.rules`. Aktivera e-post- och lösenordsinloggning.
-2. Fyll i integritetspolicyn och gör en **konsekvensbedömning (DPIA)**, eftersom appen hanterar hälsodata. Utgå från `DATASKYDD.md` – bland annat att Authentication bara körs i USA (överföring under EU-U.S. Data Privacy Framework).
+2. Gör klart integritetspolicyn – de tre `// KONTROLLERA` i `src/data/privacyPolicy.ts` (Overpass, OpenFreeMap/AWS och säkerhetskopior) – och höj sedan `PRIVACY_VERSION` igen. Gör en **konsekvensbedömning (DPIA)**, eftersom appen hanterar hälsodata. Utgå från `DATASKYDD.md`. USA-överföringen för Authentication står nu i policyn.
 3. Låt någon med **klinisk kunskap granska** texterna om psykisk ohälsa, och någon med **medicinsk kunskap granska** HLR och första hjälpen.
 4. Kontrollera stödnummer och länkar **regelbundet** mot 1177. De ändras.
-5. Skapa en riktig release-nyckel för signering inför publicering.
+5. ~~Skapa en riktig release-nyckel~~ Klart 2026-12-11 (se RELEASE_CHECKLIST.md).
 6. Lös samtyckesflödet för befintliga konton.
 7. Kontakta HLR-rådet om API-nyckel och villkor för Hjärtstartarregistret, och byt sedan källa i `src/data/aed.ts`.
 8. Låt någon med kunskap om krisstöd och arbetsrätt granska `src/data/crisisManagement.ts`.

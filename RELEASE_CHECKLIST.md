@@ -16,13 +16,15 @@ Allt här ska vara klart innan appen laddas upp till Google Play (och App Store)
 
 ## 3. Integritetspolicy och dataskydd
 
-- [ ] Fyll i alla `[hakparenteser]` i `src/data/privacyPolicy.ts`:
-  - [ ] `[Företagets/organisationens namn]`, `[Organisationsnummer]`, `[kontakt@exempel.se]` och `[Postadress]` (`CONTROLLER`).
-  - [ ] Lagringstiderna `[ange tid, t.ex. 24 månader]` och `[ange tid, t.ex. 30 dagar]`.
-  - [ ] `[Ange vald region för Firestore …]` – beslutet är `eur3` (se `CLAUDE.md`, Nästa steg 1).
-  - [ ] De tre `[Kontrollera …]` om tjänsternas villkor och var servrarna finns (Overpass, OpenFreeMap och Mapzen Terrain Tiles på AWS) och `[Kontrollera och beskriv.]`.
-  - [ ] Kontrollera med `grep -n "\[" src/data/privacyPolicy.ts` att inga hakparenteser finns kvar.
-- [ ] Höj `PRIVACY_VERSION` när policyn är ifylld, så att användarna samtycker till den slutliga texten.
+- [ ] Fyll i alla `[hakparenteser]` i `src/data/privacyPolicy.ts` (delvis klart 2026-12-11, tre står kvar med `// KONTROLLERA`):
+  - [x] `CONTROLLER`: Xactcuts AB, org.nr, kontakt@getredo.app och postadress. Ifyllt 2026-12-11.
+  - [x] Konton som inte har använts på 24 månader: påminnelse först, ingen automatisk radering. Ifyllt 2026-12-11.
+  - [ ] Säkerhetskopior `[ange tid, t.ex. 30 dagar]` – `// KONTROLLERA` i Google Cloud-villkoren hur länge raderad Firestore-data finns kvar (Nästa steg 42).
+  - [x] Firestore-regionen: `eur3`, Googles europeiska multiregion med datacenter inom EU. Ifyllt 2026-12-11.
+  - [x] Överföring till USA: inloggningen via Firebase Authentication behandlas i USA med stöd av EU–U.S. Data Privacy Framework och EU-kommissionens standardavtalsklausuler. Ifyllt 2026-12-11.
+  - [ ] `[Kontrollera …]` om villkor och var servrarna finns – `// KONTROLLERA` för Overpass (hjärtstartarkartan) och för OpenFreeMap och Mapzen Terrain Tiles på AWS (Fjällkartan).
+  - [ ] Kontrollera med `grep -n "\[" src/data/privacyPolicy.ts` att inga hakparenteser finns kvar i texterna.
+- [ ] Höj `PRIVACY_VERSION` när policyn är helt ifylld, så att användarna samtycker till den slutliga texten. Höjd till `2026-12-11c` för det som fylldes i 2026-12-11 – höj igen när de tre `// KONTROLLERA` är klara.
 - [ ] Låt en jurist eller ett dataskyddsombud granska policyn.
 - [ ] Gör en konsekvensbedömning (DPIA), eftersom appen hanterar hälsodata. Utgå från `DATASKYDD.md`.
 - [ ] Gå igenom `DATASKYDD.md` igen (Nästa steg 42).

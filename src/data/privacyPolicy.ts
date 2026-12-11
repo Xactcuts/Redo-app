@@ -3,13 +3,16 @@
 
 // 2026-12-11: nytt avsnitt "Om du tipsar oss" (önskemål via mejl).
 // 2026-12-11b: drönarrapporten (Rapportera det som avviker) – positionen kan sparas i en lokal logg.
-export const PRIVACY_VERSION = '2026-12-11b';
+// 2026-12-11c: personuppgiftsansvarig ifylld (Xactcuts AB), Firestore i eur3, inloggningen via
+//   Firebase Authentication i USA (Data Privacy Framework och standardavtalsklausuler), och
+//   konton som inte använts på 24 månader (påminnelse först, ingen automatisk radering).
+export const PRIVACY_VERSION = '2026-12-11c';
 
 export const CONTROLLER = {
-  name: '[Företagets/organisationens namn]',
-  orgNo: '[Organisationsnummer]',
-  email: '[kontakt@exempel.se]',
-  address: '[Postadress]',
+  name: 'Xactcuts AB',
+  orgNo: '559566-3815',
+  email: 'kontakt@getredo.app',
+  address: 'Fyrbovägen 3, 747 44 Gimo',
 };
 
 export type PolicySection = { title: string; body: string[] };
@@ -34,7 +37,9 @@ export const POLICY: PolicySection[] = [
       'Sjöräddning, Fjällsäkerhet, Fjällkartan, Håll mig i handen, hjärtstartarkartan och drönarrapporten kan använda telefonens position, men bara om du tillåter det. Positionen sparas aldrig hos oss, och i appen bara om du själv sparar en drönarrapport i loggen.',
       'Drönarrapporten (Rapportera det som avviker): positionen skrivs in i rapporten, som du själv kopierar, delar, skickar via sms eller klistrar in hos Polisen – appen skickar aldrig något själv. Väljer du att spara rapporten i loggen sparas den, med positionen, bara på din telefon. Du kan radera den i loggen eller med "Rensa data på den här telefonen" under Inställningar.',
       'Sjöräddning, Fjällsäkerhet och Håll mig i handen: positionen visas bara på skärmen. Den lämnar telefonen bara om du själv väljer att dela den via sms. Ringer du 112 kan telefonen skicka positionen till larmcentralen.',
+      // KONTROLLERA: Overpass API:s villkor och var servrarna finns, ta sedan bort hakparentesen.
       'Hjärtstartarkartan: för att hitta hjärtstartare skickas din ungefärliga position (avrundad till ca 100 m) till OpenStreetMaps söktjänst Overpass API (overpass-api.de). [Kontrollera tjänstens villkor och var servrarna finns.]',
+      // KONTROLLERA: OpenFreeMaps och AWS (Mapzen Terrain Tiles) villkor och var servrarna finns, ta sedan bort hakparentesen.
       'Fjällkartan: din position visas bara på kartan i telefonen och skickas inte. För att visa kartan hämtas kartrutor för området du tittar på från OpenFreeMap (tiles.openfreemap.org) och terrängdata från Amazon Web Services (Mapzen Terrain Tiles). Tjänsterna ser alltså vilket område kartan visar, men inte din exakta position. Stugor, rastskydd och hjälptelefoner följer med appen och hämtas inte. Sparade kartområden finns bara i telefonen. [Kontrollera tjänsternas villkor och var servrarna finns.]',
     ],
   },
@@ -64,16 +69,17 @@ export const POLICY: PolicySection[] = [
   {
     title: 'Var lagras uppgifterna?',
     body: [
-      'Uppgifterna lagras hos Google Firebase (Google Ireland Ltd), som är vårt personuppgiftsbiträde. [Ange vald region för Firestore, t.ex. europe-north1/eur3.]',
-      'Om uppgifter överförs utanför EU/EES sker det med stöd av EU-kommissionens standardavtalsklausuler eller annat godkänt skydd. [Kontrollera och beskriv.]',
+      'Uppgifterna lagras hos Google Firebase (Google Ireland Ltd), som är vårt personuppgiftsbiträde. Databasen (Cloud Firestore) ligger i eur3, Googles europeiska multiregion med datacenter inom EU.',
+      'Inloggningen sköts av Firebase Authentication. Dina inloggningsuppgifter behandlas då i USA, med stöd av EU–U.S. Data Privacy Framework och EU-kommissionens standardavtalsklausuler.',
       'Uppgifterna är skyddade med kryptering vid överföring och regler som gör att bara du kan läsa din egen data.',
     ],
   },
   {
     title: 'Hur länge sparas uppgifterna?',
     body: [
+      // KONTROLLERA: hur länge Google sparar raderad Firestore-data i säkerhetskopior (Google Cloud-villkoren, se DATASKYDD.md), ta sedan bort hakparentesen.
       'Så länge du har ett konto. När du raderar din data eller ditt konto tas uppgifterna bort direkt från databasen. Säkerhetskopior hos leverantören rensas inom [ange tid, t.ex. 30 dagar].',
-      'Konton som inte har använts på [ange tid, t.ex. 24 månader] kan raderas efter att vi har skickat en påminnelse.',
+      'Har ett konto inte använts på 24 månader kan vi skicka en påminnelse till din e-postadress. Kontot raderas inte automatiskt – vi raderar det tidigast när du har fått påminnelsen och haft tid att svara.',
     ],
   },
   {
