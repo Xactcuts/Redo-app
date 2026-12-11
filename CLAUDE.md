@@ -249,7 +249,7 @@ npm test
 ## Status
 
 **Klart**
-- **Inför release 2026-12-11** (gren `chore/infor-release`): versionsraden i Inställningar visar "· utvecklingsversion" bara i utvecklar- och testbygget (`canOverrideTier()`), `npm test` kör `jest --maxWorkers=4`, och `RELEASE_CHECKLIST.md` samlar allt som måste göras före publicering. 63 testsviter och 340 tester.
+- **Inför release 2026-12-11** (sammanslagen med `main`): versionsraden i Inställningar visar "· utvecklingsversion" bara i utvecklar- och testbygget (`canOverrideTier()`), `npm test` kör `jest --maxWorkers=4`, och `RELEASE_CHECKLIST.md` samlar allt som måste göras före publicering. 63 testsviter och 340 tester.
 - **Hemsidans tema är infört 2026-12-02** (`REDO_TEMA.md`, steg 1–6): färger och former (Dagberedskap/Nattberedskap), typsnitten Barlow Condensed och IBM Plex Mono, logotypen som sköld, ny startsida (gul remsa, beredskapskollen och grupperna), skarp och mjuk stil på skärmarna, och appikon, adaptiv ikon, iOS-ikon och startskärm. Kontrollerat i emulatorn efter varje steg.
 - Alla skärmar ovan är sammanslagna med de inklistrade engelska skärmarna och har svensk text.
 - Öppen app med inloggning vid behov.
