@@ -13,14 +13,15 @@ import { formatDecimal, formatPositionNote, formatSweref, mapLink, type Position
 
 // ---- Adresser och nummer -------------------------------------------------------------------------
 
-// KONTROLLERA: LFV:s drönarkarta (var man får flyga, restriktionsområden).
+// LFV:s drönarkarta (var man får flyga, restriktionsområden). Kontrollerat mot källan 2026-12-11.
 export const LFV_DRONE_MAP_URL = 'https://dronechart.lfv.se';
-// KONTROLLERA: Polisens sida för att tipsa via webben. // GRANSKA (Polisen): är tipsformuläret rätt kanal för drönarobservationer?
+// Polisens sida för att tipsa via webben. Kontrollerat mot källan 2026-12-11.
+// GRANSKA (Polisen): är tipsformuläret rätt kanal för drönarobservationer?
 export const POLICE_TIP_URL = 'https://polisen.se/om-polisen/kontakt/tipsa-polisen/tipsa-polisen-via-webben/';
 // GRANSKA (Polisen): 114 14 när det inte är akut, 112 vid akut fara.
 export const POLICE_NON_URGENT = '114 14';
-// GRANSKA (Polisen): talsvaret på 114 14 – man säger "tips" för att komma till tipsmottagningen.
-export const POLICE_NON_URGENT_HINT = "Säg 'tips' i talsvaret";
+// Raden under knappen Ring 114 14.
+export const POLICE_NON_URGENT_HINT = 'Du kan ringa 114 14 och tipsa, även från dolt nummer.';
 export const EMERGENCY = '112';
 
 // ---- Texter --------------------------------------------------------------------------------------

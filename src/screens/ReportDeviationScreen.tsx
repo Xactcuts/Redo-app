@@ -42,7 +42,6 @@ import {
   RECRUIT_SIGNS,
   RECRUIT_STEPS,
   RECRUIT_URGENT,
-  SAPO_BROCHURE_URL,
   SAPO_PHONE,
   SAPO_PHONE_NOTE,
   SAPO_PHONE_TEL,
@@ -409,9 +408,6 @@ function RecruitTab() {
       <Action label="Öppna Säpos tipsformulär" onPress={() => Linking.openURL(SAPO_TIP_URL).catch(() => {})} />
       <Text style={styles.actionNote}>{SAPO_TIP_NOTE}</Text>
       <EmergencyButton label={RECRUIT_URGENT} />
-      <Pressable onPress={() => Linking.openURL(SAPO_BROCHURE_URL).catch(() => {})} style={styles.link} accessibilityRole="link">
-        <Text style={styles.linkText}>Läs mer hos Säkerhetspolisen ↗</Text>
-      </Pressable>
       <Text style={styles.small}>Appen sparar inga anteckningar om det här. Skriv ner det på papper eller berätta för din säkerhetsansvarige.</Text>
     </>
   );

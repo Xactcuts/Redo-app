@@ -42,15 +42,12 @@ export const RECRUIT_ACTIONS = [
   'Kontakta Säkerhetspolisen och arbetsplatsens säkerhetsansvarige.',
 ];
 
-// GRANSKA (Säkerhetspolisen): växeln, bemannad dygnet runt.
+// Växeln, bemannad dygnet runt. Kontrollerat mot källan 2026-12-11.
 export const SAPO_PHONE = '010-568 70 00';
 export const SAPO_PHONE_TEL = '0105687000';
 export const SAPO_PHONE_NOTE = 'Dygnet runt';
-// KONTROLLERA att den svenska versionen av formuläret öppnas. GRANSKA (Säkerhetspolisen).
+// Säpos krypterade tipsformulär (öppnas på svenska, kontrollerat 2026-12-11).
 export const SAPO_TIP_URL = 'https://tips.sakerhetspolisen.se/tips/form';
 export const SAPO_TIP_NOTE = 'Krypterat formulär';
-// KONTROLLERA: broschyren Personlig säkerhet (PDF). GRANSKA (Säkerhetspolisen).
-export const SAPO_BROCHURE_URL =
-  'https://sakerhetspolisen.se/download/18.650ed51617f9c29b5528b4/1652095549754/Personlig%20sa%CC%88kerhet.pdf';
 
 export const RECRUIT_URGENT = 'Ring 112 vid pågående brott eller omedelbart hot.';

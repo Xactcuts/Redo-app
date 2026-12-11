@@ -163,7 +163,7 @@ test('knapparna gör bara något när användaren trycker, och Ring frågar för
   expect(openURL).toHaveBeenLastCalledWith(POLICE_TIP_URL);
   expect(texts(r)).toContain(COPIED_FOR_POLICE);
 
-  expect(texts(r)).toContain("Säg 'tips' i talsvaret");
+  expect(texts(r)).toContain('Du kan ringa 114 14 och tipsa, även från dolt nummer.');
   const calls = openURL.mock.calls.length;
   await press(byText(r, 'Ring 114 14'));
   await press(byLabel(r, 'Akut fara? Ring 112'));

@@ -23,11 +23,11 @@ export const SEA_TOPICS = [
 
 export const SEA_URGENT = 'Akut fara? Ring 112.';
 
-// GRANSKA (Kustbevakningen): ledningscentralens nummer, bemannat dygnet runt.
+// Ledningscentralens nummer, bemannat dygnet runt. Kontrollerat mot källan 2026-12-11.
 export const COAST_GUARD_LC = '0776-70 60 00';
 export const COAST_GUARD_LC_TEL = '0776706000';
 export const COAST_GUARD_LC_NOTE = 'Ledningscentralen – dygnet runt';
-// GRANSKA (Kustbevakningen): ledningscentralens e-postadress.
+// Ledningscentralens e-postadress. Kontrollerat mot källan 2026-12-11.
 export const COAST_GUARD_EMAIL = 'lc@kustbevakningen.se';
 
 /** Mejla öppnar användarens egen mejlapp med adressen och ett ämne ifyllt. Inget skickas av appen. */

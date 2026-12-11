@@ -116,14 +116,16 @@ function OrgCard({ org }: { org: VolunteerOrg }) {
       <Text style={styles.cardText}>{org.text}</Text>
       <Text style={styles.label}>Så kommer du igång</Text>
       <Text style={styles.cardText}>{org.howToStart}</Text>
-      <Pressable
-        onPress={() => Linking.openURL(org.url)}
-        style={({ pressed }) => [styles.button, pressed && styles.pressed]}
-        accessibilityRole="link"
-        accessibilityLabel={`Till webbplatsen för ${org.name}`}
-      >
-        <Text style={styles.buttonText}>Till organisationens webbplats ↗</Text>
-      </Pressable>
+      {org.url ? (
+        <Pressable
+          onPress={() => Linking.openURL(org.url!)}
+          style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+          accessibilityRole="link"
+          accessibilityLabel={`Till webbplatsen för ${org.name}`}
+        >
+          <Text style={styles.buttonText}>Till organisationens webbplats ↗</Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }

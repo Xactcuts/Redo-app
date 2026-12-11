@@ -61,7 +61,8 @@ export type VolunteerOrg = {
   text: string;
   /** Hur man kommer igång. */
   howToStart: string;
-  url: string;
+  /** Organisationens webbplats. Saknas den visas ingen knapp. */
+  url?: string;
   skills: Skill[];
   /** true = en av de 18 frivilliga försvarsorganisationerna. */
   ffo?: boolean;
@@ -96,7 +97,7 @@ export const ORGS: VolunteerOrg[] = [
     category: 'search',
     text: 'Frivilliga fjällräddare söker och räddar människor i fjällen på uppdrag av Polisen.',
     howToStart: 'Kontakta den lokala fjällräddningsgruppen där du bor. Du ska ha fyllt 18 och känna området väl. Polisen beslutar om antagning.',
-    url: 'https://polisen.se', // GRANSKA: länka direkt till sidan "Att bli fjällräddare"
+    url: 'https://polisen.se/lagar-och-regler/polisens-forordnanden/arbeta-som-fjallraddare/att-bli-fjallraddare/',
     skills: ['tid', 'mc', 'hund'],
     minAge: 18,
   },
@@ -250,7 +251,8 @@ export const ORGS: VolunteerOrg[] = [
     category: 'defence',
     text: 'Utbildar personalbefäl och personalvårdsbefäl till Hemvärnet och Försvarsmakten.',
     howToStart: 'Bli medlem och gå utbildning.',
-    url: 'https://www.fpf.se', // GRANSKA: källan anger en annan adress
+    // KONTROLLERA: hitta FPF:s aktuella webbplats. Den tidigare adressen gick till ett fastighetsbolag, och
+    // adressen i källan finns inte (kontrollerat 2026-12-11). Utan url visas ingen knapp till webbplatsen.
     skills: ['stab', 'vard'],
     ffo: true,
   },

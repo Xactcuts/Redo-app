@@ -10,7 +10,7 @@ import ReportDeviationScreen from '../src/screens/ReportDeviationScreen';
 import { COAST_GUARD_EMAIL, COAST_GUARD_LC, coastGuardMailto } from '../src/data/seaReport';
 import * as seaReport from '../src/data/seaReport';
 import * as recruitment from '../src/data/recruitment';
-import { SAPO_BROCHURE_URL, SAPO_PHONE, SAPO_TIP_URL } from '../src/data/recruitment';
+import { SAPO_PHONE, SAPO_TIP_URL } from '../src/data/recruitment';
 import { POLICE_NON_URGENT_HINT, POLICE_TIP_URL } from '../src/data/droneReport';
 import { ALWAYS_FREE } from '../src/access/tiers';
 
@@ -112,14 +112,14 @@ test('Till sjöss: Ring frågar först, och Mejla öppnar bara mejlappen', async
 test('Värvning: numret och adresserna stämmer, och texterna finns', async () => {
   expect(SAPO_PHONE).toBe('010-568 70 00');
   expect(SAPO_TIP_URL).toBe('https://tips.sakerhetspolisen.se/tips/form');
-  expect(SAPO_BROCHURE_URL).toBe(
-    'https://sakerhetspolisen.se/download/18.650ed51617f9c29b5528b4/1652095549754/Personlig%20sa%CC%88kerhet.pdf',
-  );
+  expect('SAPO_BROCHURE_URL' in recruitment).toBe(false);
   const r = await render('recruit');
   const text = all(r);
-  for (const s of ['Så brukar det gå till', 'Varningssignaler', 'Vad du gör', 'Även anhöriga kan bli måltavlor.', 'Ring Säkerhetspolisen 010-568 70 00', 'Dygnet runt', 'Öppna Säpos tipsformulär', 'Krypterat formulär', 'Läs mer hos Säkerhetspolisen ↗']) {
+  for (const s of ['Så brukar det gå till', 'Varningssignaler', 'Vad du gör', 'Även anhöriga kan bli måltavlor.', 'Ring Säkerhetspolisen 010-568 70 00', 'Dygnet runt', 'Öppna Säpos tipsformulär', 'Krypterat formulär']) {
     expect(text).toContain(s);
   }
+  // Broschyren Personlig säkerhet är en handbok för politiker, inte för allmänheten.
+  expect(text).not.toContain('Läs mer hos Säkerhetspolisen ↗');
   expect(text).toContain('LinkedIn');
   expect(text).toContain('Anteckna på papper');
   await ReactTestRenderer.act(() => r.unmount());
@@ -140,8 +140,6 @@ test('Värvning: Ring frågar först och länkarna öppnas bara vid tryck', asyn
 
   await press(byText(r, 'Öppna Säpos tipsformulär'));
   expect(openURL).toHaveBeenLastCalledWith(SAPO_TIP_URL);
-  await press(byText(r, 'Läs mer hos Säkerhetspolisen ↗'));
-  expect(openURL).toHaveBeenLastCalledWith(SAPO_BROCHURE_URL);
   await ReactTestRenderer.act(() => r.unmount());
 });
 
@@ -161,5 +159,5 @@ test('Till sjöss och Värvning sparar ingenting och har inga fält för anteckn
 
 test('drönarfliken: Polisens nya tipsadress och talsvarsraden vid 114 14', async () => {
   expect(POLICE_TIP_URL).toBe('https://polisen.se/om-polisen/kontakt/tipsa-polisen/tipsa-polisen-via-webben/');
-  expect(POLICE_NON_URGENT_HINT).toBe("Säg 'tips' i talsvaret");
+  expect(POLICE_NON_URGENT_HINT).toBe('Du kan ringa 114 14 och tipsa, även från dolt nummer.');
 });

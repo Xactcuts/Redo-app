@@ -40,12 +40,14 @@ beforeEach(async () => {
   await AsyncStorage.clear();
 });
 
-test('varje organisation har https-länk, minst en förmåga och en kategori som finns', () => {
+test('varje organisation har https-länk (utom FPF), minst en förmåga och en kategori som finns', () => {
   const skills = SKILLS.map((s) => s.id);
   const cats = CATEGORIES.map((c) => c.id);
   expect(new Set(ORGS.map((o) => o.id)).size).toBe(ORGS.length);
+  // FPF saknar känd webbplats (fpf.se är ett fastighetsbolag) – se KONTROLLERA i volunteering.ts.
+  expect(ORGS.filter((o) => !o.url).map((o) => o.id)).toEqual(['fpf']);
   for (const o of ORGS) {
-    expect({ id: o.id, url: o.url.startsWith('https://') }).toEqual({ id: o.id, url: true });
+    if (o.url) expect({ id: o.id, url: o.url.startsWith('https://') }).toEqual({ id: o.id, url: true });
     expect(o.skills.length).toBeGreaterThan(0);
     for (const s of o.skills) expect(skills).toContain(s);
     expect(cats).toContain(o.category);
@@ -89,6 +91,14 @@ test('skärmen: val sparas, listan filtreras och länken öppnas utanför appen'
 
   await ReactTestRenderer.act(async () => byLabel(r, 'Till webbplatsen för Svenska Brukshundklubben').props.onPress());
   expect(openSpy).toHaveBeenCalledWith('https://www.brukshundklubben.se');
+  await ReactTestRenderer.act(() => r.unmount());
+});
+
+test('FPF visas utan knapp till webbplatsen', async () => {
+  const r = await render();
+  expect(texts(r)).toContain('Försvarets Personaltjänstförbund');
+  expect(byLabel(r, 'Till webbplatsen för Försvarets Personaltjänstförbund')).toBeUndefined();
+  expect(byLabel(r, 'Till webbplatsen för Svenska Brukshundklubben')).toBeDefined();
   await ReactTestRenderer.act(() => r.unmount());
 });
 
