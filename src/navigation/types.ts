@@ -39,7 +39,7 @@ export type RootStackParamList = {
   'Warning Signals': undefined;
   'Total Defence': undefined;
   'Source Criticism': undefined;
-  'Report Deviation': { tab?: 'drone' } | undefined;
+  'Report Deviation': { tab?: 'drone' | 'sea' | 'recruit' } | undefined;
   'Ice Safety': { tab?: 'ice' | 'gear' | 'fall' | 'help' } | undefined;
   'Right Of Access': undefined;
   Lost: { tab?: 'adult' | 'child' } | undefined;

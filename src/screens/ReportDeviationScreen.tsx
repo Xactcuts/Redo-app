@@ -25,6 +25,7 @@ import {
   LFV_DRONE_MAP_URL,
   loadDroneLog,
   POLICE_NON_URGENT,
+  POLICE_NON_URGENT_HINT,
   POLICE_TIP_URL,
   PROTECTED_WARNING,
   saveToDroneLog,
@@ -33,14 +34,33 @@ import {
   type DroneReportInput,
 } from '../data/droneReport';
 import type { RootStackParamList } from '../navigation/types';
+import { COAST_GUARD_EMAIL, COAST_GUARD_LC, COAST_GUARD_LC_NOTE, COAST_GUARD_LC_TEL, coastGuardMailto, SEA_INTRO, SEA_TOPICS, SEA_URGENT } from '../data/seaReport';
+import {
+  RECRUIT_ACTIONS,
+  RECRUIT_INTRO,
+  RECRUIT_RELATIVES,
+  RECRUIT_SIGNS,
+  RECRUIT_STEPS,
+  RECRUIT_URGENT,
+  SAPO_BROCHURE_URL,
+  SAPO_PHONE,
+  SAPO_PHONE_NOTE,
+  SAPO_PHONE_TEL,
+  SAPO_TIP_NOTE,
+  SAPO_TIP_URL,
+} from '../data/recruitment';
 import { type Colors, fonts, radius, spacing } from '../theme';
 import { useStyles, useTheme } from '../ThemeContext';
 import { formatDecimal, formatPositionNote, formatSweref, usePosition, type Position } from '../utils/location';
 
 type Props = StackScreenProps<RootStackParamList, 'Report Deviation'>;
-type Tab = 'drone';
+type Tab = 'drone' | 'sea' | 'recruit';
 
-const TABS: { id: Tab; label: string }[] = [{ id: 'drone', label: 'Drönarobservation' }];
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'drone', label: 'Drönare' },
+  { id: 'sea', label: 'Till sjöss' },
+  { id: 'recruit', label: 'Värvning' },
+];
 const STEPS = ['Vilken typ?', 'Hur stor?', 'Lampor?', 'Detaljer', 'Skicka rapport'];
 const STEP_HINTS = [
   'Tryck på den som liknar mest',
@@ -51,15 +71,40 @@ const STEP_HINTS = [
 ];
 
 /**
- * Rapportera det som avviker (ALWAYS_FREE). Del 1: Drönarobservation utan karta.
- * Appen skickar aldrig något själv – användaren kopierar, delar eller skickar och trycker själv på Skicka.
+ * Rapportera det som avviker (ALWAYS_FREE): Drönare, Till sjöss (Kustbevakningen) och Värvning (Säkerhetspolisen).
+ * Appen skickar aldrig något själv – knapparna öppnar telefon, sms, mejl eller webbläsare, och Ring frågar först.
  */
 export default function ReportDeviationScreen({ route }: Props) {
+  const styles = useStyles(makeStyles);
+  const [tab, setTab] = useState<Tab>(route.params?.tab ?? 'drone');
+  return (
+    <ScrollView style={styles.screen} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+      <View style={styles.tabs} accessibilityRole="tablist">
+        {TABS.map((t) => (
+          <Pressable
+            key={t.id}
+            onPress={() => setTab(t.id)}
+            style={[styles.tab, tab === t.id && styles.tabOn]}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: tab === t.id }}
+          >
+            <Text style={[styles.tabText, tab === t.id && styles.tabTextOn]}>{t.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+      {tab === 'drone' && <DroneTab />}
+      {tab === 'sea' && <SeaTab />}
+      {tab === 'recruit' && <RecruitTab />}
+    </ScrollView>
+  );
+}
+
+/** Drönarobservation, del 1 (utan karta). Positionen hämtas bara när den här fliken visas. */
+function DroneTab() {
   const styles = useStyles(makeStyles);
   const { colors } = useTheme();
   const { user } = useAuth();
   const uid = user?.uid ?? null;
-  const [tab, setTab] = useState<Tab>(route.params?.tab ?? 'drone');
 
   const [step, setStep] = useState(0);
   const [input, setInput] = useState<DroneReportInput>(EMPTY_INPUT);
@@ -125,21 +170,7 @@ export default function ReportDeviationScreen({ route }: Props) {
   const removeEntry = async (id: string) => setLog(await deleteFromDroneLog(uid, id));
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-      <View style={styles.tabs} accessibilityRole="tablist">
-        {TABS.map((t) => (
-          <Pressable
-            key={t.id}
-            onPress={() => setTab(t.id)}
-            style={[styles.tab, tab === t.id && styles.tabOn]}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: tab === t.id }}
-          >
-            <Text style={[styles.tabText, tab === t.id && styles.tabTextOn]}>{t.label}</Text>
-          </Pressable>
-        ))}
-      </View>
-
+    <>
       <View style={styles.progress} accessibilityLabel={`Steg ${step + 1} av ${STEPS.length}`}>
         {STEPS.map((s, i) => (
           <View key={s} style={[styles.bar, i <= step && styles.barOn]} />
@@ -272,14 +303,8 @@ export default function ReportDeviationScreen({ route }: Props) {
             </Text>
           )}
           <Action label={`Ring ${POLICE_NON_URGENT}`} onPress={() => callHelpline({ title: `Polisen ${POLICE_NON_URGENT}`, text: '', tel: '11414' })} />
-          <Pressable
-            onPress={() => callHelpline({ title: EMERGENCY, text: '', tel: EMERGENCY })}
-            style={({ pressed }) => [styles.call, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel="Ring 112 vid akut fara"
-          >
-            <Text style={styles.callText}>{`Akut fara? Ring ${EMERGENCY}`}</Text>
-          </Pressable>
+          <Text style={styles.actionNote}>{POLICE_NON_URGENT_HINT}</Text>
+          <EmergencyButton />
 
           {sent && (
             <View style={styles.card}>
@@ -317,7 +342,78 @@ export default function ReportDeviationScreen({ route }: Props) {
           ))}
         </View>
       )}
-    </ScrollView>
+    </>
+  );
+}
+
+// ---- Till sjöss – Kustbevakningen ---------------------------------------------------------------
+
+function SeaTab() {
+  const styles = useStyles(makeStyles);
+  return (
+    <>
+      <Text style={styles.title} accessibilityRole="header">
+        {SEA_INTRO.title}
+      </Text>
+      <View style={styles.card}>
+        <Text style={styles.cardText}>{SEA_INTRO.text}</Text>
+        <Bullets items={SEA_TOPICS} />
+      </View>
+      <View style={styles.warning}>
+        <Text style={styles.warningTitle}>{SEA_URGENT}</Text>
+      </View>
+      <Action
+        label={`Ring Kustbevakningen ${COAST_GUARD_LC}`}
+        onPress={() => callHelpline({ title: `Kustbevakningen ${COAST_GUARD_LC}`, text: '', tel: COAST_GUARD_LC_TEL })}
+        primary
+      />
+      <Text style={styles.actionNote}>{COAST_GUARD_LC_NOTE}</Text>
+      <Action label={`Mejla ${COAST_GUARD_EMAIL}`} onPress={() => Linking.openURL(coastGuardMailto()).catch(() => {})} />
+      <EmergencyButton />
+      <Text style={styles.small}>Appen skickar aldrig något själv. Du trycker alltid själv på Ring eller Skicka.</Text>
+    </>
+  );
+}
+
+// ---- Om någon försöker värva dig – Säkerhetspolisen ----------------------------------------------
+
+function RecruitTab() {
+  const styles = useStyles(makeStyles);
+  return (
+    <>
+      <Text style={styles.title} accessibilityRole="header">
+        {RECRUIT_INTRO.title}
+      </Text>
+      <Text style={styles.hint}>{RECRUIT_INTRO.text}</Text>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Så brukar det gå till</Text>
+        <Bullets items={RECRUIT_STEPS} numbered />
+      </View>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Varningssignaler</Text>
+        <Bullets items={RECRUIT_SIGNS} />
+        <Text style={styles.strong}>{RECRUIT_RELATIVES}</Text>
+      </View>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Vad du gör</Text>
+        <Bullets items={RECRUIT_ACTIONS} numbered />
+      </View>
+
+      <Action
+        label={`Ring Säkerhetspolisen ${SAPO_PHONE}`}
+        onPress={() => callHelpline({ title: `Säkerhetspolisen ${SAPO_PHONE}`, text: '', tel: SAPO_PHONE_TEL })}
+        primary
+      />
+      <Text style={styles.actionNote}>{SAPO_PHONE_NOTE}</Text>
+      <Action label="Öppna Säpos tipsformulär" onPress={() => Linking.openURL(SAPO_TIP_URL).catch(() => {})} />
+      <Text style={styles.actionNote}>{SAPO_TIP_NOTE}</Text>
+      <EmergencyButton label={RECRUIT_URGENT} />
+      <Pressable onPress={() => Linking.openURL(SAPO_BROCHURE_URL).catch(() => {})} style={styles.link} accessibilityRole="link">
+        <Text style={styles.linkText}>Läs mer hos Säkerhetspolisen ↗</Text>
+      </Pressable>
+      <Text style={styles.small}>Appen sparar inga anteckningar om det här. Skriv ner det på papper eller berätta för din säkerhetsansvarige.</Text>
+    </>
   );
 }
 
@@ -391,6 +487,35 @@ function Chips<T extends string>({
   );
 }
 
+function Bullets({ items, numbered }: { items: readonly string[]; numbered?: boolean }) {
+  const styles = useStyles(makeStyles);
+  return (
+    <View style={styles.bullets}>
+      {items.map((t, i) => (
+        <View key={t} style={styles.bulletRow}>
+          <Text style={styles.bulletMark}>{numbered ? `${i + 1}.` : '•'}</Text>
+          <Text style={styles.bulletText}>{t}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Röd knapp för 112. Frågar alltid först (callHelpline). */
+function EmergencyButton({ label = `Akut fara? Ring ${EMERGENCY}` }: { label?: string }) {
+  const styles = useStyles(makeStyles);
+  return (
+    <Pressable
+      onPress={() => callHelpline({ title: EMERGENCY, text: '', tel: EMERGENCY })}
+      style={({ pressed }) => [styles.call, pressed && styles.pressed]}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+    >
+      <Text style={styles.callText}>{label}</Text>
+    </Pressable>
+  );
+}
+
 function Action({ label, onPress, primary, flex }: { label: string; onPress: () => void; primary?: boolean; flex?: boolean }) {
   const styles = useStyles(makeStyles);
   return (
@@ -460,7 +585,13 @@ const makeStyles = (colors: Colors) =>
     actionText: { fontSize: 16, fontWeight: '700', color: colors.text },
     actionTextPrimary: { color: colors.onAccent },
     call: { backgroundColor: colors.danger, borderRadius: radius.md, paddingVertical: 14, alignItems: 'center', marginTop: spacing.sm },
-    callText: { color: colors.onDanger, fontWeight: '800', fontSize: 16 },
+    callText: { color: colors.onDanger, fontWeight: '800', fontSize: 16, textAlign: 'center', paddingHorizontal: spacing.sm },
+    actionNote: { fontSize: 13, color: colors.muted, textAlign: 'center', marginTop: 4 },
+    strong: { fontSize: 15, fontWeight: '700', color: colors.text, marginTop: spacing.sm },
+    bullets: { marginTop: spacing.sm },
+    bulletRow: { flexDirection: 'row', marginTop: 6 },
+    bulletMark: { width: 22, fontSize: 15, color: colors.accentText, fontWeight: '700' },
+    bulletText: { flex: 1, fontSize: 15, color: colors.text, lineHeight: 22 },
     nav: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md, marginBottom: spacing.md },
     logItem: { borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.sm, marginTop: spacing.sm },
     logDate: { fontFamily: fonts.label, fontSize: 11, color: colors.accentText, textTransform: 'uppercase' },

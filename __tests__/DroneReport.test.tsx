@@ -163,9 +163,10 @@ test('knapparna gör bara något när användaren trycker, och Ring frågar för
   expect(openURL).toHaveBeenLastCalledWith(POLICE_TIP_URL);
   expect(texts(r)).toContain(COPIED_FOR_POLICE);
 
+  expect(texts(r)).toContain("Säg 'tips' i talsvaret");
   const calls = openURL.mock.calls.length;
   await press(byText(r, 'Ring 114 14'));
-  await press(byLabel(r, 'Ring 112 vid akut fara'));
+  await press(byLabel(r, 'Akut fara? Ring 112'));
   expect(alert).toHaveBeenCalledTimes(2);
   expect(openURL.mock.calls.length).toBe(calls); // inget samtal utan att användaren bekräftar
   await ReactTestRenderer.act(() => r.unmount());

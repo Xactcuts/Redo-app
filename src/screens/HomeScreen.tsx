@@ -172,7 +172,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
       { emoji: '📡', title: 'Lägesbild', text: 'Följ läget just nu – myndigheter först, sedan flyg i realtid', route: 'Situation' },
       { emoji: '📢', title: 'VMA och Hesa Fredrik', text: 'Lyssna på signalerna och se när nästa provlarm är', route: 'Warning Signals' },
       { emoji: '🔎', title: 'Källkritik', text: 'Kolla innan du delar – varningstecken och pålitliga källor', route: 'Source Criticism' },
-      { emoji: '👁️', title: 'Rapportera det som avviker', text: 'Såg du en drönare? Gör en rapport till Polisen', route: 'Report Deviation' },
+      { emoji: '👁️', title: 'Rapportera det som avviker', text: 'Drönare, misstänkt till sjöss eller försök att värva dig', route: 'Report Deviation' },
       { emoji: '🎖️', title: 'Totalförsvarsplikt', text: 'Värnplikt, civilplikt och "Är jag krigsplacerad?"', route: 'Total Defence' },
       { emoji: '🤝', title: 'Hitta din roll', text: 'Frivilliga organisationer där du gör skillnad', route: 'Volunteering' },
     ],

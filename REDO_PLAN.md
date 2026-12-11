@@ -241,11 +241,14 @@ Se tabellen. Bygg i den ordning som passar, men **32, 33 och 34 först**.
 Ny skärm `Report Deviation` i gruppen Totalförsvaret. Nivå **Gratis** (ALWAYS_FREE). Användaren gör en rapport enligt de sju S:en och skickar den själv – appen skickar aldrig något.
 
 - **Del 1 – klar 2026-12-11:** fliken Drönarobservation i fem steg (typ, storlek och lampor med bilder, detaljer med automatisk tid och position i WGS 84 och SWEREF 99 TM, och skicka). Knapparna Kopiera rapport, Dela, Skicka sms, Tipsa polisen, Ring 114 14 och Ring 112. Lokal logg (`droneLog:`) som kan raderas. `// GRANSKA` mot Polisen och Försvarsmakten.
+- **Del 1b – klar 2026-12-11:** flikarna **Till sjöss** (Kustbevakningens ledningscentral 0776-70 60 00 och lc@kustbevakningen.se) och **Värvning** (Säkerhetspolisens råd om värvningsförsök, 010-568 70 00, krypterat tipsformulär och broschyren Personlig säkerhet). Gratis, inget sparas, Ring frågar först. `// GRANSKA` mot Kustbevakningen och Säkerhetspolisen.
+- **Att kontrollera:** ska allmänheten tipsa Marinen direkt (tips@mil.se, vakthavande befäl)? Står bara som `// KONTROLLERA` i `src/data/seaReport.ts`.
 - **Del 2 – att göra:**
   - Flygväg på karta: användaren trycker ut var drönaren flög (punkter med tid, riktning och höjd), som i skisserna i `claude-input/dronare`.
   - Kartbild som följer med rapporten.
   - E-post med bilaga (rapport och kartbild), öppnad i användarens egen mejlapp.
   - **Enterprise:** sparade mottagare, till exempel "Skicka till vaktcentralen". Mottagarna sätts av organisationen. Själva rapporten och knapparna för Polisen, 114 14 och 112 förblir gratis.
+  - **Enterprise, fliken Värvning:** organisationens egen säkerhetsansvarige som första kontakt (namn och nummer satta av organisationen), före Säkerhetspolisen. Byggs inte nu. Anteckningar om värvningsförsök sparas aldrig i appen, inte heller i Enterprise.
 
 ---
 
