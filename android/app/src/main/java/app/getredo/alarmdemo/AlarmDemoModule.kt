@@ -128,7 +128,7 @@ class AlarmDemoModule(context: ReactApplicationContext) : ReactContextBaseJavaMo
       if (pm.isInteractive) return
       pm.newWakeLock(
         PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP,
-        "MentalHealthApp:alarmDemo",
+        "REDO:alarmDemo",
       ).acquire(5000)
     } catch (_: Throwable) {}
   }

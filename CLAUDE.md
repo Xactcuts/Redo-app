@@ -2,8 +2,8 @@
 
 **REDO** är en svensk app i React Native för psykisk hälsa, stöd i kris och beredskap. Undertexten är "Stöd och beredskap – när det behövs". Användaren kan öppna appen utan konto. Inloggning behövs bara för att spara data som humörlogg, trygghetsplan och substanslogg. Allt i gränssnittet är på svenska.
 
-> Projektet ligger i `D:\Mental\MentalHealthApp`.
-> Namnet under appikonen är REDO (Android `strings.xml`, iOS `CFBundleDisplayName`). **Android-paketnamnet är `app.getredo`** (`applicationId` och `namespace` i `android/app/build.gradle`, Kotlin-koden i `android/app/src/main/java/app/getredo/`), bytt från `com.mentalhealthapp` 2026-12-11. Det interna namnet `MentalHealthApp` (`app.json`, `package.json`, `getMainComponentName`, `rootProject.name` och hela iOS-projektet) är kvar med flit, eftersom ett byte bryter bygget. Länken `mentalhealthapp://alarm-demo` och User-Agent-strängarna står också kvar.
+> Projektet ligger i `C:\dev\Redo-app` på laptopen (repot github.com/Xactcuts/Redo-app).
+> Namnet under appikonen är REDO (Android `strings.xml`, iOS `CFBundleDisplayName`). **Android-paketnamnet är `app.getredo`** (`applicationId` och `namespace` i `android/app/build.gradle`, Kotlin-koden i `android/app/src/main/java/app/getredo/`), bytt från `com.mentalhealthapp` 2026-12-11. Det interna namnet `MentalHealthApp` (`app.json`, `package.json`, `getMainComponentName`, `rootProject.name` och hela iOS-projektet) är kvar med flit, eftersom ett byte bryter bygget. Larmdemons länk heter `redo://alarm-demo`, och User-Agent i nätanrop är `REDO/1.0 (+https://getredo.app; kontakt@getredo.app)` (Fjällkartan `REDO-Fjallkartan/1.0 (…)`).
 
 ## Vad appen gör
 
@@ -87,7 +87,7 @@ Skarp stil: rubrik i `fonts.label` med versaler och spärrning, och korten får 
 - `store.ts`: roll, tillhörighet, lägesbild per byggnad (`statuses`), "I säkerhet" per larm (`selfSafe`) och logg. Roll, tillhörighet och logg sparas lokalt (`alarmDemo:role`, `alarmDemo:membership`, `alarmDemo:log`, högst 50 rader) och rensas av `clearLocalData`.
 - `simulation.ts`: `createPeople` ger påhittade personer per byggnad (förnamn och initial, med frö). Ungefär 95 % svarar inom 30 s. Den egna telefonen ingår i sin byggnad.
 - `types.ts`: larmtyper och larm. `alarmTexts.ts`: texter, färger och `SENDER` per larmtyp. Notisens rubrik börjar alltid med "DEMO".
-- `notifier.ts`: hur larmet når telefonen. I demon är det en lokal notis via `AlarmDemoModule.kt` (`android/.../alarmdemo/`). Fördröjningen sköts i den inbyggda Android-delen, så den fungerar med låst skärm. Där finns också ljusstyrka och ljudlöst, länken `mentalhealthapp://alarm-demo?…` och `parseAlarmUrl`. **En riktig version byter `sendDemoAlarm` mot push från en server.** Utan inbyggd modul (iOS) eller utan behörighet öppnas larmskärmen direkt i appen.
+- `notifier.ts`: hur larmet når telefonen. I demon är det en lokal notis via `AlarmDemoModule.kt` (`android/.../alarmdemo/`). Fördröjningen sköts i den inbyggda Android-delen, så den fungerar med låst skärm. Där finns också ljusstyrka och ljudlöst, länken `redo://alarm-demo?…` och `parseAlarmUrl`. Länken går bara inom appen (explicit intent till `MainActivity`). Manifestet har **med flit inget intent-filter** för `redo://`, så att andra appar och webbsidor inte kan öppna larmskärmen. **En riktig version byter `sendDemoAlarm` mot push från en server.** Utan inbyggd modul (iOS) eller utan behörighet öppnas larmskärmen direkt i appen.
 - `linking.ts`: öppnar larmskärmen när man trycker på notisen (`navigationRef` i `App.tsx`). `HiddenEntry.tsx`: den dolda vägen. `DemoBadge.tsx`: DEMO-skylten.
 - Behörigheter i manifestet: `POST_NOTIFICATIONS` (frågas när centralen öppnas), `ACCESS_NOTIFICATION_POLICY` (ljudlöst), `USE_FULL_SCREEN_INTENT` och `WAKE_LOCK`.
 - **Tända skärmen:** en vanlig notis tänder inte skärmen. Användaren upptäckte det på en Samsung S24 Ultra 2026-11-30. Därför är notisen ett **fullskärmslarm** (`setFullScreenIntent`, kategori ALARM), som när ett samtal kommer in, och en kort wake lock väcker telefonen om fullskärmslarm inte är tillåtet.
@@ -226,7 +226,7 @@ Principerna godkändes 2026-12-05 och gäller all ny kod och allt nytt innehåll
 - **Emulator:** AVD `Pixel_8_API_36` med WHPX-acceleration.
 - **APK:** kör `cd android && gradlew assembleRelease` med Gradle 9.4.1. Bygget signeras med debug-nyckeln.
   - Utdata hamnar i `android/app/build/outputs/apk/release/app-release.apk`.
-  - Senaste kopian ligger i `D:\Mental\MentalHealthApp-test.apk`.
+  - Senaste kopian sparas som `C:\dev\REDO-test.apk` (utanför repot, så att den aldrig kan committas).
 - **Behörigheter i `AndroidManifest.xml`:** INTERNET, platsbehörigheterna och VIBRATE. Utan VIBRATE kraschar appen vid `Vibration.vibrate`.
 - **Emulatortest:** `adb emu geo fix 18.0649 59.33258` sätter en position. Skärmbilder tas med `adb shell screencap -p /sdcard/s.png` följt av `adb pull`. PowerShell-omdirigering förstör PNG-filen.
 - **Kända fallgropar:**
@@ -249,6 +249,7 @@ npm test
 ## Status
 
 **Klart**
+- **REDO-namn i nätanrop och larmlänk 2026-12-11** (sammanslagen med `main`): User-Agent i `aed.ts`, `TrailMapHttp.kt` och `update-fjall-pois.js` är `REDO/1.0 (+https://getredo.app; kontakt@getredo.app)` respektive `REDO-Fjallkartan/1.0 (…)`, wake lock-taggen heter `REDO:alarmDemo` och larmlänken `redo://alarm-demo` (utan intent-filter). tsc, eslint och 63 sviter/340 tester gick igenom. **Provad på telefon (Samsung S24 Ultra) 2026-12-11 och fungerade.**
 - **Android-paketnamnet är bytt till `app.getredo` 2026-12-11** (sammanslagen med `main`): `applicationId`, `namespace` och Kotlin-paketet (även `alarmdemo`). iOS är inte ändrat. tsc, eslint och 63 sviter/340 tester gick igenom. **Provad på telefon (Samsung S24 Ultra) 2026-12-11 och fungerade.** Kör `gradlew clean` före första bygget efter bytet. Appen installeras som en ny app bredvid den gamla `com.mentalhealthapp`, och lokal data följer inte med.
 - **Inför release 2026-12-11** (sammanslagen med `main`): versionsraden i Inställningar visar "· utvecklingsversion" bara i utvecklar- och testbygget (`canOverrideTier()`), `npm test` kör `jest --maxWorkers=4`, och `RELEASE_CHECKLIST.md` samlar allt som måste göras före publicering. 63 testsviter och 340 tester.
 - **Hemsidans tema är infört 2026-12-02** (`REDO_TEMA.md`, steg 1–6): färger och former (Dagberedskap/Nattberedskap), typsnitten Barlow Condensed och IBM Plex Mono, logotypen som sköld, ny startsida (gul remsa, beredskapskollen och grupperna), skarp och mjuk stil på skärmarna, och appikon, adaptiv ikon, iOS-ikon och startskärm. Kontrollerat i emulatorn efter varje steg.

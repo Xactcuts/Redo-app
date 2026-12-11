@@ -75,8 +75,9 @@ Allt här ska vara klart innan appen laddas upp till Google Play (och App Store)
 
 ## 7. Google Play
 
-- [x] **Paketnamnet:** bytt från `com.mentalhealthapp` till `app.getredo` 2026-12-11 (`applicationId` och `namespace` i `android/app/build.gradle`, Kotlin-paketet i `android/app/src/main/java/app/getredo/`). **Det går aldrig att ändra efter första publiceringen.** Modulnamnet `MentalHealthApp` (`app.json`, `getMainComponentName`), länken `mentalhealthapp://alarm-demo` och User-Agent-strängarna står kvar med flit.
-  - [ ] Bygg och prova på telefon efter bytet (kör `gradlew clean` först). Appen installeras som en ny app – avinstallera den gamla `com.mentalhealthapp`.
+- [x] **Paketnamnet:** bytt från `com.mentalhealthapp` till `app.getredo` 2026-12-11 (`applicationId` och `namespace` i `android/app/build.gradle`, Kotlin-paketet i `android/app/src/main/java/app/getredo/`). **Det går aldrig att ändra efter första publiceringen.** Modulnamnet `MentalHealthApp` (`app.json`, `getMainComponentName`), står kvar med flit. Larmlänken heter `redo://alarm-demo` och User-Agent `REDO/1.0 (+https://getredo.app; kontakt@getredo.app)` (bytt 2026-12-11).
+- [ ] Kontrollera att kontakt@getredo.app tar emot mejl – adressen står i User-Agent för Overpass och OpenFreeMap, som kan höra av sig vid problem.
+  - [x] Bygg och prova på telefon efter bytet (kör `gradlew clean` först). Appen installeras som en ny app – avinstallera den gamla `com.mentalhealthapp`. Provad på telefon (Samsung S24 Ultra) 2026-12-11 och fungerade.
 - [ ] **Release-nyckeln:** skapa en egen nyckel (`keytool -genkeypair …`) och byt `signingConfig` för release i `android/app/build.gradle` – i dag signeras release med debug-nyckeln.
   - [ ] Nyckeln får **aldrig** committas. Kontrollera `.gitignore`: `*.keystore` (utom `debug.keystore`), `*.jks` och `keystore.properties` ignoreras (tillagt 2026-12-11). Kontrollera med `git status` att nyckeln inte syns.
   - [ ] Lösenordet sparas i **Bitwarden**.

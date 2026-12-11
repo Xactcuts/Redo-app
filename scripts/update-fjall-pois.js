@@ -40,7 +40,7 @@ async function fetchBox(b) {
       try {
         const res = await fetch(url, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'MentalHealthApp-Fjallkartan/1.0 (build script)' },
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'REDO-Fjallkartan/1.0 (+https://getredo.app; kontakt@getredo.app)' },
           body: 'data=' + encodeURIComponent(query(b)),
           signal: AbortSignal.timeout(150000),
         });

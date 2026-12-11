@@ -82,7 +82,7 @@ async function searchOnce(lat: number, lon: number, radius: number): Promise<Osm
   try {
     const res = await fetch(OVERPASS_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'MentalHealthApp' },
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'REDO/1.0 (+https://getredo.app; kontakt@getredo.app)' },
       body: `data=${encodeURIComponent(buildQuery(lat, lon, radius))}`,
       signal: controller.signal,
     });

@@ -64,7 +64,7 @@ test('länken i notisen bär byggnad och plats och kan bara öppna larmskärmen'
   const url = alarmUrl({ id: '42', type: 'evacuate', message: 'Hus B & C', building: 'Stadshuset', place: 'Plan 4, kontor' });
   expect(parseAlarmUrl(url)).toEqual({ id: '42', type: 'evacuate', message: 'Hus B & C', building: 'Stadshuset', place: 'Plan 4, kontor' });
   expect(parseAlarmUrl('tel:112')).toBeNull();
-  expect(parseAlarmUrl('mentalhealthapp://alarm-demo?id=1&type=fake')).toBeNull();
+  expect(parseAlarmUrl('redo://alarm-demo?id=1&type=fake')).toBeNull();
 });
 
 test('bekräftelse och resultat med rätt antal mottagare', () => {

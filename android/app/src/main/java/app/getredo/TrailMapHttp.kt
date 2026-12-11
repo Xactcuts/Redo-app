@@ -12,7 +12,7 @@ import org.maplibre.android.module.http.HttpRequestUtil
  * och ett eget User-Agent som visar vilken app som hämtar.
  */
 object TrailMapHttp {
-  private const val USER_AGENT = "MentalHealthApp-Fjallkartan/1.0 (Android)"
+  private const val USER_AGENT = "REDO-Fjallkartan/1.0 (+https://getredo.app; kontakt@getredo.app)"
 
   fun install(context: Context) {
     // MapLibre måste startas innan nätverksklienten kan bytas (samma anrop som kartbiblioteket gör).

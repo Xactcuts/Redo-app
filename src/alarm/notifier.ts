@@ -20,7 +20,7 @@ const native = (): AlarmDemoNative | undefined => NativeModules.AlarmDemo;
 
 // ---- Länken i notisen ------------------------------------------------------------------------
 
-const SCHEME = 'mentalhealthapp://alarm-demo';
+const SCHEME = 'redo://alarm-demo';
 
 export type AlarmLink = { id: string; type: AlarmType; message?: string; building?: string; place?: string };
 
