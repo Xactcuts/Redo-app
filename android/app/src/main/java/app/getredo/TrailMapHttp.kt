@@ -1,4 +1,4 @@
-package com.mentalhealthapp
+package app.getredo
 
 import android.content.Context
 import okhttp3.Dispatcher

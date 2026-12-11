@@ -3,7 +3,7 @@
 **REDO** är en svensk app i React Native för psykisk hälsa, stöd i kris och beredskap. Undertexten är "Stöd och beredskap – när det behövs". Användaren kan öppna appen utan konto. Inloggning behövs bara för att spara data som humörlogg, trygghetsplan och substanslogg. Allt i gränssnittet är på svenska.
 
 > Projektet ligger i `D:\Mental\MentalHealthApp`.
-> Namnet under appikonen är REDO (Android `strings.xml`, iOS `CFBundleDisplayName`). Det interna namnet `MentalHealthApp` (paket, `app.json` och modulnamn) är kvar med flit, eftersom ett byte bryter bygget.
+> Namnet under appikonen är REDO (Android `strings.xml`, iOS `CFBundleDisplayName`). **Android-paketnamnet är `app.getredo`** (`applicationId` och `namespace` i `android/app/build.gradle`, Kotlin-koden i `android/app/src/main/java/app/getredo/`), bytt från `com.mentalhealthapp` 2026-12-11. Det interna namnet `MentalHealthApp` (`app.json`, `package.json`, `getMainComponentName`, `rootProject.name` och hela iOS-projektet) är kvar med flit, eftersom ett byte bryter bygget. Länken `mentalhealthapp://alarm-demo` och User-Agent-strängarna står också kvar.
 
 ## Vad appen gör
 
@@ -249,6 +249,7 @@ npm test
 ## Status
 
 **Klart**
+- **Android-paketnamnet är bytt till `app.getredo` 2026-12-11** (sammanslagen med `main`): `applicationId`, `namespace` och Kotlin-paketet (även `alarmdemo`). iOS är inte ändrat. tsc, eslint och 63 sviter/340 tester gick igenom. **Provad på telefon (Samsung S24 Ultra) 2026-12-11 och fungerade.** Kör `gradlew clean` före första bygget efter bytet. Appen installeras som en ny app bredvid den gamla `com.mentalhealthapp`, och lokal data följer inte med.
 - **Inför release 2026-12-11** (sammanslagen med `main`): versionsraden i Inställningar visar "· utvecklingsversion" bara i utvecklar- och testbygget (`canOverrideTier()`), `npm test` kör `jest --maxWorkers=4`, och `RELEASE_CHECKLIST.md` samlar allt som måste göras före publicering. 63 testsviter och 340 tester.
 - **Hemsidans tema är infört 2026-12-02** (`REDO_TEMA.md`, steg 1–6): färger och former (Dagberedskap/Nattberedskap), typsnitten Barlow Condensed och IBM Plex Mono, logotypen som sköld, ny startsida (gul remsa, beredskapskollen och grupperna), skarp och mjuk stil på skärmarna, och appikon, adaptiv ikon, iOS-ikon och startskärm. Kontrollerat i emulatorn efter varje steg.
 - Alla skärmar ovan är sammanslagna med de inklistrade engelska skärmarna och har svensk text.

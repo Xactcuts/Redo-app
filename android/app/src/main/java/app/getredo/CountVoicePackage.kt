@@ -1,13 +1,13 @@
-package com.mentalhealthapp.alarmdemo
+package app.getredo
 
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.uimanager.ViewManager
 
-class AlarmDemoPackage : ReactPackage {
+class CountVoicePackage : ReactPackage {
   override fun createNativeModules(reactContext: ReactApplicationContext): List<NativeModule> =
-    listOf(AlarmDemoModule(reactContext))
+    listOf(CountVoiceModule(reactContext))
 
   override fun createViewManagers(reactContext: ReactApplicationContext): List<ViewManager<*, *>> = emptyList()
 }

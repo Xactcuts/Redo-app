@@ -1,4 +1,4 @@
-package com.mentalhealthapp.alarmdemo
+package app.getredo.alarmdemo
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -20,7 +20,7 @@ import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContextBaseJavaModule
 import com.facebook.react.bridge.ReactMethod
-import com.mentalhealthapp.MainActivity
+import app.getredo.MainActivity
 
 /**
  * DEMO av larmmodulen – inte en riktig larmtjänst.

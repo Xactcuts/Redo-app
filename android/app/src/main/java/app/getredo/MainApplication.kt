@@ -1,4 +1,4 @@
-package com.mentalhealthapp
+package app.getredo
 
 import android.app.Application
 import com.facebook.react.PackageList
@@ -17,7 +17,7 @@ class MainApplication : Application(), ReactApplication {
           // Egen modul: spelar in räkneorden till HLR-röstguiden med telefonens talmotor.
           add(CountVoicePackage())
           // DEMO av larmmodulen: lokal notis, ljusstyrka och ljudlöst (inget skickas över nätet).
-          add(com.mentalhealthapp.alarmdemo.AlarmDemoPackage())
+          add(app.getredo.alarmdemo.AlarmDemoPackage())
         },
     )
   }

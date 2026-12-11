@@ -1,4 +1,4 @@
-package com.mentalhealthapp
+package app.getredo
 
 import android.os.Bundle
 import android.os.Handler

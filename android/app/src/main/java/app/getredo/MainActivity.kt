@@ -1,4 +1,4 @@
-package com.mentalhealthapp
+package app.getredo
 
 import android.content.Intent
 import android.os.Build
@@ -8,7 +8,7 @@ import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
-import com.mentalhealthapp.alarmdemo.AlarmDemoModule
+import app.getredo.alarmdemo.AlarmDemoModule
 
 class MainActivity : ReactActivity() {
 

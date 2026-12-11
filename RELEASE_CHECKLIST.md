@@ -75,7 +75,8 @@ Allt här ska vara klart innan appen laddas upp till Google Play (och App Store)
 
 ## 7. Google Play
 
-- [ ] **Paketnamnet:** överväg att byta `com.mentalhealthapp` (`applicationId` i `android/app/build.gradle`) till något som hör till REDO, till exempel `app.getredo`, **innan första publiceringen – det går aldrig att ändra efteråt.** Ett byte kräver också nytt paket i Kotlin-koden (`MainActivity`, `MainApplication`, larmdemon och de egna modulerna) och nytt `namespace`. Länken `mentalhealthapp://alarm-demo` kan stå kvar.
+- [x] **Paketnamnet:** bytt från `com.mentalhealthapp` till `app.getredo` 2026-12-11 (`applicationId` och `namespace` i `android/app/build.gradle`, Kotlin-paketet i `android/app/src/main/java/app/getredo/`). **Det går aldrig att ändra efter första publiceringen.** Modulnamnet `MentalHealthApp` (`app.json`, `getMainComponentName`), länken `mentalhealthapp://alarm-demo` och User-Agent-strängarna står kvar med flit.
+  - [ ] Bygg och prova på telefon efter bytet (kör `gradlew clean` först). Appen installeras som en ny app – avinstallera den gamla `com.mentalhealthapp`.
 - [ ] **Release-nyckeln:** skapa en egen nyckel (`keytool -genkeypair …`) och byt `signingConfig` för release i `android/app/build.gradle` – i dag signeras release med debug-nyckeln.
   - [ ] Nyckeln får **aldrig** committas. Kontrollera `.gitignore`: `*.keystore` (utom `debug.keystore`), `*.jks` och `keystore.properties` ignoreras (tillagt 2026-12-11). Kontrollera med `git status` att nyckeln inte syns.
   - [ ] Lösenordet sparas i **Bitwarden**.
@@ -92,6 +93,7 @@ Allt här ska vara klart innan appen laddas upp till Google Play (och App Store)
 
 - [ ] Kontrollera namnet REDO och sköldmärket hos PRV och EUIPO. Inga logotyper eller färger som kan förväxlas med Försvarsmakten eller MCF (Nästa steg 15).
 - [ ] Bygg iOS i Xcode en gång och kontrollera appikonen och startskärmen. Konfigurera Fjällkartan för iOS (Nästa steg 15).
+- [ ] iOS bundle-id: sätt `PRODUCT_BUNDLE_IDENTIFIER` till `app.getredo` (samma som Android) innan första publiceringen i App Store – det går inte att ändra efteråt.
 - [ ] Prova sms till flera mottagare på en riktig iPhone (Jag är i säkerhet och Min trygga krets, Nästa steg 32 och 41).
 
 ## 9. Sista kontrollen
