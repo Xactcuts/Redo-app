@@ -50,6 +50,7 @@ import HomeFireScreen from './src/screens/HomeFireScreen';
 import WarningSignalsScreen from './src/screens/WarningSignalsScreen';
 import TotalDefenceScreen from './src/screens/TotalDefenceScreen';
 import SourceCriticismScreen from './src/screens/SourceCriticismScreen';
+import ReportDeviationScreen from './src/screens/ReportDeviationScreen';
 import IceSafetyScreen from './src/screens/IceSafetyScreen';
 import RightOfAccessScreen from './src/screens/RightOfAccessScreen';
 import LostScreen from './src/screens/LostScreen';
@@ -189,6 +190,7 @@ function RootNavigator() {
             <Stack.Screen name="Warning Signals" component={WarningSignalsScreen} options={{ title: 'VMA och Hesa Fredrik' }} />
             <Stack.Screen name="Total Defence" component={TotalDefenceScreen} options={{ title: 'Totalförsvarsplikt' }} />
             <Stack.Screen name="Source Criticism" component={SourceCriticismScreen} options={{ title: 'Källkritik' }} />
+            <Stack.Screen name="Report Deviation" component={ReportDeviationScreen} options={{ title: 'Rapportera det som avviker' }} />
             <Stack.Screen name="Ice Safety" component={IceSafetyScreen} options={{ title: 'Isvett' }} />
             <Stack.Screen name="Right Of Access" component={RightOfAccessScreen} options={{ title: 'Allemansrätten' }} />
             <Stack.Screen name="Lost" component={LostScreen} options={{ title: 'Gå vilse' }} />
