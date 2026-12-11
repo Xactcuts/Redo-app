@@ -23,6 +23,7 @@ import DemoPositionPicker from '../components/DemoPositionPicker';
 import FeedbackButton from '../components/FeedbackButton';
 import { APP_VERSION_LABEL } from '../appVersion';
 import { useEntitlement } from '../access/EntitlementContext';
+import { canOverrideTier } from '../access/override';
 import { TIER_LABEL } from '../access/tiers';
 import { LoginPrompt } from '../components/RequireAuth';
 import { PRIVACY_VERSION } from '../data/privacyPolicy';
@@ -267,7 +268,7 @@ export default function SettingsScreen({ navigation }: Props) {
           <Text style={styles.cardText}>
             REDO är ett stöd och ersätter inte vård. Vi läser inte det du skriver. Vid akut fara – ring 112.
           </Text>
-          <Text style={[styles.meta, styles.spaced]}>{`Version ${APP_VERSION_LABEL} · utvecklingsversion`}</Text>
+          <Text style={[styles.meta, styles.spaced]}>{`Version ${APP_VERSION_LABEL}${canOverrideTier() ? ' · utvecklingsversion' : ''}`}</Text>
         </View>
         <FeedbackButton />
       </ScrollView>

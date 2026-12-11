@@ -33,6 +33,9 @@ local.properties
 .cxx/
 *.keystore
 !debug.keystore
+# Release-nyckeln och dess lösenord får aldrig committas (RELEASE_CHECKLIST.md).
+*.jks
+keystore.properties
 .kotlin/
 
 # node.js

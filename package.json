@@ -8,7 +8,7 @@
     "lint": "eslint .",
     "postinstall": "node scripts/fetch-audio-api-binaries.js",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest --maxWorkers=4"
   },
   "dependencies": {
     "@maplibre/maplibre-react-native": "^11.5.1",

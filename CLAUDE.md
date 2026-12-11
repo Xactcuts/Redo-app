@@ -78,7 +78,7 @@ Skarp stil: rubrik i `fonts.label` med versaler och spärrning, och korten får 
 | Före och efter arbetet (`Work Safety`, param `tab`) | Fliken Före har "Fem steg innan" (ett steg i taget, ett "nej" stoppar) och en checklista för pre-job briefing. Fliken Efter har post-job debriefing med fyra frågor, en avslutschecklista och en länk till Krishantering. Fliken Verktyg har STAR, trevägskommunikation, kollegakontroll, felfällor, överlämning med mera. Checklistorna sparas lokalt (`jobBrief:`, `jobDebrief:`). Data ligger i `src/data/workSafety.ts`. |
 | Visselblåsare (`Whistleblower`) – **ALWAYS_FREE** (beslut 2026-12-11) | Guide om rättigheter och kanaler, plus egen dokumentation lokalt med upp till 3 bilder. **Inget skickas någonstans.** |
 | Nivåer (`Upgrade`, param `tier`) | Fas 1: information om de tre nivåerna (Gratis, Premium och Företag) och vad de ger. Inga köp än. Nås från `UpgradePrompt` och Inställningar → Nivå. |
-| Inställningar, Integritetspolicy | GDPR: export, radering av data och konto, samtycke. **Utseende** (`AppearancePicker`): Automatiskt efter tid (07–21, standard), Följ telefonens inställning, Alltid ljust eller Alltid mörkt. Valet sparas lokalt under nyckeln `appearance`. **Diskret läge** (`DvHiddenSwitch`): dölj Våld i nära relationer från startsidan, sparas lokalt under nyckeln `dvHidden`. **Demoposition** (`DemoPositionPicker`, bara när `canOverrideTier()` är sant, under Testa nivåer): Av, Gimo (Östhammar), Sysslebäck (Torsby), Munkfors centrum, Sälen fjäll eller Stockholm City. Sparas lokalt under `devPosition:selected`. Markeringen "Demoposition" syns bara här. **Om appen** visar `APP_VERSION_LABEL` från `src/appVersion.ts` – det enda stället appen hämtar versionen från, och det ska stämma med `versionName`/`versionCode` i `android/app/build.gradle` (testas). **Saknar du något? Tipsa oss** (`src/components/FeedbackButton.tsx`, även sist på startsidan): öppnar mejlappen med `mailto:kontakt@getredo.app`, ämnet "Önskemål till REDO" och bara appversion och plattform ifyllda (`src/data/feedback.ts` – funktionerna tar inga argument, så hälsa, position, nivå eller annan data kan inte följa med). Ingen server. Finns ingen mejlapp (`Linking.openURL` misslyckas) visas adressen och knappen "Kopiera adressen". Testerna finns i `__tests__/Feedback.test.tsx`. |
+| Inställningar, Integritetspolicy | GDPR: export, radering av data och konto, samtycke. **Utseende** (`AppearancePicker`): Automatiskt efter tid (07–21, standard), Följ telefonens inställning, Alltid ljust eller Alltid mörkt. Valet sparas lokalt under nyckeln `appearance`. **Diskret läge** (`DvHiddenSwitch`): dölj Våld i nära relationer från startsidan, sparas lokalt under nyckeln `dvHidden`. **Demoposition** (`DemoPositionPicker`, bara när `canOverrideTier()` är sant, under Testa nivåer): Av, Gimo (Östhammar), Sysslebäck (Torsby), Munkfors centrum, Sälen fjäll eller Stockholm City. Sparas lokalt under `devPosition:selected`. Markeringen "Demoposition" syns bara här. **Om appen** visar `APP_VERSION_LABEL` från `src/appVersion.ts`, följt av "· utvecklingsversion" bara när `canOverrideTier()` är sant (utvecklar- och testbygget, testat i `__tests__/SettingsVersion.test.tsx`) – det enda stället appen hämtar versionen från, och det ska stämma med `versionName`/`versionCode` i `android/app/build.gradle` (testas). **Saknar du något? Tipsa oss** (`src/components/FeedbackButton.tsx`, även sist på startsidan): öppnar mejlappen med `mailto:kontakt@getredo.app`, ämnet "Önskemål till REDO" och bara appversion och plattform ifyllda (`src/data/feedback.ts` – funktionerna tar inga argument, så hälsa, position, nivå eller annan data kan inte följa med). Ingen server. Finns ingen mejlapp (`Linking.openURL` misslyckas) visas adressen och knappen "Kopiera adressen". Testerna finns i `__tests__/Feedback.test.tsx`. |
 | Login | Visas som modal. Har samtyckesrutor och "✕ Fortsätt utan konto". |
 
 **Larmmodulen (DEMO) i `src/alarm`** – byggd för att kunna bytas mot en riktig version:
@@ -153,7 +153,7 @@ Skarp stil: rubrik i `fonts.label` med versaler och spärrning, och korten får 
 - **Ljud:** `react-native-audio-api` 1.0 skapar sirenen med en oscillator, utan ljudfil. `react-native-volume-manager` 2.2 höjer volymen och återställer den sedan. Ljudpaketet lägger inte till någon mikrofonbehörighet.
 - **Bildval:** react-native-image-picker 8.3. iOS har `NSPhotoLibraryUsageDescription` i Info.plist.
 - **Urklipp:** `@react-native-clipboard/clipboard` 1.17 (Tipsa oss → Kopiera adressen). Bara lokalt, skickar inget. Mocken (paketets egen) ligger i `jest.setup.js`.
-- **Tester:** Jest med `@react-native/jest-preset`. Det finns 62 sviter och 338 tester (2026-12-11).
+- **Tester:** Jest med `@react-native/jest-preset`. Det finns 63 sviter och 340 tester (2026-12-11). Kör dem med `npm test` (`jest --maxWorkers=4`).
   - Mockar för firebase, AsyncStorage, safe-area, image-picker och geolocation (fast position i Stockholm), speech, keep-awake, audio-api (paketets egen mock, finns i `transformIgnorePatterns`), volume-manager och MapLibre (kartan blir vanliga vyer, `OfflineManager` med `_reset()` och `lastProgress`) ligger i `jest.setup.js`. Mocka `fetch` med `mockReset()` i `beforeEach`.
   - Inställningen `transformIgnorePatterns` finns i `jest.config.js`.
   - Testerna använder fejkade timers och avmonterar alltid (`r.unmount()`).
@@ -239,12 +239,17 @@ Principerna godkändes 2026-12-05 och gäller all ny kod och allt nytt innehåll
 ```
 npx tsc --noEmit
 npx eslint .
-npx jest
+npm test
 ```
+
+`npm test` kör `jest --maxWorkers=4`, eftersom testerna annars kan få tidsgränsfel när alla körs parallellt.
+
+**Före publicering:** gå igenom [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) – testbygget, version, integritetspolicyn, kontaktadressen, alla `// KONTROLLERA` och `// GRANSKA` (lista per fil), Firebase, Google Play (paketnamn, release-nyckel, hälsodeklaration, datasäkerhet) och varumärke.
 
 ## Status
 
 **Klart**
+- **Inför release 2026-12-11** (gren `chore/infor-release`): versionsraden i Inställningar visar "· utvecklingsversion" bara i utvecklar- och testbygget (`canOverrideTier()`), `npm test` kör `jest --maxWorkers=4`, och `RELEASE_CHECKLIST.md` samlar allt som måste göras före publicering. 63 testsviter och 340 tester.
 - **Hemsidans tema är infört 2026-12-02** (`REDO_TEMA.md`, steg 1–6): färger och former (Dagberedskap/Nattberedskap), typsnitten Barlow Condensed och IBM Plex Mono, logotypen som sköld, ny startsida (gul remsa, beredskapskollen och grupperna), skarp och mjuk stil på skärmarna, och appikon, adaptiv ikon, iOS-ikon och startskärm. Kontrollerat i emulatorn efter varje steg.
 - Alla skärmar ovan är sammanslagna med de inklistrade engelska skärmarna och har svensk text.
 - Öppen app med inloggning vid behov.
@@ -322,8 +327,8 @@ npx jest
 12. Låt fjällräddningen eller Fjällsäkerhetsrådet granska `src/data/mountainSafety.ts`, och någon med medicinsk kunskap granska råden om nedkylning och förfrysning. Kontrollera texterna och länkarna inför varje säsong.
 13. Fjällkartan: bestäm om prototypen ska bli en riktig funktion. Kontakta i så fall OpenFreeMap (info@openfreemap.org) om förväntad mängd nedladdningar, eller driv egna kartrutor (t.ex. en PMTiles-fil för fjällen). Lägg till höjdkurvor och spara terrängskuggningen offline. Kontrollera också om Lantmäteriets öppna data går att använda.
 14. Larmmodulen: inför en riktig version behövs push via server (t.ex. FCM/APNs) med bekräftade leveranser, inloggning för centralen, riktiga svar i lägesbilden och en reservkanal (sms) när push inte når fram. Texterna och rutinerna ska tas fram med arbetsgivarens säkerhetsansvariga. Ta också ställning till kritiska notiser, som går igenom Stör ej (Android: kanal med `setBypassDnd`, iOS: Critical Alerts, som kräver tillstånd från Apple).
-15. **Innan publicering:** kontrollera namnet REDO och sköldmärket mot varumärkesregistret hos PRV och EUIPO. Skölden saknar med flit krona och riksvapen. Inga logotyper eller färger som kan förväxlas med Försvarsmakten eller MCF. Bygg också iOS-versionen i Xcode en gång och kontrollera appikonen och startskärmen – de är gjorda utan Xcode och inte provade.
-16. **Inför publicering:** sätt `ALLOW_TIER_OVERRIDE` till `false` i `src/access/testBuild.ts`. Annars kan alla låsa upp alla nivåer.
+15. **Innan publicering** (allt finns samlat i `RELEASE_CHECKLIST.md`): kontrollera namnet REDO och sköldmärket mot varumärkesregistret hos PRV och EUIPO. Skölden saknar med flit krona och riksvapen. Inga logotyper eller färger som kan förväxlas med Försvarsmakten eller MCF. Bygg också iOS-versionen i Xcode en gång och kontrollera appikonen och startskärmen – de är gjorda utan Xcode och inte provade.
+16. **Inför publicering** (se `RELEASE_CHECKLIST.md`): sätt `ALLOW_TIER_OVERRIDE` till `false` i `src/access/testBuild.ts`. Annars kan alla låsa upp alla nivåer.
 17. Lägg `firebaseConfig.js` i `.gitignore` (grundprincip 5 i `REDO_PLAN.md`). Den är inte ignorerad i dag.
 18. Fas 2 i `REDO_PLAN.md`: riktiga köp med RevenueCat. Bestäm också priserna (`[PRIS]` i planen). **Väntar** tills appen är redo för butikerna (beslut 2026-12-02).
 19. GRANSKA (läkare eller sjuksköterska): de elva guiderna i fliken Kroppen (`BODY_GUIDES` i `src/data/firstAid.ts`), särskilt när man ska ringa 112 och råden om epilepsi och huggorm.

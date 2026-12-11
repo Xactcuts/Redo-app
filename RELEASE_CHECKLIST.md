@@ -1,0 +1,100 @@
+# REDO – checklista före publicering
+
+Allt här ska vara klart innan appen laddas upp till Google Play (och App Store). Bocka av en punkt i taget och skriv datum och vem som gjorde det. Bakgrunden står i `CLAUDE.md` (Nästa steg) och `DATASKYDD.md`.
+
+## 1. Testbygget stängs av
+
+- [ ] Sätt `ALLOW_TIER_OVERRIDE = false` i `src/access/testBuild.ts`. Annars kan alla låsa upp alla nivåer.
+  - Då försvinner också Testa nivåer och Demoposition i Inställningar, och versionsraden visar bara versionen, utan "· utvecklingsversion" (`canOverrideTier()`, testat i `__tests__/SettingsVersion.test.tsx`).
+- [ ] Bygg release (`cd android && gradlew assembleRelease`) och kontrollera i Inställningar att Testa nivåer, Demoposition och "utvecklingsversion" inte syns.
+- [ ] Larmmodulen (DEMO): ta ställning till om den ska finnas med i den publicerade appen. Den nås via en dold väg och kräver nivån Företag.
+
+## 2. Version
+
+- [ ] Höj `APP_VERSION` och `APP_BUILD` i `src/appVersion.ts`.
+- [ ] Höj `versionName` och `versionCode` i `android/app/build.gradle` till samma värden. `versionCode` måste öka för varje uppladdning till Google Play. Testet i `__tests__/Feedback.test.tsx` kontrollerar att de två ställena stämmer.
+
+## 3. Integritetspolicy och dataskydd
+
+- [ ] Fyll i alla `[hakparenteser]` i `src/data/privacyPolicy.ts`:
+  - [ ] `[Företagets/organisationens namn]`, `[Organisationsnummer]`, `[kontakt@exempel.se]` och `[Postadress]` (`CONTROLLER`).
+  - [ ] Lagringstiderna `[ange tid, t.ex. 24 månader]` och `[ange tid, t.ex. 30 dagar]`.
+  - [ ] `[Ange vald region för Firestore …]` – beslutet är `eur3` (se `CLAUDE.md`, Nästa steg 1).
+  - [ ] De tre `[Kontrollera …]` om tjänsternas villkor och var servrarna finns (Overpass, OpenFreeMap och Mapzen Terrain Tiles på AWS) och `[Kontrollera och beskriv.]`.
+  - [ ] Kontrollera med `grep -n "\[" src/data/privacyPolicy.ts` att inga hakparenteser finns kvar.
+- [ ] Höj `PRIVACY_VERSION` när policyn är ifylld, så att användarna samtycker till den slutliga texten.
+- [ ] Låt en jurist eller ett dataskyddsombud granska policyn.
+- [ ] Gör en konsekvensbedömning (DPIA), eftersom appen hanterar hälsodata. Utgå från `DATASKYDD.md`.
+- [ ] Gå igenom `DATASKYDD.md` igen (Nästa steg 42).
+
+## 4. Kontakt
+
+- [ ] Skicka ett provmejl med knappen **Saknar du något? Tipsa oss** och kontrollera att det kommer fram till **kontakt@getredo.app**.
+- [ ] Kontrollera att någon läser och svarar på adressen, och att mejlen raderas när ärendet är klart (det står i integritetspolicyn).
+
+## 5. Firebase
+
+- [ ] Skapa Firebase-projektet, välj Firestore-regionen `eur3` och fyll i `firebaseConfig.js` (Nästa steg 1).
+- [ ] Publicera `firestore.rules` och aktivera e-post- och lösenordsinloggning.
+- [ ] Lägg `firebaseConfig.js` i `.gitignore` (grundprincip 5 i `REDO_PLAN.md`). Den är inte ignorerad i dag.
+
+## 6. Allt som är märkt `// KONTROLLERA` och `// GRANSKA`
+
+`// KONTROLLERA` är adresser och nummer som ska provas i en webbläsare eller telefon. `// GRANSKA` är texter som en sakkunnig ska läsa. Inget av det får vara kvar ogranskat vid publicering. Ta bort märkningen (eller skriv datum och vem) när punkten är klar.
+
+| Fil | Märkningar | Granskas av / kontrolleras |
+|---|---|---|
+| `src/data/firstAid.ts` | GRANSKA | Läkare eller sjuksköterska – de elva guiderna i Kroppen (Nästa steg 19). Även HLR i `cpr.ts`. |
+| `src/data/helpSomeone.ts` | GRANSKA ×2 | Klinisk kompetens (suicidprevention) och Röda Korset (psykologisk första hjälp) (20, 46). |
+| `src/data/conditions.ts` | GRANSKA ×4 | Klinisk kompetens – Utmattning, Sorg och förlust, Efter en svår händelse (36, 47). |
+| `src/data/worldWorry.ts` | GRANSKA | Psykolog eller sjuksköterska (28). |
+| `src/data/childSupportGuides.ts` | GRANSKA | Barnpsykolog eller kurator, t.ex. BRIS eller Rädda Barnen (24). |
+| `src/data/domesticViolence.ts` | GRANSKA | Kvinnofridslinjen/NCK eller en kvinnojour (45). |
+| `src/data/homeFire.ts` | GRANSKA | MCF eller Brandskyddsföreningen (29). |
+| `src/data/naturalHazards.ts` | GRANSKA | Räddningstjänsten (22). |
+| `src/data/winterCar.ts` | GRANSKA | Motorkunnig (elbil) och räddningstjänsten (kolmonoxid) (10, 25). |
+| `src/data/iceSafety.ts` | GRANSKA | Svenska Livräddningssällskapet (37). |
+| `src/data/lost.ts` | GRANSKA | Polisen, fjällräddningen eller Missing People Sweden (39). |
+| `src/data/rightOfAccess.ts` | GRANSKA | Naturvårdsverket, inför varje säsong (38). |
+| `src/data/scams.ts` | GRANSKA | Polisen eller en bank (40). |
+| `src/data/sourceCriticism.ts` | GRANSKA | Myndigheten för psykologiskt försvar (31). |
+| `src/data/totalDefence.ts` | GRANSKA | Plikt- och prövningsverket och MCF (31). |
+| `src/data/vma.ts` | GRANSKA | MCF:s sida om VMA och provlarmsdatum (30). |
+| `src/utils/warningSignal.ts` | GRANSKA | Tonhöjden (520 Hz är ett eget val) – byt till MCF:s ljudfiler om licensen tillåter (30). |
+| `src/data/situation.ts` | GRANSKA | Öppna varje länk (27). |
+| `src/data/volunteering.ts` | GRANSKA ×7 | Öppna varje länk, särskilt SRD, FPF, Försvarsutbildarna och Fjällräddningen (27). Inga logotyper utan tillstånd. |
+| `src/data/waterCrisis.ts` | GRANSKA | 113 13 och rådet om 3–5 liter mot Krisinformation.se, och varje `kallaUrl` i `src/data/vattenplatser.json` (51). |
+| `src/data/droneReport.ts` | KONTROLLERA ×2, GRANSKA ×6 | Polisen och Försvarsmakten. Kontrollera `LFV_DRONE_MAP_URL` och `POLICE_TIP_URL` (53). |
+| `src/data/seaReport.ts` | KONTROLLERA, GRANSKA ×3 | Kustbevakningen. Fråga Försvarsmakten om Marinen (55). |
+| `src/data/recruitment.ts` | KONTROLLERA ×2, GRANSKA ×8 | Säkerhetspolisen. Kontrollera `SAPO_TIP_URL` (svensk version) och `SAPO_BROCHURE_URL` (56). |
+
+- [ ] Alla rader ovan är klara.
+- [ ] Kör `grep -rn "KONTROLLERA\|GRANSKA" src` och kontrollera att inget är kvar (eller att det som är kvar är medvetet och daterat).
+- [ ] Kontrollera alla stödlinjenummer mot 1177 (`src/data/support.ts`, `domesticViolence.ts`, `PARENT_LINES`) – de ändras (Nästa steg 4, 26, 48).
+- [ ] Låt någon med klinisk kunskap granska texterna om psykisk ohälsa, och någon med medicinsk kunskap HLR och första hjälpen (Nästa steg 3).
+
+## 7. Google Play
+
+- [ ] **Paketnamnet:** överväg att byta `com.mentalhealthapp` (`applicationId` i `android/app/build.gradle`) till något som hör till REDO, till exempel `app.getredo`, **innan första publiceringen – det går aldrig att ändra efteråt.** Ett byte kräver också nytt paket i Kotlin-koden (`MainActivity`, `MainApplication`, larmdemon och de egna modulerna) och nytt `namespace`. Länken `mentalhealthapp://alarm-demo` kan stå kvar.
+- [ ] **Release-nyckeln:** skapa en egen nyckel (`keytool -genkeypair …`) och byt `signingConfig` för release i `android/app/build.gradle` – i dag signeras release med debug-nyckeln.
+  - [ ] Nyckeln får **aldrig** committas. Kontrollera `.gitignore`: `*.keystore` (utom `debug.keystore`), `*.jks` och `keystore.properties` ignoreras (tillagt 2026-12-11). Kontrollera med `git status` att nyckeln inte syns.
+  - [ ] Lösenordet sparas i **Bitwarden**.
+  - [ ] Nyckelfilen säkerhetskopieras på ett säkert ställe **utanför datorn**. **Tappas den kan appen inte uppdateras.**
+  - [ ] Använd Play App Signing (Google håller appens signeringsnyckel, du laddar upp med en uppladdningsnyckel).
+- [ ] **Hälsodeklarationen** (Appinnehåll → Hälsoappar): REDO har psykisk hälsa, humörlogg, substanslogg och första hjälpen. Ange att appen inte ställer diagnos och inte ersätter vård.
+- [ ] **Datasäkerhet** (Appinnehåll → Datasäkerhet): lokal data på telefonen, konto och hälsodata i Firestore efter samtycke, ungefärlig position till Overpass (hjärtstartare), kartområde till OpenFreeMap och AWS, och e-post när någon tipsar oss. Ingen analys, reklam eller spårning.
+- [ ] **Behörigheter:** motivera position, vibration, notiser och – om larmdemon följer med – fullskärmslarm (`USE_FULL_SCREEN_INTENT` tillåts bara för väckarklockor och samtalsappar, se Nästa steg 44).
+- [ ] Länk till integritetspolicyn (en webbsida), åldersgräns 13 år och målgrupp.
+- [ ] Butikstext, skärmbilder och ikon (512 × 512) på svenska.
+- [ ] Bygg en Android App Bundle (`gradlew bundleRelease`) och prova den i intern testning innan den publiceras.
+
+## 8. Varumärke och iOS
+
+- [ ] Kontrollera namnet REDO och sköldmärket hos PRV och EUIPO. Inga logotyper eller färger som kan förväxlas med Försvarsmakten eller MCF (Nästa steg 15).
+- [ ] Bygg iOS i Xcode en gång och kontrollera appikonen och startskärmen. Konfigurera Fjällkartan för iOS (Nästa steg 15).
+- [ ] Prova sms till flera mottagare på en riktig iPhone (Jag är i säkerhet och Min trygga krets, Nästa steg 32 och 41).
+
+## 9. Sista kontrollen
+
+- [ ] `npx tsc --noEmit`, `npx eslint .` och `npm test` går igenom.
+- [ ] Klicka igenom appen i releasebygget på en riktig telefon, i både ljust och mörkt tema.
