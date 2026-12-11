@@ -18,7 +18,7 @@ import {
   WHILE_WAITING,
 } from '../data/mountainSafety';
 import type { RootStackParamList } from '../navigation/types';
-import { formatAccuracy, formatDecimal, formatSweref, mapLink, usePosition, type Position } from '../utils/location';
+import { formatAccuracy, formatPositionNote, formatDecimal, formatSweref, mapLink, usePosition, type Position } from '../utils/location';
 import { type Colors, radius, spacing, fonts } from '../theme';
 import { useStyles, useTheme } from '../ThemeContext';
 import { FEATURE_TIER } from '../access/tiers';
@@ -177,7 +177,7 @@ function AlarmTab() {
             </Text>
             <Text style={styles.label}>Grader (WGS 84)</Text>
             <Text style={styles.decimal} selectable>
-              {`${decimal} · ${formatAccuracy(position.accuracy)}`}
+              {`${decimal} · ${formatPositionNote(position)}`}
             </Text>
             <Text style={styles.metaText}>
               {`Uppdaterad ${new Date(position.timestamp).toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' })}. Läs upp den för larmoperatören. Positionen fungerar utan mobiltäckning.`}

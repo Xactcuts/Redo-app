@@ -1,10 +1,19 @@
-// Telefonens position – används av sjöräddning och hjärtstartarkartan.
-// Positionen sparas aldrig och skickas inte någonstans av den här filen.
+// Telefonens position – används av sjöräddning, fjällsäkerhet, Håll mig i handen, hjärtstartarkartan,
+// Vatten i kris och Jag är i säkerhet. Positionen sparas aldrig och skickas inte någonstans av den här filen.
+//
+// Reservläge (2026-12-11): inomhus och i källare hittar GPS ofta inga satelliter, och det är just där
+// många är vid en kris. getPosition() försöker därför först med GPS (kort tidsgräns) och sedan, om
+// positionen inte hittades (kod 2) eller tog för lång tid (kod 3), med wifi och mobilnät, där en
+// nyligen känd position får användas. Felmeddelandet visas bara när båda försöken misslyckas.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { PermissionsAndroid, Platform } from 'react-native';
 import Geolocation from '@react-native-community/geolocation';
+import { DEMO_ACCURACY, getDemoPlace } from '../data/demoPosition';
 
-export type Position = { latitude: number; longitude: number; accuracy: number; timestamp: number };
+/** Varifrån positionen kommer: satelliter, wifi och mobilnät, eller demopositionen i testbygget. */
+export type PositionSource = 'gps' | 'nät' | 'demo';
+
+export type Position = { latitude: number; longitude: number; accuracy: number; timestamp: number; source: PositionSource };
 export type PositionState =
   | { status: 'idle' }
   | { status: 'locating'; last?: Position }
@@ -13,9 +22,35 @@ export type PositionState =
 
 const ERRORS: Record<number, string> = {
   1: 'Appen fick inte använda din position. Slå på platstjänster för appen i telefonens inställningar.',
-  2: 'Telefonen kunde inte hitta din position. Gå gärna ut i det fria och försök igen.',
-  3: 'Det tog för lång tid att hitta din position. Försök igen.',
+  2: 'Telefonen hittar inte din position just nu, varken med GPS eller via wifi och mobilnät. Gå närmare ett fönster eller ut i det fria och försök igen.',
+  3: 'Det tog för lång tid att hitta din position, både med GPS och via wifi och mobilnät. Försök igen.',
 };
+
+/** Första försöket: GPS. Kortare tidsgräns, så att reservläget hinner prövas. */
+export const GPS_OPTIONS = { enableHighAccuracy: true, timeout: 10000, maximumAge: 10000 };
+/** Andra försöket: wifi och mobilnät. En position från de senaste fem minuterna duger. */
+export const NETWORK_OPTIONS = { enableHighAccuracy: false, timeout: 15000, maximumAge: 5 * 60 * 1000 };
+
+type GeoError = { code: number };
+
+function locate(options: typeof GPS_OPTIONS, source: PositionSource): Promise<Position> {
+  return new Promise((resolve, reject) => {
+    Geolocation.getCurrentPosition(
+      (p) =>
+        resolve({
+          latitude: p.coords.latitude,
+          longitude: p.coords.longitude,
+          accuracy: p.coords.accuracy,
+          timestamp: p.timestamp,
+          source,
+        }),
+      (e) => reject({ code: e?.code ?? 0 } as GeoError),
+      options,
+    );
+  });
+}
+
+const errorFor = (e: unknown) => new Error(ERRORS[(e as GeoError)?.code] ?? 'Det gick inte att hitta din position.');
 
 async function ensurePermission(): Promise<boolean> {
   if (Platform.OS !== 'android') return true; // iOS frågar själv första gången
@@ -28,21 +63,28 @@ async function ensurePermission(): Promise<boolean> {
   return result === PermissionsAndroid.RESULTS.GRANTED;
 }
 
+/**
+ * Telefonens position. I testbygget returneras en vald demoposition direkt (källa 'demo').
+ * Annars GPS först, och wifi och mobilnät om GPS inte hittar positionen eller tar för lång tid.
+ * Nekad behörighet (kod 1) ger inget nytt försök.
+ */
 export async function getPosition(): Promise<Position> {
+  const demo = await getDemoPlace();
+  if (demo) {
+    return { latitude: demo.latitude, longitude: demo.longitude, accuracy: DEMO_ACCURACY, timestamp: Date.now(), source: 'demo' };
+  }
   if (!(await ensurePermission())) throw new Error(ERRORS[1]);
-  return new Promise((resolve, reject) => {
-    Geolocation.getCurrentPosition(
-      (p) =>
-        resolve({
-          latitude: p.coords.latitude,
-          longitude: p.coords.longitude,
-          accuracy: p.coords.accuracy,
-          timestamp: p.timestamp,
-        }),
-      (e) => reject(new Error(ERRORS[e.code] ?? 'Det gick inte att hitta din position.')),
-      { enableHighAccuracy: true, timeout: 20000, maximumAge: 10000 },
-    );
-  });
+  try {
+    return await locate(GPS_OPTIONS, 'gps');
+  } catch (e) {
+    const code = (e as GeoError)?.code;
+    if (code !== 2 && code !== 3) throw errorFor(e);
+  }
+  try {
+    return await locate(NETWORK_OPTIONS, 'nät');
+  } catch (e) {
+    throw errorFor(e);
+  }
 }
 
 /** Hämtar positionen, och hämtar den direkt när komponenten visas om `auto` är satt. */
@@ -99,6 +141,14 @@ export function formatDDM(lat: number, lon: number) {
 export const formatDecimal = (lat: number, lon: number) => `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
 
 export const formatAccuracy = (m: number) => `±${Math.max(1, Math.round(m))} m`;
+
+/**
+ * Noggrannheten som den visas på skärmen: "Ungefärlig position (±800 m)" när positionen kommer från
+ * wifi och mobilnät, annars bara "±12 m". En demoposition visas som en vanlig GPS-position –
+ * markeringen "Demoposition" finns bara i Inställningar.
+ */
+export const formatPositionNote = (p: Pick<Position, 'accuracy' | 'source'>) =>
+  p.source === 'nät' ? `Ungefärlig position (${formatAccuracy(p.accuracy)})` : formatAccuracy(p.accuracy);
 
 export function formatDistance(m: number) {
   if (m < 1000) return `${Math.round(m / 10) * 10} m`;

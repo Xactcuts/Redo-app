@@ -14,7 +14,7 @@ import {
   STOP_HOLD_MS,
   WALK_TIPS,
 } from '../data/walkSafe';
-import { formatAccuracy, formatDDM, formatDecimal, mapLink, usePosition, type Position } from '../utils/location';
+import { formatAccuracy, formatPositionNote, formatDDM, formatDecimal, mapLink, usePosition, type Position } from '../utils/location';
 import { Siren } from '../utils/siren';
 import { useSpeaker } from '../utils/speech';
 import { type Colors, radius, spacing } from '../theme';
@@ -107,7 +107,7 @@ export default function WalkSafeScreen() {
             {ddm}
           </Text>
           <Text style={[styles.decimal, big && styles.decimalBig]} selectable>
-            {`${formatDecimal(position.latitude, position.longitude)} · ${formatAccuracy(position.accuracy)}`}
+            {`${formatDecimal(position.latitude, position.longitude)} · ${formatPositionNote(position)}`}
           </Text>
         </>
       ) : (

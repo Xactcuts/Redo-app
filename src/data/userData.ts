@@ -9,7 +9,7 @@ import { PRIVACY_VERSION } from './privacyPolicy';
 export const USER_COLLECTIONS = ['moods', 'substanceLog'] as const;
 export const SAFETY_DOCS = ['main', 'child'] as const;
 // Nycklar som appen sparar lokalt på telefonen (inte Firebase egna inloggningsnycklar).
-export const LOCAL_PREFIXES = ['safetyPlan:', 'childPlan:', 'firstAidChecklist:', 'cprTest:', 'whistleNotes:', 'homePrep:', 'winterCar:', 'mountain:', 'alarmDemo:', 'jobBrief:', 'jobDebrief:', 'devTier:', 'iceCard:', 'familyPlan:', 'evacBag:', 'parentPrep:', 'readiness:', 'volunteerSkills:', 'safeMessage:', 'homeFire:', 'iceSafety:', 'safeCircle:', 'dvPlan:', 'waterCrisis:'];
+export const LOCAL_PREFIXES = ['safetyPlan:', 'childPlan:', 'firstAidChecklist:', 'cprTest:', 'whistleNotes:', 'homePrep:', 'winterCar:', 'mountain:', 'alarmDemo:', 'jobBrief:', 'jobDebrief:', 'devTier:', 'iceCard:', 'familyPlan:', 'evacBag:', 'parentPrep:', 'readiness:', 'volunteerSkills:', 'safeMessage:', 'homeFire:', 'iceSafety:', 'safeCircle:', 'dvPlan:', 'waterCrisis:', 'devPosition:'];
 
 const profileRef = (uid: string) => doc(db, 'users', uid);
 

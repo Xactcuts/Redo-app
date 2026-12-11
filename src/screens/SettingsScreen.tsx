@@ -19,6 +19,7 @@ import { useAuth } from '../auth/AuthContext';
 import AppearancePicker from '../components/AppearancePicker';
 import DvHiddenSwitch from '../components/DvHiddenSwitch';
 import TierPicker from '../components/TierPicker';
+import DemoPositionPicker from '../components/DemoPositionPicker';
 import { useEntitlement } from '../access/EntitlementContext';
 import { TIER_LABEL } from '../access/tiers';
 import { LoginPrompt } from '../components/RequireAuth';
@@ -245,6 +246,8 @@ export default function SettingsScreen({ navigation }: Props) {
           <>
             <Text style={styles.section}>Testa nivåer</Text>
             <TierPicker />
+            <Text style={styles.section}>Demoposition</Text>
+            <DemoPositionPicker />
           </>
         )}
 

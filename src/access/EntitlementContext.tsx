@@ -5,7 +5,7 @@
 // Fas 2 byter källan mot RevenueCat (köp), fas 4 mot organisationens medlemskap.
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ALLOW_TIER_OVERRIDE } from './testBuild';
+import { canOverrideTier } from './override';
 import { atLeast, hasAccess as routeAccess, isTier, type Route, type Tier } from './tiers';
 
 /** Prefixet 'devTier:' finns i LOCAL_PREFIXES, så "Rensa data på telefonen" återställer nivån. */
@@ -23,7 +23,7 @@ type EntitlementValue = {
   setDevTier: (tier: Tier | null) => void;
 };
 
-export const canOverrideTier = () => __DEV__ || ALLOW_TIER_OVERRIDE;
+export { canOverrideTier };
 
 /**
  * Tolkar det sparade värdet. Nivån Plus togs bort 2026-12-11, och allt den gav ingår i Premium,

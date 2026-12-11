@@ -12,7 +12,7 @@ import {
   VHF_NOTE,
   VHF_STEPS,
 } from '../data/seaRescue';
-import { formatAccuracy, formatDDM, formatDecimal, mapLink, usePosition, type Position } from '../utils/location';
+import { formatAccuracy, formatPositionNote, formatDDM, formatDecimal, mapLink, usePosition, type Position } from '../utils/location';
 import type { StackScreenProps } from '@react-navigation/stack';
 import type { RootStackParamList } from '../navigation/types';
 import { type Colors, radius, spacing, fonts } from '../theme';
@@ -48,7 +48,7 @@ export default function SeaRescueScreen({ navigation }: Props) {
               {ddm}
             </Text>
             <Text style={styles.decimal} selectable>
-              {`${formatDecimal(position.latitude, position.longitude)} · ${formatAccuracy(position.accuracy)}`}
+              {`${formatDecimal(position.latitude, position.longitude)} · ${formatPositionNote(position)}`}
             </Text>
             <Text style={styles.meta}>
               {`Uppdaterad ${new Date(position.timestamp).toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' })}. Läs upp den för larmoperatören eller på VHF.`}

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { findNearbyAeds, type Aed } from '../data/aed';
-import { directionsUrl, formatAccuracy, formatDistance, getPosition, type Position } from '../utils/location';
+import { directionsUrl, formatAccuracy, formatDistance, formatPositionNote, getPosition, type Position } from '../utils/location';
 import { type Colors, radius, spacing } from '../theme';
 import { useStyles, useTheme } from '../ThemeContext';
 
@@ -74,7 +74,7 @@ export default function NearbyAeds() {
       {state.status === 'done' && (
         <>
           <Text style={styles.status}>
-            {`Din position: ${formatAccuracy(state.position.accuracy)} noggrann. ${
+            {`${state.position.source === 'nät' ? `${formatPositionNote(state.position)}.` : `Din position: ${formatAccuracy(state.position.accuracy)} noggrann.`} ${
               state.aeds.length > 0
                 ? `${state.aeds.length} hjärtstartare inom ${formatDistance(state.radius)}.`
                 : `Inga hjärtstartare hittades inom ${formatDistance(state.radius)} i OpenStreetMap.`
