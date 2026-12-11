@@ -36,8 +36,8 @@ beforeEach(async () => {
   await AsyncStorage.clear();
 });
 
-test('Plus, i Relationer, sparas lokalt – och Jag är i säkerhet är fortfarande gratis', () => {
-  expect(MODULE_TIER['Safe Circle']).toBe('plus');
+test('Premium, i Relationer, sparas lokalt – och Jag är i säkerhet är fortfarande gratis', () => {
+  expect(MODULE_TIER['Safe Circle']).toBe('premium');
   expect(ALWAYS_FREE).not.toContain('Safe Circle');
   expect(ALWAYS_FREE).toContain('Safe Message');
   expect(LOCAL_PREFIXES).toContain('safeCircle:');

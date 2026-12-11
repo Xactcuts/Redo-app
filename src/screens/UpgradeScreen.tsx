@@ -11,8 +11,7 @@ type Props = StackScreenProps<RootStackParamList, 'Upgrade'>;
 
 const HOW: Record<(typeof TIERS)[number], string> = {
   free: 'Ladda ner appen.',
-  plus: 'Abonnemang i appen, per månad eller år, med familjedelning.',
-  premium: 'Abonnemang i appen, per månad. För småföretag.',
+  premium: 'Abonnemang i appen, per månad eller år.',
   enterprise: 'Avtal med REDO. Du går med via en kod eller ditt företagskonto.',
 };
 
@@ -24,7 +23,7 @@ export default function UpgradeScreen({ navigation, route }: Props) {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.scroll}>
-      <Text style={styles.lead}>REDO finns i fyra nivåer. Krisstöd, stödlinjer och SOS är alltid gratis och kräver aldrig konto.</Text>
+      <Text style={styles.lead}>REDO finns i tre nivåer. Krisstöd, stödlinjer och SOS är alltid gratis och kräver aldrig konto.</Text>
 
       {TIERS.map((t) => {
         const isCurrent = t === current;
@@ -46,7 +45,7 @@ export default function UpgradeScreen({ navigation, route }: Props) {
 
       <View style={styles.note}>
         <Text style={styles.noteTitle}>Köp kommer snart</Text>
-        <Text style={styles.noteText}>Det går ännu inte att köpa Plus eller Premium i appen.</Text>
+        <Text style={styles.noteText}>Det går ännu inte att köpa Premium i appen.</Text>
         {canOverride && (
           <Pressable onPress={() => navigation.navigate('Settings')} style={styles.link} accessibilityRole="button">
             <Text style={styles.linkText}>Testbygge: välj nivå under Inställningar →</Text>

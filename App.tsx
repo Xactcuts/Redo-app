@@ -88,7 +88,6 @@ const ConflictResolution = gated('Conflict Resolution', ConflictResolutionScreen
 const LeadershipStrategies = gated('Leadership Strategies', LeadershipStrategiesScreen);
 const TrailMap = gated('Trail Map', TrailMapScreen);
 const WorkSafety = gated('Work Safety', WorkSafetyScreen);
-const Whistleblower = gated('Whistleblower', WhistleblowerScreen);
 const SafeCircle = gated('Safe Circle', SafeCircleScreen);
 const AlarmCenter = gated('Alarm Center', AlarmCenterScreen);
 const AlarmBuilding = gated('Alarm Building', AlarmBuildingScreen);
@@ -206,7 +205,7 @@ function RootNavigator() {
             <Stack.Screen name="Water Site" component={WaterSiteScreen} options={{ title: 'Vattenplats' }} />
             <Stack.Screen name="Crisis Management" component={CrisisManagementScreen} options={{ title: 'Krishantering' }} />
             <Stack.Screen name="Work Safety" component={WorkSafety} options={{ title: 'Före och efter arbetet' }} />
-            <Stack.Screen name="Whistleblower" component={Whistleblower} options={{ title: 'Visselblåsning' }} />
+            <Stack.Screen name="Whistleblower" component={WhistleblowerScreen} options={{ title: 'Visselblåsning' }} />
             <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: 'Inställningar', headerTitle: SettingsTitle }} />
             <Stack.Screen name="Alarm Center" component={AlarmCenter} options={{ title: 'Bevakningscentral', headerRight: DemoHeaderBadge }} />
             <Stack.Screen name="Alarm Building" component={AlarmBuilding} options={{ title: 'Lägesbild', headerRight: DemoHeaderBadge }} />

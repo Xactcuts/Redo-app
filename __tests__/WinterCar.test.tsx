@@ -107,15 +107,15 @@ test('olycksdelen länkar till På vägen', async () => {
   await ReactTestRenderer.act(() => r.unmount());
 });
 
-test('elbil: fliken kräver Plus, men rådet om att bli stående med elbil är gratis', async () => {
+test('elbil: fliken kräver Premium, men rådet om att bli stående med elbil är gratis', async () => {
   let r = await render('event');
   expect(texts(r).some((t) => t.includes('Har du elbil'))).toBe(true);
   await ReactTestRenderer.act(() => byText(r, 'Elbil').props.onPress());
-  expect(texts(r)).toContain('Råd om elbil i kyla ingår i Plus');
+  expect(texts(r)).toContain('Råd om elbil i kyla ingår i Premium');
   expect(texts(r)).not.toContain(EV_SECTIONS[0].title);
   await ReactTestRenderer.act(() => r.unmount());
 
-  mockTier = 'plus';
+  mockTier = 'premium';
   r = await render('ev');
   expect(texts(r)).toEqual(expect.arrayContaining(EV_SECTIONS.map((s) => s.title)));
   expect(texts(r).some((t) => t.includes('Ett kallt batteri ger kortare räckvidd'))).toBe(true);

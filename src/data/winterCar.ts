@@ -8,7 +8,7 @@
 // Råden om kolmonoxid när bilen står fast i snö bygger på allmän säkerhetskunskap
 // (avgaser innehåller kolmonoxid) – låt räddningstjänst eller liknande granska dem.
 //
-// Elbil i kyla (fliken Elbil, Plus – kontrollerat 2026-12-02):
+// Elbil i kyla (fliken Elbil, Premium – kontrollerat 2026-12-02):
 // - Myndigheterna (Trafikverket, Transportstyrelsen, Energimyndigheten) har inga samlade råd om elbil i
 //   kyla. Råden bygger på tillverkarnas instruktionsböcker och vägledningar (Polestar, Volvo, Kia, Hyundai)
 //   och motorpress: ett kallt batteri ger kortare räckvidd och laddar långsammare, förvärm medan bilen är

@@ -12,11 +12,13 @@ import {
   hasAccess,
   INNER_GATED,
   MODULE_TIER,
+  TIER_LABEL,
+  TIER_PERKS,
   TIER_RANK,
   TIERS,
   type Route,
 } from '../src/access/tiers';
-import { DEV_TIER_KEY, EntitlementProvider, StaticEntitlement, useEntitlement } from '../src/access/EntitlementContext';
+import { DEV_TIER_KEY, EntitlementProvider, parseStoredTier, StaticEntitlement, useEntitlement } from '../src/access/EntitlementContext';
 import RequireTier, { withTier } from '../src/components/RequireTier';
 import { LOCAL_PREFIXES } from '../src/data/userData';
 
@@ -67,43 +69,65 @@ test('allt i ALWAYS_FREE är gratis och öppet på alla nivåer', () => {
   for (const r of INNER_GATED) expect(ALWAYS_FREE).not.toContain(r);
 });
 
-test('hasAccess följer rangordningen free < plus < premium < enterprise', () => {
-  expect(TIERS.map((t) => TIER_RANK[t])).toEqual([0, 1, 2, 3]);
+test('hasAccess följer rangordningen free < premium < enterprise – nivån Plus finns inte', () => {
+  expect(TIERS).toEqual(['free', 'premium', 'enterprise']);
+  expect(TIERS.map((t) => TIER_RANK[t])).toEqual([0, 1, 2]);
+  expect(Object.keys(TIER_LABEL).sort()).toEqual([...TIERS].sort());
+  expect(Object.keys(TIER_PERKS).sort()).toEqual([...TIERS].sort());
+  expect(Object.values(MODULE_TIER)).not.toContain('plus');
+  expect(Object.values(FEATURE_TIER)).not.toContain('plus');
   const cases: [Route, boolean[]][] = [
-    ['Mood Tracking', [false, true, true, true]],
-    ['Work Safety', [false, false, true, true]],
-    ['Alarm Center', [false, false, false, true]],
-    ['Home', [true, true, true, true]],
+    ['Mood Tracking', [false, true, true]],
+    ['Trail Map', [false, true, true]],
+    ['Safe Circle', [false, true, true]],
+    ['Work Safety', [false, true, true]],
+    ['Alarm Center', [false, false, true]],
+    ['Home', [true, true, true]],
   ];
   for (const [route, expected] of cases) expect(TIERS.map((t) => hasAccess(t, route))).toEqual(expected);
   expect(FEATURE_TIER.crisisManager).toBe('premium');
 });
 
-function PlusScreen() {
-  return <Text>Hemligt Plus-innehåll</Text>;
-}
-const Gated = withTier(PlusScreen, 'Mood Tracking', 'humördagboken');
+test('Visselblåsning är gratis och ligger i ALWAYS_FREE', () => {
+  expect(MODULE_TIER.Whistleblower).toBe('free');
+  expect(ALWAYS_FREE).toContain('Whistleblower');
+  for (const t of TIERS) expect(hasAccess(t, 'Whistleblower')).toBe(true);
+});
 
-test('withTier visar UpgradePrompt för gratis på en Plus-skärm, och skärmen för Plus', async () => {
+test('Premium beskriver innehållet och skriver "stöd", aldrig "behandling"', () => {
+  for (const word of ['Humördagbok', 'självhjälpsövningar', 'Min trygga krets', 'fjällkarta', 'Friluftsliv', 'ledarskap', 'före och efter arbetet']) {
+    expect(TIER_PERKS.premium).toContain(word);
+  }
+  for (const text of Object.values(TIER_PERKS)) expect(text.toLowerCase()).not.toContain('behandling');
+  expect(TIER_PERKS.premium).toContain('stöd');
+  expect(TIER_PERKS.premium).not.toContain('Plus');
+});
+
+function PremiumScreen() {
+  return <Text>Hemligt Premium-innehåll</Text>;
+}
+const Gated = withTier(PremiumScreen, 'Mood Tracking', 'humördagboken');
+
+test('withTier visar UpgradePrompt för gratis på en Premium-skärm, och skärmen för Premium', async () => {
   let r = await render(<Gated />);
-  expect(texts(r)).not.toContain('Hemligt Plus-innehåll');
-  expect(texts(r)).toEqual(expect.arrayContaining(['Humördagboken ingår i Plus', 'Se Plus', 'Krisstöd, stödlinjer och SOS är alltid gratis.']));
-  await ReactTestRenderer.act(() => byText(r, 'Se Plus').props.onPress());
-  expect(mockNavigate).toHaveBeenCalledWith('Upgrade', { tier: 'plus' });
+  expect(texts(r)).not.toContain('Hemligt Premium-innehåll');
+  expect(texts(r)).toEqual(expect.arrayContaining(['Humördagboken ingår i Premium', 'Se Premium', 'Krisstöd, stödlinjer och SOS är alltid gratis.']));
+  await ReactTestRenderer.act(() => byText(r, 'Se Premium').props.onPress());
+  expect(mockNavigate).toHaveBeenCalledWith('Upgrade', { tier: 'premium' });
   await ReactTestRenderer.act(() => r.unmount());
 
   r = await render(
-    <StaticEntitlement tier="plus">
+    <StaticEntitlement tier="premium">
       <Gated />
     </StaticEntitlement>,
   );
-  expect(texts(r)).toContain('Hemligt Plus-innehåll');
+  expect(texts(r)).toContain('Hemligt Premium-innehåll');
   await ReactTestRenderer.act(() => r.unmount());
 });
 
 test('RequireTier spärrar bara sitt innehåll', async () => {
   const r = await render(
-    <StaticEntitlement tier="plus">
+    <StaticEntitlement tier="free">
       <Text>Stödlinjer</Text>
       <RequireTier tier="premium" feature="stödet för chefer">
         <Text>Chefsstöd</Text>
@@ -143,5 +167,22 @@ test('utvecklarnivån sparas lokalt, läses in igen och kan rensas', async () =>
     </EntitlementProvider>,
   );
   expect(texts(r)).toContain('nivå:premium');
+  await ReactTestRenderer.act(() => r.unmount());
+});
+
+test('ett sparat "plus" från före 2026-12-11 tolkas som Premium och skrivs om', async () => {
+  expect(parseStoredTier('plus')).toBe('premium');
+  expect(parseStoredTier('premium')).toBe('premium');
+  expect(parseStoredTier('okänd')).toBeNull();
+  expect(parseStoredTier(null)).toBeNull();
+
+  await AsyncStorage.setItem(DEV_TIER_KEY, 'plus');
+  const r = await render(
+    <EntitlementProvider>
+      <ShowTier />
+    </EntitlementProvider>,
+  );
+  expect(texts(r)).toContain('nivå:premium');
+  expect(await AsyncStorage.getItem(DEV_TIER_KEY)).toBe('premium');
   await ReactTestRenderer.act(() => r.unmount());
 });

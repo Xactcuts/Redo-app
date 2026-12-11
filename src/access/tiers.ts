@@ -1,35 +1,36 @@
 // REDO – nivåer och vilken nivå varje skärm kräver (fas 1 i REDO_PLAN.md).
 //
-// Rangordning: free < plus < premium < enterprise. En högre nivå innehåller allt i de lägre.
+// Rangordning: free < premium < enterprise. En högre nivå innehåller allt i de lägre.
+// Nivån Plus togs bort 2026-12-11: allt som krävde Plus kräver nu Premium, och Visselblåsning är gratis.
 // Grundprincip: krisstöd, larm och stödlinjer är alltid gratis och kräver aldrig inloggning
 // (ALWAYS_FREE). Avvikelser från tabellen i REDO_PLAN.md, beslutade 2026-12-02:
 // - Sjöräddning, Håll mig i handen och HLR (även röstguide och hjärtstartare) är gratis,
 //   eftersom de används vid nödsituationer.
-// - Fjällsäkerhet: fliken Larma är gratis, Före turen och Råd i fjällen kräver Plus.
+// - Fjällsäkerhet: fliken Larma är gratis, Före turen och Råd i fjällen kräver Premium.
 // - Väder och natur och På vägen ligger i ALWAYS_FREE – råd och 112 vid akuta händelser (beslut 2026-12-02).
 // - Nödkortet (ICE Card) ligger i ALWAYS_FREE, eftersom det visas för räddningspersonal (beslut 2026-12-02).
-// - Bilen på vintern: fliken Elbil kräver Plus. Rådet om att bli stående med elbil ligger gratis under
+// - Bilen på vintern: fliken Elbil kräver Premium. Rådet om att bli stående med elbil ligger gratis under
 //   Om något händer (beslut 2026-12-02).
 // - Barn i kris – för vuxna (Parent Support) ligger i ALWAYS_FREE. Råden och stödlinjerna är gratis,
-//   bara verktyget Förbered samtalet kräver Plus (beslut 2026-12-02).
+//   bara verktyget Förbered samtalet kräver Premium (beslut 2026-12-02).
 // - Självhjälp: andning och jordning är gratis (länkas från krisskärmarna), meditation
-//   och muskelavslappning kräver Plus.
+//   och muskelavslappning kräver Premium.
 import type { RootStackParamList } from '../navigation/types';
 
-export type Tier = 'free' | 'plus' | 'premium' | 'enterprise';
+export type Tier = 'free' | 'premium' | 'enterprise';
 export type Route = keyof RootStackParamList;
 
-export const TIERS: Tier[] = ['free', 'plus', 'premium', 'enterprise'];
+export const TIERS: Tier[] = ['free', 'premium', 'enterprise'];
 
-export const TIER_RANK: Record<Tier, number> = { free: 0, plus: 1, premium: 2, enterprise: 3 };
+export const TIER_RANK: Record<Tier, number> = { free: 0, premium: 1, enterprise: 2 };
 
-export const TIER_LABEL: Record<Tier, string> = { free: 'Gratis', plus: 'Plus', premium: 'Premium', enterprise: 'Företag' };
+export const TIER_LABEL: Record<Tier, string> = { free: 'Gratis', premium: 'Premium', enterprise: 'Företag' };
 
 /** Vad nivån ger – visas i UpgradePrompt och på skärmen Upgrade. Skriv "stöd", aldrig "behandling". */
 export const TIER_PERKS: Record<Tier, string> = {
-  free: 'Krisstöd, stödlinjer, psykisk ohälsa, första hjälpen, HLR, hemberedskap och mycket mer. Alltid gratis.',
-  plus: 'Humördagbok, fler självhjälpsövningar, stöd vid ensamhet och konflikter, och friluftsliv: fjällkarta, packlistor och råd i fjällen.',
-  premium: 'Allt i Plus, och verktyg för chefer och företagare: hållbart ledarskap, före och efter arbetet, krisstöd som chef och visselblåsning.',
+  free: 'Krisstöd, stödlinjer, psykisk ohälsa, första hjälpen, HLR, hemberedskap, visselblåsning och mycket mer. Alltid gratis.',
+  premium:
+    'Humördagbok, fler självhjälpsövningar, stöd vid ensamhet och konflikter, och Min trygga krets. Friluftsliv: fjällkarta, packlistor och råd i fjällen och på isen. För chefer och företagare: hållbart ledarskap, före och efter arbetet och stöd som chef i kris.',
   enterprise: 'Allt i Premium, anpassat för er organisation: larmcentral, egna kontaktvägar och egna moduler. Via avtal med REDO.',
 };
 
@@ -68,7 +69,7 @@ export const MODULE_TIER: Record<Route, Tier> = {
   'Warning Signals': 'free',
   'Total Defence': 'free',
   'Source Criticism': 'free',
-  // Isvett: Om du går igenom och Hjälpa någon är gratis, Isen och Utrustning kräver Plus (FEATURE_TIER.iceSafety).
+  // Isvett: Om du går igenom och Hjälpa någon är gratis, Isen och Utrustning kräver Premium (FEATURE_TIER.iceSafety).
   'Ice Safety': 'free',
   'Right Of Access': 'free',
   Lost: 'free',
@@ -80,18 +81,18 @@ export const MODULE_TIER: Record<Route, Tier> = {
   'Self-Help Exercises': 'free',
   'Mountain Safety': 'free',
   'Crisis Management': 'free',
+  // Visselblåsning är gratis och ligger i ALWAYS_FREE (beslut 2026-12-11).
+  Whistleblower: 'free',
 
-  'Trail Map': 'plus',
-  'Mood Tracking': 'plus',
+  'Trail Map': 'premium',
+  'Mood Tracking': 'premium',
   // Min trygga krets: Jag är i säkerhet finns alltid gratis på startsidan.
-  'Safe Circle': 'plus',
-  'Conflict Resolution': 'plus',
+  'Safe Circle': 'premium',
+  'Conflict Resolution': 'premium',
   // Stödlinjerna syns alltid – bara verktygen spärras (se INNER_GATED).
-  Loneliness: 'plus',
-
+  Loneliness: 'premium',
   'Leadership Strategies': 'premium',
   'Work Safety': 'premium',
-  Whistleblower: 'premium',
 
   'Alarm Center': 'enterprise',
   'Alarm Demo': 'enterprise',
@@ -130,6 +131,8 @@ export const ALWAYS_FREE: Route[] = [
   // Vatten i kris: var man hittar vatten vid en störning ska alltid gå att nå (beslut 2026-12-09).
   'Water Crisis',
   'Water Site',
+  // Visselblåsning: guiden och den lokala dokumentationen är gratis (beslut 2026-12-11).
+  'Whistleblower',
 ];
 
 /** Skärmar som kräver en nivå men spärras inne i skärmen, så att stödlinjerna alltid syns. */
@@ -137,14 +140,14 @@ export const INNER_GATED: Route[] = ['Loneliness'];
 
 /** Delar inne i skärmar som kräver en högre nivå än skärmen. */
 export const FEATURE_TIER = {
-  selfHelpMeditation: 'plus',
-  selfHelpMuscle: 'plus',
-  mountainPrep: 'plus',
-  mountainAdvice: 'plus',
+  selfHelpMeditation: 'premium',
+  selfHelpMuscle: 'premium',
+  mountainPrep: 'premium',
+  mountainAdvice: 'premium',
   crisisManager: 'premium',
-  winterCarEv: 'plus',
-  parentPrep: 'plus',
-  iceSafety: 'plus',
+  winterCarEv: 'premium',
+  parentPrep: 'premium',
+  iceSafety: 'premium',
 } as const satisfies Record<string, Tier>;
 
 export const atLeast = (tier: Tier, need: Tier) => TIER_RANK[tier] >= TIER_RANK[need];

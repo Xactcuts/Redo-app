@@ -120,16 +120,16 @@ test('råden går att fälla ut och länkarna öppnar källorna', async () => {
   await ReactTestRenderer.act(() => r.unmount());
 });
 
-test('gratis: larmfliken är öppen, före turen och råden kräver Plus', async () => {
+test('gratis: larmfliken är öppen, före turen och råden kräver Premium', async () => {
   mockTier = 'free';
   let r = await render('alarm');
   expect(texts(r)).toContain('Ring 112 – begär fjällräddning');
-  expect(texts(r).some((t) => t.includes('ingår i Plus'))).toBe(false);
+  expect(texts(r).some((t) => t.includes('ingår i Premium'))).toBe(false);
   await ReactTestRenderer.act(() => r.unmount());
   r = await render('prep');
-  expect(texts(r)).toContain('Planering och packlista för fjällturen ingår i Plus');
+  expect(texts(r)).toContain('Planering och packlista för fjällturen ingår i Premium');
   await ReactTestRenderer.act(() => r.unmount());
   r = await render('advice');
-  expect(texts(r)).toContain('Råd i fjällen ingår i Plus');
+  expect(texts(r)).toContain('Råd i fjällen ingår i Premium');
   await ReactTestRenderer.act(() => r.unmount());
 });

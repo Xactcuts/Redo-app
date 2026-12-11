@@ -22,7 +22,7 @@ function callPerson(p: CirclePerson) {
   ]);
 }
 
-/** Min trygga krets (Fas 3 #19, Plus). Allt sparas bara på telefonen. */
+/** Min trygga krets (Fas 3 #19, Premium). Allt sparas bara på telefonen. */
 export default function SafeCircleScreen({ navigation }: Props) {
   const styles = useStyles(makeStyles);
   const { colors } = useTheme();

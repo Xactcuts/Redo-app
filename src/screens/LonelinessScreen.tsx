@@ -67,7 +67,7 @@ export default function LonelinessScreen({ navigation }: Props) {
         <HelplineList lines={COMMUNITY} tone="calm" />
       </View>
 
-      {/* Stödlinjerna ovan är alltid gratis. Verktygen nedan kräver Plus. */}
+      {/* Stödlinjerna ovan är alltid gratis. Verktygen nedan kräver Premium. */}
       <RequireTier route="Loneliness" feature="små steg, tankar som hjälper och humördagboken">
       <Text style={styles.sectionTitle}>Små steg idag</Text>
       <View style={styles.card}>

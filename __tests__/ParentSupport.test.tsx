@@ -54,11 +54,11 @@ afterEach(() => {
   mockTier = 'free';
 });
 
-test('skärmen är alltid gratis och verktyget kräver Plus', () => {
+test('skärmen är alltid gratis och verktyget kräver Premium', () => {
   expect(ALWAYS_FREE).toContain('Parent Support');
   expect(hasAccess('free', 'Parent Support')).toBe(true);
-  expect(FEATURE_TIER.parentPrep).toBe('plus');
-  expect(FEATURE_TIER.winterCarEv).toBe('plus');
+  expect(FEATURE_TIER.parentPrep).toBe('premium');
+  expect(FEATURE_TIER.winterCarEv).toBe('premium');
   expect(LOCAL_PREFIXES).toContain(PREP_PREFIX);
 });
 
@@ -83,15 +83,15 @@ test('föräldraläge: stödlinjerna är gratis, Förbered samtalet är låst', 
   const alertSpy = jest.spyOn(Alert, 'alert');
   const r = await render('parent');
   expect(texts(r)).toEqual(expect.arrayContaining(PARENT_LINES.map((l) => l.title)));
-  expect(texts(r)).toContain('Förbered samtalet ingår i Plus');
+  expect(texts(r)).toContain('Förbered samtalet ingår i Premium');
   expect(texts(r)).not.toContain('📝 Förbered samtalet');
   await ReactTestRenderer.act(() => byLabel(r, 'Ring Föräldralinjen (Mind)').props.onPress());
   expect(alertSpy).toHaveBeenCalledWith('Ringa Föräldralinjen (Mind)?', expect.any(String), expect.any(Array));
   await ReactTestRenderer.act(() => r.unmount());
 });
 
-test('Förbered samtalet sparas och raderas lokalt (Plus)', async () => {
-  mockTier = 'plus';
+test('Förbered samtalet sparas och raderas lokalt (Premium)', async () => {
+  mockTier = 'premium';
   const r = await render('parent');
   await ReactTestRenderer.act(() => r.root.findAll((n) => n.props.accessibilityLabel === 'Det här har jag märkt' && typeof n.props.onChangeText === 'function')[0].props.onChangeText('Sover dåligt sedan i höstas'));
   await ReactTestRenderer.act(async () => byText(r, 'Spara').props.onPress());

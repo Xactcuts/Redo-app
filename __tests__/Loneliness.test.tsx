@@ -58,14 +58,14 @@ test('visar anonyma samtal, gemenskap och små steg som går att bocka av', asyn
   await ReactTestRenderer.act(() => r.unmount());
 });
 
-test('gratis: stödlinjerna syns, verktygen kräver Plus', async () => {
+test('gratis: stödlinjerna syns, verktygen kräver Premium', async () => {
   mockTier = 'free';
   let r!: ReactTestRenderer.ReactTestRenderer;
   await ReactTestRenderer.act(() => {
     r = ReactTestRenderer.create(<LonelinessScreen navigation={navigation} route={route} />);
   });
   expect(texts(r)).toEqual(expect.arrayContaining(['Jourhavande medmänniska', 'Äldrelinjen', 'Röda Korset']));
-  expect(texts(r)).toContain('Små steg, tankar som hjälper och humördagboken ingår i Plus');
+  expect(texts(r)).toContain('Små steg, tankar som hjälper och humördagboken ingår i Premium');
   expect(texts(r)).not.toContain('Små steg idag');
   await ReactTestRenderer.act(() => r.unmount());
 });

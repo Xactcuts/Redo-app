@@ -45,9 +45,9 @@ beforeEach(async () => {
   await AsyncStorage.clear();
 });
 
-test('skärmen är gratis att öppna, Isen och Utrustning kräver Plus, och checklistan sparas lokalt', () => {
+test('skärmen är gratis att öppna, Isen och Utrustning kräver Premium, och checklistan sparas lokalt', () => {
   expect(MODULE_TIER['Ice Safety']).toBe('free');
-  expect(FEATURE_TIER.iceSafety).toBe('plus');
+  expect(FEATURE_TIER.iceSafety).toBe('premium');
   expect(LOCAL_PREFIXES).toContain('iceSafety:');
   expect(ICE_RULES).toContain('Kärnis ska vara minst 10 cm tjock.');
 });
@@ -61,11 +61,11 @@ test('livräddande råd är gratis: Om du går igenom och Hjälpa någon', async
   await ReactTestRenderer.act(() => r.unmount());
 });
 
-test('Isen är låst på gratisnivån och öppen med Plus', async () => {
+test('Isen är låst på gratisnivån och öppen med Premium', async () => {
   let r = await render('ice');
   expect(texts(r)).not.toContain('Grundreglerna');
   await ReactTestRenderer.act(() => r.unmount());
-  mockTier = 'plus';
+  mockTier = 'premium';
   r = await render('ice');
   expect(texts(r)).toContain('Grundreglerna');
   await ReactTestRenderer.act(() => r.unmount());

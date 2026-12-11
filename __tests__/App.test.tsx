@@ -48,9 +48,9 @@ test('låsta verktyg är märkta på startsidan och öppnar en uppmaning om niv�
     renderer = ReactTestRenderer.create(<App />);
   });
   const t = texts(renderer);
-  expect(t).toEqual(expect.arrayContaining(['🔒 Plus', '🔒 Premium']));
+  expect(t).toEqual(expect.arrayContaining(['🔒 Premium']));
   // Krisstöd och SOS är aldrig märkta.
-  const sos = renderer.root.findAll((n) => n.props.accessibilityLabel === 'Krisstöd & säkerhetsplan – kräver Plus');
+  const sos = renderer.root.findAll((n) => n.props.accessibilityLabel === 'Krisstöd & säkerhetsplan – kräver Premium');
   expect(sos).toHaveLength(0);
 
   await ReactTestRenderer.act(() => byText(renderer, 'Hållbart ledarskap').props.onPress());

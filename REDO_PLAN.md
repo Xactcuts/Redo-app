@@ -32,11 +32,12 @@
 | Nivå | För vem | Hur man får den |
 |---|---|---|
 | **Gratis** | Den moderna människan | Ladda ner appen |
-| **Plus** | Äventyraren, och den som vill ta hand om sig mer | Abonnemang i appen, [PRIS] kr/mån eller [PRIS] kr/år, med familjedelning |
-| **Premium** | Företagaren och chefen, för småföretag | Abonnemang i appen, [PRIS] kr/mån |
+| **Premium** | Den som vill ta hand om sig mer, äventyraren, och företagaren och chefen | Abonnemang i appen, [PRIS] kr/mån eller [PRIS] kr/år |
 | **Enterprise** | Större organisationer som vill skräddarsy appen | Avtal med REDO. Användaren går med via kod eller företagskonto |
 
-Rangordning: `free < plus < premium < enterprise`. En högre nivå innehåller allt som finns i de lägre.
+Rangordning: `free < premium < enterprise`. En högre nivå innehåller allt som finns i de lägre.
+
+> **Beslut 2026-12-11: nivån Plus är borttagen.** Allt som krävde Plus kräver nu Premium, och Visselblåsning är gratis. Där det står "Plus" längre ner i planen (indelningen och modultabellerna) gäller Premium.
 
 ---
 
@@ -54,7 +55,7 @@ Rangordning: `free < plus < premium < enterprise`. En högre nivå innehåller a
   - I fas 1 hämtas nivån bara från en utvecklarinställning: AsyncStorage-nyckeln `devTier:`, som bara används när `__DEV__` är sant. I alla andra fall är nivån `free`.
   - Lägg providern i `App.tsx` inuti `AuthProvider`.
 - `src/components/RequireTier.tsx`: `withTier(Screen, route)` och `<RequireTier route=… feature="…">`, byggda på samma sätt som `withAuth` och `RequireAuth`.
-- `UpgradePrompt`: ett kort som säger vilken nivå som krävs, vad användaren får och har en knapp "Se Plus". Knappen leder till `Upgrade`, som tills vidare är en enkel informationsskärm.
+- `UpgradePrompt`: ett kort som säger vilken nivå som krävs, vad användaren får och har en knapp "Se Premium". Knappen leder till `Upgrade`, som tills vidare är en enkel informationsskärm.
   - Färger: `accent` som yta med `onAccent` som text, enligt reglerna i CLAUDE.md.
 
 **Indelning av befintliga skärmar**
@@ -83,11 +84,11 @@ Rangordning: `free < plus < premium < enterprise`. En högre nivå innehåller a
 
 ---
 
-## Fas 2 – Riktiga köp (Plus och Premium)
+## Fas 2 – Riktiga köp (Premium)
 
 - Använd **RevenueCat** (`react-native-purchases`). Det fungerar för både App Store och Google Play och hanterar kvitton, förnyelse och återställning.
-  - Rättigheterna (entitlements) heter `plus` och `premium`.
-  - Produkterna heter `redo_plus_monthly`, `redo_plus_yearly`, `redo_premium_monthly` och `redo_premium_yearly`.
+  - Rättigheten (entitlement) heter `premium`.
+  - Produkterna heter `redo_premium_monthly` och `redo_premium_yearly`.
 - Köp ska fungera **utan konto**, med RevenueCats anonyma id. När användaren loggar in kopplas köpet till Firebase-uid med `Purchases.logIn(uid)`.
 - `EntitlementContext` läser `customerInfo.entitlements.active` och lyssnar på uppdateringar.
 - Skärmen `Upgrade` blir en riktig betalvägg och ska innehålla:
@@ -95,7 +96,7 @@ Rangordning: `free < plus < premium < enterprise`. En högre nivå innehåller a
   - "Återställ köp"
   - text om förnyelse och hur man avslutar
   - länkar till villkor och integritetspolicy, som butikerna kräver
-- Aktivera Apples familjedelning för Plus.
+- Ta ställning till Apples familjedelning för Premium (den var tänkt för Plus, som togs bort 2026-12-11).
 - `privacyPolicy.ts`: lägg till RevenueCat som personuppgiftsbiträde.
 - `CLAUDE.md`: beskriv hur man testar med sandbox-konton.
 

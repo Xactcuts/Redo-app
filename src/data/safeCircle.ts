@@ -1,4 +1,4 @@
-// Min trygga krets (REDO_PLAN.md Fas 3 #19, Plus) – 3–5 utvalda personer som du snabbt kan be ringa dig.
+// Min trygga krets (REDO_PLAN.md Fas 3 #19, Premium) – 3–5 utvalda personer som du snabbt kan be ringa dig.
 // Inga servrar: ett tryck öppnar sms-appen med ett färdigt "Kan du ringa mig?", och användaren skickar själv.
 // Personerna och valet om position sparas bara på telefonen (prefix safeCircle:, finns i LOCAL_PREFIXES).
 // Knappen Jag är i säkerhet (modul 32) visas också här, men den är alltid gratis via startsidan.

@@ -64,7 +64,7 @@ export function UpgradePrompt({ tier, feature, showBack }: { tier: Tier; feature
   );
 }
 
-/** Liten märkning, t.ex. "🔒 Plus", på verktyg som användaren saknar tillgång till. */
+/** Liten märkning, t.ex. "🔒 Premium", på verktyg som användaren saknar tillgång till. */
 export function TierBadge({ tier, locked = true }: { tier: Tier; locked?: boolean }) {
   const styles = useStyles(makeStyles);
   return (

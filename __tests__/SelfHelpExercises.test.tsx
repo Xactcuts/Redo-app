@@ -110,7 +110,7 @@ test('andningsövningen går igenom faserna', async () => {
   await ReactTestRenderer.act(() => r.unmount());
 });
 
-test('gratis: andning och jordning är öppna, meditation kräver Plus', async () => {
+test('gratis: andning och jordning är öppna, meditation kräver Premium', async () => {
   mockTier = 'free';
   const open = async (exercise: string) => {
     let r!: ReactTestRenderer.ReactTestRenderer;
@@ -122,9 +122,9 @@ test('gratis: andning och jordning är öppna, meditation kräver Plus', async (
     return r;
   };
   let r = await open('meditation');
-  expect(texts(r)).toContain('Guidad meditation ingår i Plus');
+  expect(texts(r)).toContain('Guidad meditation ingår i Premium');
   await ReactTestRenderer.act(() => r.unmount());
   r = await open('grounding');
-  expect(texts(r).some((t) => t.includes('ingår i Plus'))).toBe(false);
+  expect(texts(r).some((t) => t.includes('ingår i Premium'))).toBe(false);
   await ReactTestRenderer.act(() => r.unmount());
 });

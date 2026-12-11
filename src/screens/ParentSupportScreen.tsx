@@ -38,7 +38,7 @@ const TABS: [Tab, string][] = [
   ['parent', 'Föräldraläge'],
 ];
 
-/** Barn i kris – för vuxna. Alltid gratis (ALWAYS_FREE); bara Förbered samtalet kräver Plus. */
+/** Barn i kris – för vuxna. Alltid gratis (ALWAYS_FREE); bara Förbered samtalet kräver Premium. */
 export default function ParentSupportScreen({ navigation, route }: Props) {
   const styles = useStyles(makeStyles);
   const [tab, setTab] = useState<Tab>(route.params?.tab ?? 'talk');

@@ -17,7 +17,7 @@ const EXERCISES: { id: ExerciseId; emoji: string; title: string; time: string; t
   { id: 'muscle', emoji: '🧘', title: 'Muskelavslappning', time: '5–8 min', text: 'Spänn och släpp en muskelgrupp i taget och känn skillnaden mellan spänning och vila.' },
 ];
 
-// Andning och jordning är gratis – de länkas från krisskärmarna. Meditation och muskelavslappning kräver Plus.
+// Andning och jordning är gratis – de länkas från krisskärmarna. Meditation och muskelavslappning kräver Premium.
 const EXERCISE_TIER: Record<ExerciseId, Tier> = {
   breathing: 'free',
   grounding: 'free',

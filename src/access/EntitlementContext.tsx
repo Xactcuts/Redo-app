@@ -25,6 +25,12 @@ type EntitlementValue = {
 
 export const canOverrideTier = () => __DEV__ || ALLOW_TIER_OVERRIDE;
 
+/**
+ * Tolkar det sparade värdet. Nivån Plus togs bort 2026-12-11, och allt den gav ingår i Premium,
+ * så ett sparat 'plus' blir 'premium'. Okända värden ger null (gratis).
+ */
+export const parseStoredTier = (v: unknown): Tier | null => (v === 'plus' ? 'premium' : isTier(v) ? v : null);
+
 const valueFor = (tier: Tier, source: TierSource, canOverride: boolean, setDevTier: (t: Tier | null) => void): EntitlementValue => ({
   tier,
   source,
@@ -44,7 +50,13 @@ export function EntitlementProvider({ children }: { children: React.ReactNode })
   useEffect(() => {
     if (!canOverride) return;
     AsyncStorage.getItem(DEV_TIER_KEY)
-      .then((v) => isTier(v) && setDevTierState(v))
+      .then((v) => {
+        const t = parseStoredTier(v);
+        if (!t) return;
+        setDevTierState(t);
+        // Skriv över det gamla värdet så att 'plus' inte ligger kvar.
+        if (t !== v) return AsyncStorage.setItem(DEV_TIER_KEY, t);
+      })
       .catch(() => {});
   }, [canOverride]);
 

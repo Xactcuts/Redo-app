@@ -24,7 +24,7 @@ const TABS: [Tab, string][] = [
 ];
 
 /**
- * Isvett (Fas 3 #20). Isen och Utrustning kräver Plus. Om du går igenom och Hjälpa någon är alltid
+ * Isvett (Fas 3 #20). Isen och Utrustning kräver Premium. Om du går igenom och Hjälpa någon är alltid
  * gratis – livräddande råd låses aldrig (samma mönster som Larma i Fjällsäkerhet).
  */
 export default function IceSafetyScreen({ navigation, route }: Props) {

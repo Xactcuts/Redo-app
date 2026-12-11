@@ -239,7 +239,7 @@ export default function SettingsScreen({ navigation }: Props) {
 
         <Text style={styles.section}>Nivå</Text>
         <View style={styles.card}>
-          <Row label={`Din nivå: ${TIER_LABEL[tier]}`} sub="Se vad som ingår i Plus, Premium och Företag" onPress={() => navigation.navigate('Upgrade')} />
+          <Row label={`Din nivå: ${TIER_LABEL[tier]}`} sub="Se vad som ingår i Premium och Företag" onPress={() => navigation.navigate('Upgrade')} />
         </View>
         {canOverride && (
           <>

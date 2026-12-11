@@ -199,7 +199,7 @@ export const PARENT_SOURCES = [
   { title: 'Sexuella övergrepp mot barn på nätet', source: 'Polisen', url: 'https://polisen.se/utsatt-for-brott/polisanmalan/hat-hot-och-vald/sexuella-overgrepp-mot-barn-pa-natet/' },
 ];
 
-// ---------- Förbered samtalet (Plus) – sparas bara på telefonen ----------
+// ---------- Förbered samtalet (Premium) – sparas bara på telefonen ----------
 
 export const PREP_PREFIX = 'parentPrep:';
 export const prepKey = (uid?: string | null) => `${PREP_PREFIX}${uid ?? 'guest'}`;
