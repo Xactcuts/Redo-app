@@ -72,6 +72,25 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+/**
+ * Release-signering med uppladdningsnyckeln för Google Play.
+ * De fyra egenskaperna läses som Gradle-projektegenskaper, i första hand från
+ * ~/.gradle/gradle.properties (utanför repot). De får aldrig ligga i repot.
+ * Saknas någon stoppas release-bygget med ett felmeddelande – det faller aldrig tillbaka
+ * på debug-nyckeln. Debug-bygget påverkas inte. Felmeddelandet visar bara namnen, aldrig värdena.
+ */
+def redoSigningKeys = [
+    "REDO_UPLOAD_STORE_FILE",
+    "REDO_UPLOAD_KEY_ALIAS",
+    "REDO_UPLOAD_STORE_PASSWORD",
+    "REDO_UPLOAD_KEY_PASSWORD",
+]
+def redoSigningMissing = redoSigningKeys.findAll { key ->
+    !project.hasProperty(key) || project.property(key).toString().trim().isEmpty()
+}
+def redoSigningReady = redoSigningMissing.isEmpty()
+def redoStoreFileExists = redoSigningReady && file(project.property("REDO_UPLOAD_STORE_FILE")).isFile()
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -92,19 +111,51 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+            if (redoSigningReady) {
+                storeFile file(project.property("REDO_UPLOAD_STORE_FILE"))
+                storePassword project.property("REDO_UPLOAD_STORE_PASSWORD")
+                keyAlias project.property("REDO_UPLOAD_KEY_ALIAS")
+                keyPassword project.property("REDO_UPLOAD_KEY_PASSWORD")
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            // Signeras alltid med uppladdningsnyckeln (se checkRedoReleaseSigning nedan).
+            signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
     }
+}
+
+// Stoppar varje release-bygge (assembleRelease, bundleRelease, installRelease …) när
+// signeringen inte är komplett. Kontrollen körs bara när en release-uppgift körs.
+def checkRedoReleaseSigning = tasks.register("checkRedoReleaseSigning") {
+    def missing = redoSigningMissing
+    def ready = redoSigningReady
+    def storeFileExists = redoStoreFileExists
+    doLast {
+        if (!ready) {
+            throw new GradleException(
+                "Release-bygget stoppas: release-signeringen saknar " + missing.join(", ") + ".\n" +
+                "Lägg egenskaperna i ~/.gradle/gradle.properties (utanför repot), se RELEASE_CHECKLIST.md. " +
+                "Release signeras aldrig med debug-nyckeln."
+            )
+        }
+        if (!storeFileExists) {
+            throw new GradleException(
+                "Release-bygget stoppas: filen som REDO_UPLOAD_STORE_FILE pekar på finns inte."
+            )
+        }
+    }
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn checkRedoReleaseSigning
 }
 
 dependencies {

@@ -224,7 +224,7 @@ Principerna godkändes 2026-12-05 och gäller all ny kod och allt nytt innehåll
   - SDK:n ligger i `%LOCALAPPDATA%\Android\Sdk`. Användarvariablerna `JAVA_HOME` och `ANDROID_HOME` är satta.
   - SDK-paket: platform-tools, android-37.0, build-tools 37.0.0 och NDK 27.1.12297006.
 - **Emulator:** AVD `Pixel_8_API_36` med WHPX-acceleration.
-- **APK:** kör `cd android && gradlew assembleRelease` med Gradle 9.4.1. Bygget signeras med debug-nyckeln.
+- **APK:** kör `cd android && gradlew assembleRelease` med Gradle 9.4.1. Release signeras med uppladdningsnyckeln (`signingConfigs.release`), som läser projektegenskaperna `REDO_UPLOAD_STORE_FILE`, `REDO_UPLOAD_KEY_ALIAS`, `REDO_UPLOAD_STORE_PASSWORD` och `REDO_UPLOAD_KEY_PASSWORD` från `~/.gradle/gradle.properties` (utanför repot). Nyckelfilen ligger i `%USERPROFILE%\redo-nycklar`. **Saknas någon egenskap stoppar release-bygget** (`checkRedoReleaseSigning`) – det faller aldrig tillbaka på debug-nyckeln. Debug-bygget signeras som förut med `debug.keystore`. Claude läser aldrig de filerna och skriver aldrig ut lösenorden. **Filen till Google Play** byggs med `cd android && gradlew bundleRelease` och hamnar i `android/app/build/outputs/bundle/release/app-release.aab`. Första release-bygget tar ca 30 minuter.
   - Utdata hamnar i `android/app/build/outputs/apk/release/app-release.apk`.
   - Senaste kopian sparas som `C:\dev\REDO-test.apk` (utanför repot, så att den aldrig kan committas).
 - **Behörigheter i `AndroidManifest.xml`:** INTERNET, platsbehörigheterna och VIBRATE. Utan VIBRATE kraschar appen vid `Vibration.vibrate`.
@@ -249,6 +249,7 @@ npm test
 ## Status
 
 **Klart**
+- **Release-signering med uppladdningsnyckeln 2026-12-11** (sammanslagen med `main`): `signingConfigs.release` i `android/app/build.gradle` läser de fyra `REDO_UPLOAD_*`-egenskaperna från `~/.gradle/gradle.properties`, och `checkRedoReleaseSigning` stoppar release-bygget om någon saknas – aldrig debug-nyckeln. Nyckeln är skapad, lösenordet ligger i Bitwarden och nyckelfilen är säkerhetskopierad utanför datorn. **Provad 2026-12-11: bundleRelease signerad med uppladdningsnyckeln, debug-bygget fungerar som förut.**
 - **REDO-namn i nätanrop och larmlänk 2026-12-11** (sammanslagen med `main`): User-Agent i `aed.ts`, `TrailMapHttp.kt` och `update-fjall-pois.js` är `REDO/1.0 (+https://getredo.app; kontakt@getredo.app)` respektive `REDO-Fjallkartan/1.0 (…)`, wake lock-taggen heter `REDO:alarmDemo` och larmlänken `redo://alarm-demo` (utan intent-filter). tsc, eslint och 63 sviter/340 tester gick igenom. **Provad på telefon (Samsung S24 Ultra) 2026-12-11 och fungerade.**
 - **Android-paketnamnet är bytt till `app.getredo` 2026-12-11** (sammanslagen med `main`): `applicationId`, `namespace` och Kotlin-paketet (även `alarmdemo`). iOS är inte ändrat. tsc, eslint och 63 sviter/340 tester gick igenom. **Provad på telefon (Samsung S24 Ultra) 2026-12-11 och fungerade.** Kör `gradlew clean` före första bygget efter bytet. Appen installeras som en ny app bredvid den gamla `com.mentalhealthapp`, och lokal data följer inte med.
 - **Inför release 2026-12-11** (sammanslagen med `main`): versionsraden i Inställningar visar "· utvecklingsversion" bara i utvecklar- och testbygget (`canOverrideTier()`), `npm test` kör `jest --maxWorkers=4`, och `RELEASE_CHECKLIST.md` samlar allt som måste göras före publicering. 63 testsviter och 340 tester.
@@ -285,7 +286,6 @@ npm test
 - Larmdemon kräver nu nivån Företag. Välj den under Inställningar → Testa nivåer innan demon visas.
 - Firebase är inte inkopplat, eftersom `firebaseConfig.js` har platshållare. Inloggning och molnsparande fungerar därför inte på riktigt än.
 - Integritetspolicyn (`src/data/privacyPolicy.ts`) är en mall med `[platshållare]` för personuppgiftsansvarig, kontakt med mera.
-- APK:n är signerad med debug-nyckeln och duger bara för test, inte för Play Store.
 - Inte allt är genomklickat i emulatorn, t.ex. alla fördjupningsavsnitt, stödlinjerna och HLR.
 - Samtycke saknas för konton som skapades innan samtyckesrutorna fanns.
 - Hjärtstartarkartan använder OpenStreetMap, där många hjärtstartare saknas. Hjärtstartarregistret har ett API, men det kräver en nyckel från HLR-rådet och licensen kan vara CC BY-NC.
