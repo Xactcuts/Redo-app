@@ -12,6 +12,11 @@ jest.mock('react-native-safe-area-context', () =>
 
 jest.mock('./firebaseConfig', () => ({ auth: {}, db: {} }));
 
+// Urklipp (Tipsa oss → Kopiera adressen): paketets egen mock.
+jest.mock('@react-native-clipboard/clipboard', () =>
+  require('@react-native-clipboard/clipboard/jest/clipboard-mock.js'),
+);
+
 jest.mock('react-native-image-picker', () => ({
   launchImageLibrary: jest.fn(() => Promise.resolve({ didCancel: true })),
   launchCamera: jest.fn(() => Promise.resolve({ didCancel: true })),

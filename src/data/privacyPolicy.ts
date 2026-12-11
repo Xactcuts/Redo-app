@@ -1,7 +1,8 @@
 // MALL – fyll i allt inom [hakparenteser] och låt gärna en jurist eller ert dataskyddsombud granska.
 // Höj PRIVACY_VERSION när policyn ändras i sak, så att användare kan ombes samtycka på nytt.
 
-export const PRIVACY_VERSION = '2026-11-29';
+// 2026-12-11: nytt avsnitt "Om du tipsar oss" (önskemål via mejl).
+export const PRIVACY_VERSION = '2026-12-11';
 
 export const CONTROLLER = {
   name: '[Företagets/organisationens namn]',
@@ -33,6 +34,12 @@ export const POLICY: PolicySection[] = [
       'Sjöräddning, Fjällsäkerhet och Håll mig i handen: positionen visas bara på skärmen. Den lämnar telefonen bara om du själv väljer att dela den via sms. Ringer du 112 kan telefonen skicka positionen till larmcentralen.',
       'Hjärtstartarkartan: för att hitta hjärtstartare skickas din ungefärliga position (avrundad till ca 100 m) till OpenStreetMaps söktjänst Overpass API (overpass-api.de). [Kontrollera tjänstens villkor och var servrarna finns.]',
       'Fjällkartan: din position visas bara på kartan i telefonen och skickas inte. För att visa kartan hämtas kartrutor för området du tittar på från OpenFreeMap (tiles.openfreemap.org) och terrängdata från Amazon Web Services (Mapzen Terrain Tiles). Tjänsterna ser alltså vilket område kartan visar, men inte din exakta position. Stugor, rastskydd och hjälptelefoner följer med appen och hämtas inte. Sparade kartområden finns bara i telefonen. [Kontrollera tjänsternas villkor och var servrarna finns.]',
+    ],
+  },
+  {
+    title: 'Om du tipsar oss',
+    body: [
+      'Trycker du på "Saknar du något? Tipsa oss" skickas mejlet från din egen mejlapp och innehåller bara det du själv skriver, plus appversion och plattform. Vi får då också din e-postadress. Vi använder den bara för att svara dig och raderar mejlet när ärendet är klart.',
     ],
   },
   {

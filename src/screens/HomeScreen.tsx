@@ -22,6 +22,7 @@ import { db } from '../../firebaseConfig';
 import type { StackScreenProps } from '@react-navigation/stack';
 import { useAuth } from '../auth/AuthContext';
 import HelplineList from '../components/HelplineList';
+import FeedbackButton from '../components/FeedbackButton';
 import SafeButton from '../components/SafeButton';
 import ReadinessCheck from '../components/ReadinessCheck';
 import RedoLogo from '../components/RedoLogo';
@@ -491,6 +492,9 @@ export default function HomeScreen({ navigation }: Props) {
             <Text style={styles.chevron}>›</Text>
           </Pressable>
         </View>
+
+        {/* Önskemål från användarna – öppnar användarens egen mejlapp. */}
+        <FeedbackButton />
       </ScrollView>
     </SafeAreaView>
   );
