@@ -226,6 +226,7 @@ Principerna godkändes 2026-12-05 och gäller all ny kod och allt nytt innehåll
 - **Kända fallgropar:**
   - `npm.cmd` kan hamna i fel katalog. Lösningen är en tillfällig shim-katalog med `npm.cmd`/`npx.cmd` som anropar `node npm-cli.js`.
   - Ange sdkmanager-paket med snedstreck, t.ex. `"platforms/android-37.0"`. Semikolon delas av cmd.
+  - **react-native-audio-api på Windows:** paketets Gradle-uppgift `downloadPrebuiltBinaries` kör ett bash-skript som behöver `unzip`, och det saknas i Git för Windows (då saknas t.ex. `libopusfile.a` och `buildCMakeDebug` misslyckas). `postinstall` kör därför `scripts/fetch-audio-api-binaries.js`, som laddar ner arkiven, kontrollerar sha256 mot `PINNED` och packar upp med Windows `tar.exe` innan Gradle körs. Då hoppar paketets skript över dem. Kör `node scripts/fetch-audio-api-binaries.js` för hand om det behövs. **När paketet byter tagg** stoppar skriptet tills de nya kontrollsummorna har lagts in (se kommentaren i skriptet).
 
 ## Kontroller före leverans
 
