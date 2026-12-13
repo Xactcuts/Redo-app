@@ -38,6 +38,42 @@
 Rangordning: `free < premium < enterprise`. En högre nivå innehåller allt som finns i de lägre.
 
 > **Beslut 2026-12-11: nivån Plus är borttagen.** Allt som krävde Plus kräver nu Premium, och Visselblåsning är gratis. Där det står "Plus" längre ner i planen (indelningen och modultabellerna) gäller Premium.
+>
+> **Beslut 2026-12-13:** den gällande fördelningen står i avsnittet *Fördelning mellan nivåerna* nedan. Modultabellen i fas 3 är uppdaterad, och indelningen i fas 1 är historisk.
+
+---
+
+## Fördelning mellan nivåerna (beslut 2026-12-13)
+
+Gäller före tabellerna längre ner i planen. Källan för de byggda skärmarna är `src/access/tiers.ts`. Den ska stämma med det här avsnittet.
+
+### Byggda skärmar
+
+| Nivå | Skärmar |
+|---|---|
+| **Gratis, får aldrig låsas** (`ALWAYS_FREE`) | Crisis Resources, Vulnerability, Self-Harm, Mental Health, Child Support, Parent Support, Help Someone, Domestic Violence, First Aid, CPR (även röstguide och hjärtstartare), ICE Card, Home Preparedness, Winter Car, Substance Abuse, Sea Rescue, Walk Safe, Natural Hazards, Road Safety, Situation, Safe Message, Home Fire, Warning Signals, Lost, Water Crisis, Water Site, Whistleblower, Report Deviation |
+| **Gratis** | Login, Home, Settings, Privacy Policy, Upgrade, Emotion Exercises, Educational Resources, Stress Management, Family Plan, Volunteering, Total Defence, Source Criticism, Right Of Access, Scams |
+| **Gratis att öppna, delar kräver Premium** (`FEATURE_TIER`) | Self-Help Exercises (andning och jordning gratis, meditation och muskelavslappning Premium), Mountain Safety (Larma gratis, Före turen och Råd i fjällen Premium), Ice Safety (Om du går igenom och Hjälpa någon gratis, Isen och Utrustning Premium), Winter Car (fliken Elbil Premium), Parent Support (Förbered samtalet Premium), Crisis Management (kollega och medmänniska gratis, chef Premium) |
+| **Premium** | Mood Tracking, Trail Map, Safe Circle, Conflict Resolution, Loneliness (stödlinjerna syns alltid, `INNER_GATED`), Leadership Strategies, Work Safety |
+| **Enterprise** | Alarm Center, Alarm Demo, Alarm Building |
+
+### Moduler som inte är byggda
+
+Nivån här gäller när modulen byggs. Numren hänvisar till tabellen i fas 3.
+
+| Nivå | Moduler |
+|---|---|
+| **Gratis** | #39 Krisplanen på papper, #41 Hemmets nödkarta, #42 Vatten och hygien, #43 Mat och värme utan el, #44 Skyddsrum, #45 Läkemedel och hjälpmedel, #46 Grannsamverkan, #47 Cybersäkerhet hemma, #50 Spelproblem, #51 Åska, värme och fästingar, #56 Barnens beredskap |
+| **Gratis, avvikelse från planen** | #38 Säsongspåminnelser (påminnelser om brandvarnare och VMA-provlarm är säkerhetsråd). Fas 5 punkt 2, VMA och officiella varningar som notis (myndigheternas information vid kris ska alltid gå att nå, som Lägesbild) |
+| **Gratis och Premium, avvikelse från planen** | #26 Hot och våld på jobbet: "Vid en händelse" är gratis eftersom det är akut. Förebygga och Efteråt kräver Premium |
+| **Premium, privatperson** | #18 Sömnskola, #23 Överlevnadsgrunder, #24 Lavin och paddling, #52 Svamp och bär (Giftinformationscentralens nummer syns alltid) |
+| **Premium, chef och företagare** | #25 Kontinuitetsplan, #27 Systematiskt arbetsmiljöarbete, #28 Återgång efter sjukskrivning, #53 Utrymningsledaren, #54 Hjärtstartare på jobbet, #55 Krisledning i praktiken |
+| **Enterprise** (fas 4 och modul 57) | Gå med via kod, gruppen "Mitt företag" med egna kontakter och egna moduler, organisationens varumärke, Teampuls (anonym, minst 5 svar), den riktiga larmcentralen, sparade mottagare i Rapportera det som avviker ("Skicka till vaktcentralen") och organisationens säkerhetsansvarige först i fliken Värvning. Själva rapporten och knapparna till Polisen, 114 14 och 112 förblir gratis |
+
+Regler som gäller alla nivåer:
+- Inget i `ALWAYS_FREE` får låsas eller döljas, varken av nivå, betalvägg eller organisation.
+- Stödlinjer och 112 syns alltid, även på en låst skärm.
+- En ny modul läggs in i `MODULE_TIER` (och vid behov `FEATURE_TIER`) med nivån i den här tabellen.
 
 ---
 
@@ -58,7 +94,7 @@ Rangordning: `free < premium < enterprise`. En högre nivå innehåller allt som
 - `UpgradePrompt`: ett kort som säger vilken nivå som krävs, vad användaren får och har en knapp "Se Premium". Knappen leder till `Upgrade`, som tills vidare är en enkel informationsskärm.
   - Färger: `accent` som yta med `onAccent` som text, enligt reglerna i CLAUDE.md.
 
-**Indelning av befintliga skärmar**
+**Indelning av befintliga skärmar** (historisk, från 2026-12-02 – se *Fördelning mellan nivåerna* ovan)
 
 | Nivå | Skärmar |
 |---|---|
@@ -120,25 +156,25 @@ Följ befintliga mönster:
 | 5 | Väder och natur | Ny skärm `Natural Hazards` | Gratis | Storm, översvämning, skogsbrand, värmebölja och snöoväder. Före, under och efter | SMHI, Krisinformation.se, MCF |
 | 6 | Husdjur i kris | Ny kategori i `preparedness.ts` | Gratis | Mat, mediciner, transportbur och vaccinationsintyg | Jordbruksverket, Krisinformation.se |
 | 7 | På vägen | Ny skärm `Road Safety` med flikarna `accident` och `wildlife` | Gratis | Olycksplats: stanna, varna, larma, rädda. Viltolycka: ring 112, märk platsen, rör inte djuret | Trafikverket, NVR (viltolycka.se), Polisen |
-| 8 | Elbil och bilproblem i kyla | Ny flik `ev` i Winter Car | Plus | Räckvidd i kyla, förvärmning, starthjälp och däckbyte | Trafikverket, Transportstyrelsen |
+| 8 | Elbil och bilproblem i kyla | Ny flik `ev` i Winter Car | Premium | Räckvidd i kyla, förvärmning, starthjälp och däckbyte | Trafikverket, Transportstyrelsen |
 | 9 | Fler avsnitt i första hjälpen | Utöka `data/firstAid.ts` | Gratis | Stroke (AKUT), hjärtinfarkt, allergisk chock, luftvägsstopp hos vuxna, barn och spädbarn, HLR på spädbarn, brännskador, förgiftning (Giftinformationscentralen 010-456 67 00), nedkylning, värmeslag, huggorm, epilepsi och lågt blodsocker. `// GRANSKA: läkare/sjuksköterska` | 1177, HLR-rådet, Röda Korset |
 | 10 | Nödkort (ICE) | Ny skärm `ICE Card` | Gratis | Blodgrupp, allergier, läkemedel och anhöriga. **Sparas bara lokalt** (`iceCard:`), eftersom det är hälsodata. En helskärmsvy att visa för räddningspersonal | 1177 |
 | 11 | Prata med barn om kris, krig och nyheter | Ny flik i Child Support, för vuxna | Gratis | Råd per ålder (3–6, 7–12, 13+) | MCF, BRIS, Rädda Barnen |
 | 12 | Trygg på nätet | Ny flik i Child Support | Gratis | Nätmobbning, och vad du gör om någon vuxen beter sig konstigt online: spara, blockera, berätta, anmäl. **Håll det på mönsternivå**, utan exempelrepliker | BRIS, Polisen, Ecpat |
 | 13 | Sorg och skilsmässa hos barn | Ny flik i Child Support | Gratis | Hur barn reagerar och vad som hjälper | BRIS, 1177 |
-| 14 | Föräldraläge | Ny flik i Child Support | Plus | Samtalsstöd och frågor till vuxna som oroar sig för ett barn | Föräldralinjen (Mind), BRIS för vuxna |
+| 14 | Föräldraläge | Ny flik i Child Support | Premium (bara Förbered samtalet, råden är gratis) | Samtalsstöd och frågor till vuxna som oroar sig för ett barn | Föräldralinjen (Mind), BRIS för vuxna |
 | 15 | Hjälp någon annan | Ny skärm `Help Someone`, länkad från Mental Health och Vulnerability | **Gratis (ALWAYS_FREE)** | Hur du stöttar en vän med självmordstankar: fråga rakt ut, lyssna, ta det på allvar, hjälp hen att söka hjälp och lämna inte hen ensam vid akut fara (112). Ta också hand om dig själv efteråt. `// GRANSKA: klinisk kompetens` | Mind, 1177, Nationellt centrum för suicidforskning (NASP) |
 | 16 | Panikknapp | En stor knapp på Home som öppnar en andningsanimation direkt. Widget senare (fas 5) | Gratis | Återanvänd andningsövningen från Self-Help Exercises | – |
 | 17 | Sorg och förlust, utmattning | Nya ämnen i `conditions.ts` och Mental Health | Gratis | Samma struktur som de befintliga ämnena | 1177 |
-| 18 | Sömnskola | Ny skärm `Sleep School` | Plus | Ett program på 4–6 veckor med sömndagbok och veckosteg, byggt på KBT-principer, formulerat som stöd. `// GRANSKA` | 1177 |
-| 19 | Min trygga krets | Ny skärm `Safe Circle` | Plus | 3–5 utvalda personer. Ett tryck skickar ett färdigt sms ("Kan du ringa mig?"), med position om användaren vill. Sparas lokalt | – |
-| 20 | Isvett | Ny skärm `Ice Safety` | Plus | Istjocklek, isdubbar, ispik, sällskap, och vad du gör om du går igenom isen | Svenska Livräddningssällskapet, Skridskonätet |
+| 18 | Sömnskola | Ny skärm `Sleep School` | Premium | Ett program på 4–6 veckor med sömndagbok och veckosteg, byggt på KBT-principer, formulerat som stöd. `// GRANSKA` | 1177 |
+| 19 | Min trygga krets | Ny skärm `Safe Circle` | Premium | 3–5 utvalda personer. Ett tryck skickar ett färdigt sms ("Kan du ringa mig?"), med position om användaren vill. Sparas lokalt | – |
+| 20 | Isvett | Ny skärm `Ice Safety` | Gratis att öppna, Isen och Utrustning Premium | Istjocklek, isdubbar, ispik, sällskap, och vad du gör om du går igenom isen | Svenska Livräddningssällskapet, Skridskonätet |
 | 21 | Allemansrätten och vildmarksvett | Ny flik i Mountain Safety, eller en egen skärm | Gratis | Vad som är tillåtet, eldning och eldningsförbud | Naturvårdsverket |
 | 22 | Gå vilse | Ny skärm `Lost` | Gratis | Barnläge med stora bilder ("krama ett träd", stanna, ropa och lyssna) och vuxenläge | Polisen (fjällräddningen), Missing People |
-| 23 | Överlevnadsgrunder | Ny skärm `Survival` | Plus | Värme, skydd, vatten, eld, karta och kompass, nödsignaler (tre signaler) | Försvarsmakten (överlevnadsmaterial), Fjällsäkerhetsrådet |
-| 24 | Paddling och lavin | Ny flik `avalanche` i Mountain Safety, och en egen paddlingsdel | Plus | Lavinprognos, utrustning och flytväst | lavinprognoser.se, Svenska Kanotförbundet |
+| 23 | Överlevnadsgrunder | Ny skärm `Survival` | Premium | Värme, skydd, vatten, eld, karta och kompass, nödsignaler (tre signaler) | Försvarsmakten (överlevnadsmaterial), Fjällsäkerhetsrådet |
+| 24 | Paddling och lavin | Ny flik `avalanche` i Mountain Safety, och en egen paddlingsdel | Premium | Lavinprognos, utrustning och flytväst | lavinprognoser.se, Svenska Kanotförbundet |
 | 25 | Kontinuitetsplan för företaget | Ny skärm `Business Continuity` | Premium | Mall: strömavbrott, IT-attack, personalbortfall, leverantörer. Sparas lokalt eller i org-konfigurationen (fas 4) | MCF, Företagarna |
-| 26 | Hot och våld på jobbet | Ny skärm `Workplace Violence` | Premium | Förebygga, vid en händelse och efteråt | Arbetsmiljöverket (AFS) |
+| 26 | Hot och våld på jobbet | Ny skärm `Workplace Violence` | Premium, men "Vid en händelse" gratis (beslut 2026-12-13) | Förebygga, vid en händelse och efteråt | Arbetsmiljöverket (AFS) |
 | 27 | Systematiskt arbetsmiljöarbete | Flik i Work Safety | Premium | Mall för riskbedömning, åtgärdslista och årlig uppföljning | Arbetsmiljöverket |
 | 28 | Återgång efter sjukskrivning | Ny skärm `Return To Work` | Premium | Stöd för både chef och medarbetare | Försäkringskassan, Arbetsmiljöverket |
 | 29 | Bedrägerier | Ny skärm `Scams` | Gratis | Bluffsamtal, falska sms, BankID-bedrägerier och kärleksbedrägerier. Vad du gör om du drabbats (ring banken, spärra, polisanmäl) | Polisen, Konsumentverket, Svenska Bankföreningen |
@@ -150,7 +186,7 @@ Följ befintliga mönster:
 | 35 | **VMA och Hesa Fredrik** | Ny skärm `Warning Signals`, data i `src/data/vma.ts` (finns) | Gratis | Signalerna med ljud, vad du gör, nästa provlarm | MCF, Krisinformation.se |
 | 36 | **Totalförsvarsplikt och krigsplacering** | Ny skärm `Total Defence`, data i `src/data/totalDefence.ts` (finns) | Gratis | Värnplikt, civilplikt, allmän tjänsteplikt, "Är jag krigsplacerad?" | Plikt- och prövningsverket, MCF, regeringen |
 | 37 | **Källkritik och desinformation** | Ny skärm `Source Criticism`, data i `src/data/sourceCriticism.ts` (finns) | Gratis | Kolla innan du delar, varningstecken, pålitliga källor | MPF, Krisinformation.se |
-| 38 | **Säsongspåminnelser** | Inställningar + lokala notiser | Plus | Se *Modul 38* | – |
+| 38 | **Säsongspåminnelser** | Inställningar + lokala notiser | Gratis (beslut 2026-12-13) | Se *Modul 38* | – |
 | 39 | **Krisplanen på papper** | Knapp i Familjens krisplan och Nödkort | Gratis | Se *Modul 39* | – |
 | 40 | **Våld i nära relationer** | Ny skärm `Domestic Violence` | **Gratis (ALWAYS_FREE)** | Se *Modul 40* | Kvinnofridslinjen, 1177, Polisen. `// GRANSKA: klinisk och juridisk granskning` |
 | 41 | **Hemmets nödkarta** | Ny skärm `Home Map` | Gratis | Foto + anteckning: huvudkran, elcentral, ventilation, gaskran, brandsläckare. Sparas lokalt (`homeMap:`) | – |
@@ -164,7 +200,7 @@ Följ befintliga mönster:
 | 49 | Normala krisreaktioner | Nytt ämne i Mental Health | Gratis | Vad som är vanligt efter en svår händelse och när man ska söka hjälp | 1177. `// GRANSKA` |
 | 50 | Spelproblem | Nytt ämne i Substance Abuse | Gratis | Varningstecken, stöd, självavstängning (Spelpaus) | Stödlinjen för spel, Spelpaus.se |
 | 51 | Åska, värme, fästingar | Ny flik i Natural Hazards / Mountain Safety | Gratis | Åska ute, värmebölja, fästingar och TBE | SMHI, 1177 |
-| 52 | Plocka svamp och bär säkert | Ny skärm `Foraging` | Plus | Giftiga förväxlingar (endast varning – aldrig artbestämning i appen), Giftinformationscentralen | Giftinformationscentralen |
+| 52 | Plocka svamp och bär säkert | Ny skärm `Foraging` | Premium | Giftiga förväxlingar (endast varning – aldrig artbestämning i appen), Giftinformationscentralen | Giftinformationscentralen |
 | 53 | Utrymningsledaren | Ny flik i Work Safety | Premium | Rollen, checklista, återsamlingsplats | Arbetsmiljöverket, Brandskyddsföreningen |
 | 54 | Hjärtstartare på jobbet | Ny flik i Work Safety | Premium | Placering, registrering i Hjärtstartarregistret, kontroll, utbildning | HLR-rådet, Hjärtstartarregistret |
 | 55 | Krisledning i praktiken | Utöka Crisis Management (chef) | Premium | Mallar: lägesbild, beslutslogg, kommunikationsplan | MCF |
@@ -308,7 +344,7 @@ orgs/{orgId}/pulse/{weekId}  { counts: {...} }       // bara sammanställt, se n
 ## Fas 5 – Tvärgående funktioner
 
 1. **Offline först.** Allt i Gratis ska fungera utan nät. Kontrollera att inget i ALWAYS_FREE hämtar data från nätet för att kunna visas.
-2. **Varningar.** VMA och officiella varningar som notis, via Krisinformation.se:s öppna API. Kontrollera villkoren först. Nivå: Plus.
+2. **Varningar.** VMA och officiella varningar som notis, via Krisinformation.se:s öppna API. Kontrollera villkoren först. Nivå: Gratis (beslut 2026-12-13).
 3. **Fler språk.** Bryt ut texterna till i18n, till exempel `i18next`. Börja med engelska, sedan arabiska, ukrainska och finska. Krisnumren ändras inte.
 4. **Kunskapstest och märken** per modul, med samma mönster som `cprTest:`. Enterprise kan visa vem som har gjort ett test, men bara med samtycke.
 5. **Widget på hemskärmen** med SOS (112), panikknappen och Självmordslinjen 90101.
