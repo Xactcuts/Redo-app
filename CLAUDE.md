@@ -205,6 +205,7 @@ Principerna godkändes 2026-12-05 och gäller all ny kod och allt nytt innehåll
 
 ## Firebase-uppsättning
 
+- **`firebaseConfig.js` är inte incheckad** (borttagen ur git och lagd i `.gitignore` 2026-12-13, under "Nycklar – checkas aldrig in" tillsammans med `.env`, `google-services.json` och `GoogleService-Info.plist`). Efter kloning skapas den från **`firebaseConfig.example.js`** (bara platshållare) och fylls i med värdena från Firebase-konsolen. Historiken innehåller bara platshållare.
 - **`firebaseConfig.js`** innehåller fortfarande platshållare (`YOUR_API_KEY` osv.). Den använder `initializeAuth` med `getReactNativePersistence(AsyncStorage)` och exporterar `auth` och `db`. Typerna finns i `firebaseConfig.d.ts`.
 - **`src/auth/AuthContext.tsx`** innehåller `AuthProvider` och `useAuth()`, som ger `{ user, initializing, refreshUser }`.
 - **Firestore-sökvägar:**
@@ -338,7 +339,7 @@ npm test
 14. Larmmodulen: inför en riktig version behövs push via server (t.ex. FCM/APNs) med bekräftade leveranser, inloggning för centralen, riktiga svar i lägesbilden och en reservkanal (sms) när push inte når fram. Texterna och rutinerna ska tas fram med arbetsgivarens säkerhetsansvariga. Ta också ställning till kritiska notiser, som går igenom Stör ej (Android: kanal med `setBypassDnd`, iOS: Critical Alerts, som kräver tillstånd från Apple).
 15. **Innan publicering** (allt finns samlat i `RELEASE_CHECKLIST.md`): kontrollera namnet REDO och sköldmärket mot varumärkesregistret hos PRV och EUIPO. Skölden saknar med flit krona och riksvapen. Inga logotyper eller färger som kan förväxlas med Försvarsmakten eller MCF. Bygg också iOS-versionen i Xcode en gång och kontrollera appikonen och startskärmen – de är gjorda utan Xcode och inte provade.
 16. **Inför publicering** (se `RELEASE_CHECKLIST.md`): sätt `ALLOW_TIER_OVERRIDE` till `false` i `src/access/testBuild.ts`. Annars kan alla låsa upp alla nivåer.
-17. Lägg `firebaseConfig.js` i `.gitignore` (grundprincip 5 i `REDO_PLAN.md`). Den är inte ignorerad i dag.
+17. ~~Lägg `firebaseConfig.js` i `.gitignore` (grundprincip 5 i `REDO_PLAN.md`).~~ Klart 2026-12-13 (borttagen ur git, `firebaseConfig.example.js` finns).
 18. Fas 2 i `REDO_PLAN.md`: riktiga köp med RevenueCat. Bestäm också priserna (`[PRIS]` i planen). **Väntar** tills appen är redo för butikerna (beslut 2026-12-02).
 19. GRANSKA (läkare eller sjuksköterska): de elva guiderna i fliken Kroppen (`BODY_GUIDES` i `src/data/firstAid.ts`), särskilt när man ska ringa 112 och råden om epilepsi och huggorm.
 20. GRANSKA (klinisk kompetens, psykiatri eller suicidprevention): `src/data/helpSomeone.ts`, särskilt formuleringarna i "Du kan säga".

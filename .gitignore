@@ -38,6 +38,14 @@ local.properties
 keystore.properties
 .kotlin/
 
+# Nycklar – checkas aldrig in
+# firebaseConfig.js skapas från firebaseConfig.example.js (CLAUDE.md, Firebase-uppsättning).
+firebaseConfig.js
+.env
+.env.*
+google-services.json
+GoogleService-Info.plist
+
 # node.js
 #
 node_modules/

@@ -2,6 +2,44 @@
 
 Allt här ska vara klart innan appen laddas upp till Google Play (och App Store). Bocka av en punkt i taget och skriv datum och vem som gjorde det. Bakgrunden står i `CLAUDE.md` (Nästa steg) och `DATASKYDD.md`.
 
+## Översikt – kvar före publicering (2026-12-13)
+
+Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Detaljerna står under rubriken inom parentes. Bocka av i avsnittet där punkten står, inte här.
+
+**Ägaren (Xactcuts AB)**
+- Bestäm om larmdemon ska följa med (1. Testbygget stängs av)
+- Gör en konsekvensbedömning (DPIA) (3. Integritetspolicy och dataskydd)
+- Skicka ett provmejl till kontakt@getredo.app och bestäm vem som svarar och raderar (4. Kontakt, 7. Google Play)
+- Firebase-konsolen: skapa projektet i `eur3`, publicera `firestore.rules` och aktivera e-postinloggning (5. Firebase)
+- Play Console: Play App Signing, hälsodeklarationen, datasäkerheten, motiveringen av behörigheter, länk till policyn, åldersgräns och målgrupp, butikstext, skärmbilder och ikon (7. Google Play)
+- Prova app-release.aab i intern testning (7. Google Play)
+- Varumärket hos PRV och EUIPO (8. Varumärke och iOS)
+
+**Granskare utanför**
+- Jurist eller dataskyddsombud: integritetspolicyn och `DATASKYDD.md` (3. Integritetspolicy och dataskydd, CLAUDE.md Nästa steg 42)
+- Läkare eller sjuksköterska: första hjälpen, HLR och `medicalCare.ts` (6. KONTROLLERA och GRANSKA, Nästa steg 3, 19, 58)
+- Klinisk kompetens: psykisk ohälsa, Hjälp någon annan, Oro för omvärlden, barn och våld i nära relationer (6, Nästa steg 3, 20, 24, 28, 36, 45–47)
+- Myndigheter och organisationer: tabellen i avsnitt 6 och punkterna märkta GRANSKA i CLAUDE.md, Nästa steg (8, 10–12, 22, 25, 27, 29–31, 37, 39, 40, 53, 55–60)
+
+**Claude Code**
+- Fyll i `firebaseConfig.js` lokalt när projektet finns (5. Firebase)
+- Ta reda på villkor och serverplats för Overpass, OpenFreeMap och Mapzen/AWS, och hur länge Google sparar säkerhetskopior. Fyll i policyn, kontrollera att inga hakparenteser är kvar och höj `PRIVACY_VERSION` (3. Integritetspolicy och dataskydd)
+- Kontrollera alla stödlinjenummer mot 1177 (6. KONTROLLERA och GRANSKA)
+- Kontrollera med grep att inget KONTROLLERA eller GRANSKA är kvar, eller att det som är kvar är daterat (6. KONTROLLERA och GRANSKA)
+- Utkast till texterna i Play Console (datasäkerhet, behörigheter, butikstext) för ägaren att gå igenom (7. Google Play)
+
+**Kräver Mac och Xcode**
+- Bygg iOS i Xcode, kontrollera appikon och startskärm, och konfigurera Fjällkartan för iOS (8. Varumärke och iOS)
+- Sätt iOS bundle-id till `app.getredo` (8. Varumärke och iOS)
+- Prova sms till flera mottagare på en riktig iPhone (8. Varumärke och iOS)
+
+**Allra sist, i den här ordningen**
+1. Sätt `ALLOW_TIER_OVERRIDE = false` i `src/access/testBuild.ts` (1. Testbygget stängs av)
+2. Höj versionsnumret i `src/appVersion.ts` och `build.gradle` (2. Version)
+3. Kör `npx tsc --noEmit`, `npx eslint .` och `npm test` (9. Sista kontrollen)
+4. Klicka igenom releasebygget på en riktig telefon i ljust och mörkt tema, och kontrollera att Testa nivåer, Demoposition och "utvecklingsversion" inte syns (1. Testbygget stängs av, 9. Sista kontrollen)
+5. Bygg `app-release.aab` med `gradlew bundleRelease` (7. Google Play)
+
 ## 1. Testbygget stängs av
 
 - [ ] Sätt `ALLOW_TIER_OVERRIDE = false` i `src/access/testBuild.ts`. Annars kan alla låsa upp alla nivåer.
@@ -24,7 +62,7 @@ Allt här ska vara klart innan appen laddas upp till Google Play (och App Store)
   - [x] Överföring till USA: inloggningen via Firebase Authentication behandlas i USA med stöd av EU–U.S. Data Privacy Framework och EU-kommissionens standardavtalsklausuler. Ifyllt 2026-12-11.
   - [ ] `[Kontrollera …]` om villkor och var servrarna finns – `// KONTROLLERA` för Overpass (hjärtstartarkartan) och för OpenFreeMap och Mapzen Terrain Tiles på AWS (Fjällkartan).
   - [ ] Kontrollera med `grep -n "\[" src/data/privacyPolicy.ts` att inga hakparenteser finns kvar i texterna.
-- [ ] Höj `PRIVACY_VERSION` när policyn är helt ifylld, så att användarna samtycker till den slutliga texten. Höjd till `2026-12-11c` för det som fylldes i 2026-12-11 – höj igen när de tre `// KONTROLLERA` är klara.
+- [ ] Höj `PRIVACY_VERSION` när policyn är helt ifylld, så att användarna samtycker till den slutliga texten. Höjd till `2026-12-11c` för det som fylldes i 2026-12-11 och till `2026-12-13` för drönarrapportens karta och kartbild – höj igen när de tre `// KONTROLLERA` är klara.
 - [ ] Låt en jurist eller ett dataskyddsombud granska policyn.
 - [ ] Gör en konsekvensbedömning (DPIA), eftersom appen hanterar hälsodata. Utgå från `DATASKYDD.md`.
 - [ ] Gå igenom `DATASKYDD.md` igen (Nästa steg 42).
@@ -38,7 +76,7 @@ Allt här ska vara klart innan appen laddas upp till Google Play (och App Store)
 
 - [ ] Skapa Firebase-projektet, välj Firestore-regionen `eur3` och fyll i `firebaseConfig.js` (Nästa steg 1).
 - [ ] Publicera `firestore.rules` och aktivera e-post- och lösenordsinloggning.
-- [ ] Lägg `firebaseConfig.js` i `.gitignore` (grundprincip 5 i `REDO_PLAN.md`). Den är inte ignorerad i dag.
+- [x] Lägg `firebaseConfig.js` i `.gitignore` (grundprincip 5 i `REDO_PLAN.md`). Klart 2026-12-13: borttagen ur git (`git rm --cached`), ignorerad, och `firebaseConfig.example.js` finns att kopiera från.
 
 ## 6. Allt som är märkt `// KONTROLLERA` och `// GRANSKA`
 
@@ -69,6 +107,10 @@ Allt här ska vara klart innan appen laddas upp till Google Play (och App Store)
 | `src/data/droneReport.ts` | KONTROLLERA ×2, GRANSKA ×6 | Polisen och Försvarsmakten. Kontrollera `LFV_DRONE_MAP_URL` och `POLICE_TIP_URL` (53). |
 | `src/data/seaReport.ts` | KONTROLLERA, GRANSKA ×3 | Kustbevakningen. Fråga Försvarsmakten om Marinen (55). |
 | `src/data/recruitment.ts` | KONTROLLERA ×2, GRANSKA ×8 | Säkerhetspolisen. Kontrollera `SAPO_TIP_URL` (svensk version) och `SAPO_BROCHURE_URL` (56). |
+| `src/data/waterHygiene.ts` | GRANSKA | Livsmedelsverket eller kommunens VA-ansvariga (57). |
+| `src/data/medicalCare.ts` | GRANSKA | Läkare, sjuksköterska eller farmaceut, och kommunens beredskapssamordnare – särskilt husapoteket och andningsutrustningen (58). |
+| `src/data/preparedness.ts` (`POWER_TOPICS`, stormkök) | GRANSKA | Räddningstjänsten – MCF skriver "helst utomhus", Lilla Krisinfo "bara utomhus" (59). |
+| `src/data/shelter.ts` | GRANSKA | MCF. Kontrollera länken till kartportalen (`SHELTER_MAP_URL`) minst en gång om året (60). |
 
 - [ ] Alla rader ovan är klara.
 - [ ] Kör `grep -rn "KONTROLLERA\|GRANSKA" src` och kontrollera att inget är kvar (eller att det som är kvar är medvetet och daterat).
@@ -90,7 +132,10 @@ Allt här ska vara klart innan appen laddas upp till Google Play (och App Store)
   - [ ] Använd Play App Signing (Google håller appens signeringsnyckel, du laddar upp med en uppladdningsnyckel).
 - [ ] **Hälsodeklarationen** (Appinnehåll → Hälsoappar): REDO har psykisk hälsa, humörlogg, substanslogg och första hjälpen. Ange att appen inte ställer diagnos och inte ersätter vård.
 - [ ] **Datasäkerhet** (Appinnehåll → Datasäkerhet): lokal data på telefonen, konto och hälsodata i Firestore efter samtycke, ungefärlig position till Overpass (hjärtstartare), kartområde till OpenFreeMap och AWS, och e-post när någon tipsar oss. Ingen analys, reklam eller spårning.
+  - [ ] **Öppen fråga för ägaren:** Kartorna (Fjällkartan, Vatten i kris, drönarrapportens flygväg) hämtar kartrutor från OpenFreeMap för området som visas. Avgör om det ska deklareras som ungefärlig plats som delas med tredje part.
 - [ ] **Behörigheter:** motivera position, vibration, notiser och – om larmdemon följer med – fullskärmslarm (`USE_FULL_SCREEN_INTENT` tillåts bara för väckarklockor och samtalsappar, se Nästa steg 44).
+  - `POST_NOTIFICATIONS` används nu också för säsongspåminnelserna (frågas först när en påminnelse slås på).
+  - `RECEIVE_BOOT_COMPLETED`: lägger in säsongspåminnelserna igen efter omstart.
 - [ ] Länk till integritetspolicyn (en webbsida), åldersgräns 13 år och målgrupp.
 - [ ] Butikstext, skärmbilder och ikon (512 × 512) på svenska.
 - [ ] Bygg en Android App Bundle (`gradlew bundleRelease`) och prova den i intern testning innan den publiceras.

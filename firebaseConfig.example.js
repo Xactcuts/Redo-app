@@ -1,3 +1,4 @@
+// Kopiera till firebaseConfig.js och fyll i värdena från Firebase-konsolen. firebaseConfig.js checkas aldrig in.
 // firebaseConfig.js
 import { initializeApp } from "firebase/app";
 import { initializeAuth, getReactNativePersistence } from "firebase/auth";
