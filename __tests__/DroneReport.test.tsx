@@ -67,7 +67,7 @@ async function render() {
   return r;
 }
 
-/** Går igenom steg 1–4 med några val och hamnar på Skicka rapport. */
+/** Går igenom steg 1–5 med några val (utan flygväg) och hamnar på Skicka rapport. */
 async function toSendStep(r: ReactTestRenderer.ReactTestRenderer) {
   await press(byLabel(r, 'Quadkopter, 4 rotorer'));
   await press(byText(r, 'Nästa'));
@@ -78,6 +78,7 @@ async function toSendStep(r: ReactTestRenderer.ReactTestRenderer) {
   await press(byText(r, 'nordost'));
   await press(byText(r, 'Svävade'));
   await press(byText(r, 'Nästa'));
+  await press(byText(r, 'Hoppa över')); // Flygväg
 }
 
 let openURL: jest.SpyInstance;
@@ -152,7 +153,7 @@ test('knapparna gör bara något när användaren trycker, och Ring frågar för
   expect(Clipboard.setString).toHaveBeenLastCalledWith(report);
 
   await press(byText(r, 'Dela'));
-  expect(share).toHaveBeenCalledWith({ title: 'Drönarobservation', message: report });
+  expect(share).toHaveBeenCalledWith({ title: 'Drönarobservation', message: report }, { subject: 'Drönarobservation' });
 
   await press(byText(r, 'Skicka sms'));
   expect(String(openURL.mock.calls[0][0]).startsWith('sms:')).toBe(true);

@@ -67,6 +67,7 @@ export const MODULE_TIER: Record<Route, Tier> = {
   'Safe Message': 'free',
   'Home Fire': 'free',
   'Warning Signals': 'free',
+  Shelter: 'free',
   'Total Defence': 'free',
   'Source Criticism': 'free',
   'Report Deviation': 'free',
@@ -125,6 +126,8 @@ export const ALWAYS_FREE: Route[] = [
   'Safe Message',
   'Home Fire',
   'Warning Signals',
+  // Skyddsrum och stanna inne: vad du gör vid VMA och var du söker skydd ska alltid gå att nå (modul 44).
+  'Shelter',
   // Gå vilse: råd och 112 när någon har gått vilse ska alltid gå att nå.
   'Lost',
   // Våld i nära relationer: alltid gratis och utan inloggning (REDO_PLAN.md modul 40).

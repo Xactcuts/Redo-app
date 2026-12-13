@@ -48,6 +48,7 @@ import SafeMessageScreen from './src/screens/SafeMessageScreen';
 import SafeCircleScreen from './src/screens/SafeCircleScreen';
 import HomeFireScreen from './src/screens/HomeFireScreen';
 import WarningSignalsScreen from './src/screens/WarningSignalsScreen';
+import ShelterScreen from './src/screens/ShelterScreen';
 import TotalDefenceScreen from './src/screens/TotalDefenceScreen';
 import SourceCriticismScreen from './src/screens/SourceCriticismScreen';
 import ReportDeviationScreen from './src/screens/ReportDeviationScreen';
@@ -72,6 +73,7 @@ import AlarmBuildingScreen from './src/alarm/screens/AlarmBuildingScreen';
 import HiddenEntryTitle from './src/alarm/HiddenEntry';
 import { DemoHeaderBadge } from './src/alarm/DemoBadge';
 import { useAlarmLinking } from './src/alarm/linking';
+import { useReminders } from './src/reminders/linking';
 import type { RootStackParamList } from './src/navigation/types';
 import { fonts, type Colors } from './src/theme';
 import { toneFor } from './src/screenTone';
@@ -142,6 +144,7 @@ function RootNavigator() {
   const { colors } = useTheme();
   // Larmmodulen (DEMO): ett tryck på larmnotisen öppnar larmskärmen.
   useAlarmLinking(navigationRef, !initializing);
+  useReminders(navigationRef, !initializing);
 
   // Vänta tills Firebase har läst in en eventuell sparad inloggning.
   if (initializing) {
@@ -188,6 +191,7 @@ function RootNavigator() {
             <Stack.Screen name="Safe Circle" component={SafeCircle} options={{ title: 'Min trygga krets' }} />
             <Stack.Screen name="Home Fire" component={HomeFireScreen} options={{ title: 'Brand i hemmet' }} />
             <Stack.Screen name="Warning Signals" component={WarningSignalsScreen} options={{ title: 'VMA och Hesa Fredrik' }} />
+            <Stack.Screen name="Shelter" component={ShelterScreen} options={{ title: 'Skyddsrum och stanna inne' }} />
             <Stack.Screen name="Total Defence" component={TotalDefenceScreen} options={{ title: 'Totalförsvarsplikt' }} />
             <Stack.Screen name="Source Criticism" component={SourceCriticismScreen} options={{ title: 'Källkritik' }} />
             <Stack.Screen name="Report Deviation" component={ReportDeviationScreen} options={{ title: 'Rapportera det som avviker' }} />

@@ -114,6 +114,7 @@ jest.mock('@maplibre/maplibre-react-native', () => {
         getBounds: jest.fn(() => Promise.resolve([12.5, 63.15, 12.7, 63.25])),
         fitBounds: jest.fn(),
         zoomTo: jest.fn(),
+        createStaticMapImage: jest.fn(() => Promise.resolve('file:///data/cache/BitmapUtils123.png')),
       }));
       return React.createElement(View, { testID: name, ...props });
     });

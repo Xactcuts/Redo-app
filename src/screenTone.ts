@@ -20,6 +20,7 @@ export const SHARP_SCREENS: Partial<Record<Route, keyof Colors>> = {
   Situation: 'accent',
   'Home Fire': 'accent',
   'Warning Signals': 'accent',
+  Shelter: 'accent',
   'Total Defence': 'accent',
   'Source Criticism': 'accent',
   'Report Deviation': 'accent',

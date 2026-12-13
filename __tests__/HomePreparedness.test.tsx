@@ -26,7 +26,7 @@ const byText = (r: ReactTestRenderer.ReactTestRenderer, label: string) =>
 const byLabel = (r: ReactTestRenderer.ReactTestRenderer, label: string) =>
   r.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
 
-async function render(tab?: 'list' | 'calc' | 'power' | 'long' | 'war') {
+async function render(tab?: 'list' | 'calc' | 'power' | 'water' | 'care' | 'long' | 'war') {
   let r!: ReactTestRenderer.ReactTestRenderer;
   await ReactTestRenderer.act(async () => {
     r = ReactTestRenderer.create(
@@ -141,9 +141,9 @@ test('larm och krig: signaler, skyddsrum och samtal frågar först', async () =>
   const r = await render('war');
   expect(texts(r)).toContain('Flyglarm');
   expect(texts(r)).toContain('Korta signaler i en minut.');
-  await ReactTestRenderer.act(() => byText(r, 'Skyddsrum').props.onPress());
-  await ReactTestRenderer.act(() => byLabel(r, 'Hitta närmaste skyddsrum').props.onPress());
-  expect(openSpy).toHaveBeenCalledWith(expect.stringContaining('bra-att-veta-om-skyddsrum'));
+  await ReactTestRenderer.act(() => byText(r, 'Skyddsrum och stanna inne ›').props.onPress());
+  expect(navigation.navigate).toHaveBeenCalledWith('Shelter');
+  expect(openSpy).not.toHaveBeenCalled();
   await ReactTestRenderer.act(() => byLabel(r, 'Ring 113 13 för information vid kris').props.onPress());
   expect(alertSpy).toHaveBeenCalledWith('Ringa 113 13?', expect.any(String), expect.any(Array));
   await ReactTestRenderer.act(() => r.unmount());

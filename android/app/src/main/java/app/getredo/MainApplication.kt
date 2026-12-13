@@ -18,6 +18,9 @@ class MainApplication : Application(), ReactApplication {
           add(CountVoicePackage())
           // DEMO av larmmodulen: lokal notis, ljusstyrka och ljudlöst (inget skickas över nätet).
           add(app.getredo.alarmdemo.AlarmDemoPackage())
+          // Säsongspåminnelser: lokala notiser som schemaläggs på telefonen.
+          add(app.getredo.reminders.ReminderPackage())
+          add(app.getredo.reportshare.ReportSharePackage())
         },
     )
   }

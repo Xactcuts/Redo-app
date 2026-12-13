@@ -86,6 +86,11 @@ export default function WarningSignalsScreen({ navigation }: Props) {
               {s.doNow.map((t, i) => (
                 <Text key={t} style={styles.bullet}>{`${i + 1}.  ${t}`}</Text>
               ))}
+              {(s.id === 'vma' || s.id === 'flyglarm') && (
+                <Pressable onPress={() => navigation.navigate('Shelter')} style={({ pressed }) => [styles.link, pressed && styles.pressed]} accessibilityRole="button">
+                  <Text style={styles.linkText}>{s.id === 'vma' ? 'Stanna inne – så gör du ›' : 'Hitta skyddsrum ›'}</Text>
+                </Pressable>
+              )}
               {s.id === 'beredskapslarm' && (
                 <>
                   <Pressable onPress={() => navigation.navigate('Total Defence')} style={({ pressed }) => [styles.link, pressed && styles.pressed]} accessibilityRole="button">

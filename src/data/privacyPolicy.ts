@@ -6,7 +6,8 @@
 // 2026-12-11c: personuppgiftsansvarig ifylld (Xactcuts AB), Firestore i eur3, inloggningen via
 //   Firebase Authentication i USA (Data Privacy Framework och standardavtalsklausuler), och
 //   konton som inte använts på 24 månader (påminnelse först, ingen automatisk radering).
-export const PRIVACY_VERSION = '2026-12-11c';
+// 2026-12-13: drönarrapportens flygväg på karta (kartrutor från OpenFreeMap) och kartbilden som bilaga.
+export const PRIVACY_VERSION = '2026-12-13';
 
 export const CONTROLLER = {
   name: 'Xactcuts AB',
@@ -36,6 +37,7 @@ export const POLICY: PolicySection[] = [
     body: [
       'Sjöräddning, Fjällsäkerhet, Fjällkartan, Håll mig i handen, hjärtstartarkartan och drönarrapporten kan använda telefonens position, men bara om du tillåter det. Positionen sparas aldrig hos oss, och i appen bara om du själv sparar en drönarrapport i loggen.',
       'Drönarrapporten (Rapportera det som avviker): positionen skrivs in i rapporten, som du själv kopierar, delar, skickar via sms eller klistrar in hos Polisen – appen skickar aldrig något själv. Väljer du att spara rapporten i loggen sparas den, med positionen, bara på din telefon. Du kan radera den i loggen eller med "Rensa data på den här telefonen" under Inställningar.',
+      'Flygvägen i drönarrapporten: kartan visar området runt din position. För att visa den hämtas kartrutor för det området från OpenFreeMap (tiles.openfreemap.org), som alltså ser vilket område kartan visar men inte din exakta position eller punkterna du trycker ut. Punkterna står i rapporttexten. Kartbilden sparas bara tillfälligt i telefonen, följer med som bilaga bara om du själv mejlar eller delar rapporten, och raderas när du sparar eller raderar rapporten. Den sparas aldrig i loggen.',
       'Sjöräddning, Fjällsäkerhet och Håll mig i handen: positionen visas bara på skärmen. Den lämnar telefonen bara om du själv väljer att dela den via sms. Ringer du 112 kan telefonen skicka positionen till larmcentralen.',
       // KONTROLLERA: Overpass API:s villkor och var servrarna finns, ta sedan bort hakparentesen.
       'Hjärtstartarkartan: för att hitta hjärtstartare skickas din ungefärliga position (avrundad till ca 100 m) till OpenStreetMaps söktjänst Overpass API (overpass-api.de). [Kontrollera tjänstens villkor och var servrarna finns.]',

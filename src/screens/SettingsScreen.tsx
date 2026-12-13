@@ -18,6 +18,7 @@ import { auth } from '../../firebaseConfig';
 import { useAuth } from '../auth/AuthContext';
 import AppearancePicker from '../components/AppearancePicker';
 import DvHiddenSwitch from '../components/DvHiddenSwitch';
+import ReminderSettings from '../components/ReminderSettings';
 import TierPicker from '../components/TierPicker';
 import DemoPositionPicker from '../components/DemoPositionPicker';
 import FeedbackButton from '../components/FeedbackButton';
@@ -253,6 +254,9 @@ export default function SettingsScreen({ navigation }: Props) {
             <DemoPositionPicker />
           </>
         )}
+
+        <Text style={styles.section}>Påminnelser</Text>
+        <ReminderSettings />
 
         <Text style={styles.section}>Diskret läge</Text>
         <DvHiddenSwitch />

@@ -173,6 +173,21 @@ export const droneLight = {
   white: '#FFF6DC',
 };
 
+/**
+ * Flygvägen i drönarrapporten. Kartan är alltid ljus, därför fasta färger. Punkterna är gula med mörk
+ * siffra (samma gula som `accent` i mörkt tema), linjen mörkare gul med mörk kant så att den syns på
+ * både vägar och grönområden.
+ */
+export const dronePath = {
+  line: '#E0A21A',
+  lineCasing: '#14180F',
+  point: '#F2B544',
+  pointStroke: '#14180F',
+  number: '#14180F',
+  me: '#1E6FD9',
+  meStroke: '#FFFFFF',
+};
+
 /** Blandar två färger: amount = 0 ger a, 1 ger b. */
 export function mix(a: string, b: string, amount: number) {
   const ch = (h: string, i: number) => parseInt(h.slice(i, i + 2), 16);

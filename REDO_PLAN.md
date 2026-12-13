@@ -258,6 +258,8 @@ Data i `src/data/worldWorry.ts`. Visas i psykisk hälsa med **mjuk** stil (inga 
 Data finns i `src/data/homeFire.ts`, `vma.ts`, `totalDefence.ts`, `sourceCriticism.ts`. Alla har `// GRANSKA`-rader. För VMA: spela signalerna med syntes enligt `synth` (aldrig påhittade ljud), visa "Nästa provlarm" (beräkna första helgfria måndagen i `TEST_MONTHS` kl. 15.00 – testa mot röda dagar), och en tydlig rad "Detta är bara en uppspelning".
 
 ### Modul 38 – Säsongspåminnelser
+**Klar 2026-12-13 (Android):** VMA-provlarm, brandvarnaren (varje månad enligt källorna, inte kvartalsvis), hemberedskapen (Beredskapsveckan, vecka 39), vinterbilen (1 oktober) och nödkortet (januari). Fästingar och TBE kommer med modul 51. iPhone saknas än.
+
 Lokala notiser (inga servrar), av/på per påminnelse i Inställningar. Förslag: inför VMA-provlarm (kvällen innan), testa brandvarnaren (kvartalsvis), rotera matförrådet (halvårsvis), vinterutrusta bilen (hösten), fästingar och TBE (våren), kontrollera nödkortet (årligen). Texterna ska vara lugna – aldrig skrämmande.
 
 ### Modul 39 – Krisplanen på papper
@@ -271,6 +273,8 @@ Måste byggas med extra omsorg:
 - Alltid gratis och utan inloggning (lägg i `ALWAYS_FREE`). `// GRANSKA: av sakkunnig innan publicering.`
 
 ### Modul 41–56
+Klart 2026-12-13: #42 (fliken Vatten och hygien), #43 (fler råd i fliken Strömavbrott), #44 (skärmen `Shelter`, ALWAYS_FREE, grupp Totalförsvaret) och #45 (fliken Läkemedel och omsorg).
+
 Se tabellen. Bygg i den ordning som passar, men **32, 33 och 34 först**.
 
 ### Modul 57 – Rapportera det som avviker (Drönarobservation)
@@ -279,10 +283,7 @@ Ny skärm `Report Deviation` i gruppen Totalförsvaret. Nivå **Gratis** (ALWAYS
 - **Del 1 – klar 2026-12-11:** fliken Drönarobservation i fem steg (typ, storlek och lampor med bilder, detaljer med automatisk tid och position i WGS 84 och SWEREF 99 TM, och skicka). Knapparna Kopiera rapport, Dela, Skicka sms, Tipsa polisen, Ring 114 14 och Ring 112. Lokal logg (`droneLog:`) som kan raderas. `// GRANSKA` mot Polisen och Försvarsmakten.
 - **Del 1b – klar 2026-12-11:** flikarna **Till sjöss** (Kustbevakningens ledningscentral 0776-70 60 00 och lc@kustbevakningen.se) och **Värvning** (Säkerhetspolisens råd om värvningsförsök, 010-568 70 00, krypterat tipsformulär och broschyren Personlig säkerhet). Gratis, inget sparas, Ring frågar först. `// GRANSKA` mot Kustbevakningen och Säkerhetspolisen.
 - **Att kontrollera:** ska allmänheten tipsa Marinen direkt (tips@mil.se, vakthavande befäl)? Står bara som `// KONTROLLERA` i `src/data/seaReport.ts`.
-- **Del 2 – att göra:**
-  - Flygväg på karta: användaren trycker ut var drönaren flög (punkter med tid, riktning och höjd), som i skisserna i `claude-input/dronare`.
-  - Kartbild som följer med rapporten.
-  - E-post med bilaga (rapport och kartbild), öppnad i användarens egen mejlapp.
+- **Del 2 – klar 2026-12-13 (utom Enterprise):** steget Flygväg där användaren trycker ut var drönaren flög (numrerade punkter, högst 12; tid, riktning och höjd anges för hela observationen i steget Detaljer), punkterna i rapporten under FLYGVÄG, en kartbild och knappen Mejla rapport med karta som öppnar användarens egen mejlapp med bilden som bilaga. Kartbilden sparas aldrig i loggen. Kvar:
   - **Enterprise:** sparade mottagare, till exempel "Skicka till vaktcentralen". Mottagarna sätts av organisationen. Själva rapporten och knapparna för Polisen, 114 14 och 112 förblir gratis.
   - **Enterprise, fliken Värvning:** organisationens egen säkerhetsansvarige som första kontakt (namn och nummer satta av organisationen), före Säkerhetspolisen. Byggs inte nu. Anteckningar om värvningsförsök sparas aldrig i appen, inte heller i Enterprise.
 

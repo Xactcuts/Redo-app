@@ -17,27 +17,29 @@ import {
   ROUTINE,
   SCENARIOS,
   SE_ALERT,
-  SHELTER_BAG,
-  SHELTER_FACTS,
   SIGNALS,
   STORAGE_PREFIX,
   roundKcal,
   supplyNeeds,
   TOTAL_DEFENCE,
 } from '../data/preparedness';
+import { CARE_INTRO, CARE_LINKS, CARE_SECTIONS, POISON_INFO_TEL } from '../data/medicalCare';
+import { SHELTER_FACTS } from '../data/shelter';
+import { WATER_INTRO, WATER_LINKS, WATER_SECTIONS, type PrepSection } from '../data/waterHygiene';
 import type { RootStackParamList } from '../navigation/types';
 import { type Colors, radius, spacing, fonts } from '../theme';
 import { useStyles } from '../ThemeContext';
 
 type Props = StackScreenProps<RootStackParamList, 'Home Preparedness'>;
 
-const SHELTER_URL = PREP_LINKS.find((l) => l.url.includes('bra-att-veta-om-skyddsrum'))!.url;
-type Tab = 'list' | 'calc' | 'power' | 'long' | 'war';
+type Tab = 'list' | 'calc' | 'power' | 'water' | 'care' | 'long' | 'war';
 
 const TABS: [Tab, string][] = [
   ['list', 'Checklista'],
   ['calc', 'Räkna'],
   ['power', 'Strömavbrott'],
+  ['water', 'Vatten och hygien'],
+  ['care', 'Läkemedel och omsorg'],
   ['long', 'Långvarig kris'],
   ['war', 'Larm och krig'],
 ];
@@ -91,7 +93,48 @@ export default function HomePreparednessScreen({ route, navigation }: Props) {
       {tab === 'calc' && <Calculator />}
       {tab === 'power' && <PowerOutage />}
       {tab === 'long' && <LongCrisis onBreathing={() => navigation.navigate('Self-Help Exercises', { exercise: 'breathing' })} />}
-      {tab === 'war' && <WarningsAndWar />}
+      {tab === 'water' && (
+        <SectionsTab intro={WATER_INTRO} sections={WATER_SECTIONS} links={WATER_LINKS}>
+          <Pressable
+            onPress={() => navigation.navigate('Water Crisis')}
+            style={({ pressed }) => [styles.card, styles.row, pressed && styles.pressed]}
+            accessibilityRole="button"
+          >
+            <View style={styles.flex}>
+              <Text style={styles.itemTitle}>🚰 Vatten i kris</Text>
+              <Text style={styles.meta}>Var kommunen delar ut vatten vid en störning</Text>
+            </View>
+            <Text style={styles.chevron}>›</Text>
+          </Pressable>
+        </SectionsTab>
+      )}
+      {tab === 'care' && (
+        <SectionsTab intro={CARE_INTRO} sections={CARE_SECTIONS} links={CARE_LINKS}>
+          <Pressable
+            onPress={() => callHelpline({ title: 'Giftinformationscentralen', text: '', tel: POISON_INFO_TEL.replace(/\D/g, '') })}
+            style={({ pressed }) => [styles.card, styles.row, pressed && styles.pressed]}
+            accessibilityRole="button"
+            accessibilityLabel="Ring Giftinformationscentralen"
+          >
+            <View style={styles.flex}>
+              <Text style={styles.itemTitle}>☎️ Giftinformationscentralen</Text>
+              <Text style={styles.meta}>{`${POISON_INFO_TEL} – vid förgiftning som inte är akut. Akut: 112`}</Text>
+            </View>
+          </Pressable>
+          <Pressable
+            onPress={() => navigation.navigate('ICE Card')}
+            style={({ pressed }) => [styles.card, styles.row, pressed && styles.pressed]}
+            accessibilityRole="button"
+          >
+            <View style={styles.flex}>
+              <Text style={styles.itemTitle}>🆘 Nödkort</Text>
+              <Text style={styles.meta}>Läkemedel, allergier och anhöriga – att visa för räddningspersonal</Text>
+            </View>
+            <Text style={styles.chevron}>›</Text>
+          </Pressable>
+        </SectionsTab>
+      )}
+      {tab === 'war' && <WarningsAndWar onShelter={() => navigation.navigate('Shelter')} />}
 
       <Pressable
         onPress={() => navigation.navigate('Family Plan')}
@@ -325,7 +368,7 @@ function LongCrisis({ onBreathing }: { onBreathing: () => void }) {
 }
 
 // ---- Larm, skyddsrum och krig ------------------------------------------------------------
-function WarningsAndWar() {
+function WarningsAndWar({ onShelter }: { onShelter: () => void }) {
   const styles = useStyles(makeStyles);
   return (
     <>
@@ -348,23 +391,15 @@ function WarningsAndWar() {
         <Text style={styles.cardText}>{SE_ALERT}</Text>
       </View>
 
-      <Fold emoji="🛡️" title="Skyddsrum">
-        {SHELTER_FACTS.map((t) => (
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>🛡️ Skyddsrum</Text>
+        {SHELTER_FACTS.slice(0, 2).map((t) => (
           <Text key={t} style={styles.bullet}>{`•  ${t}`}</Text>
         ))}
-        <Text style={[styles.itemTitle, styles.subhead]}>Bra att ta med</Text>
-        {SHELTER_BAG.map((t) => (
-          <Text key={t} style={styles.bullet}>{`•  ${t}`}</Text>
-        ))}
-        <Pressable
-          onPress={() => Linking.openURL(SHELTER_URL)}
-          style={({ pressed }) => [styles.button, pressed && styles.pressed]}
-          accessibilityRole="link"
-          accessibilityLabel="Hitta närmaste skyddsrum"
-        >
-          <Text style={styles.buttonText}>Hitta närmaste skyddsrum ↗</Text>
+        <Pressable onPress={onShelter} style={({ pressed }) => [styles.button, pressed && styles.pressed]} accessibilityRole="button">
+          <Text style={styles.buttonText}>Skyddsrum och stanna inne ›</Text>
         </Pressable>
-      </Fold>
+      </View>
 
       <Fold emoji="🎒" title="Om du måste lämna hemmet">
         {EVACUATION.map((t) => (
@@ -392,6 +427,49 @@ function WarningsAndWar() {
         </Text>
         <Text style={styles.meta}>Ur broschyren Om krisen eller kriget kommer</Text>
       </View>
+    </>
+  );
+}
+
+// ---- Vatten och hygien, Läkemedel och omsorg ---------------------------------------------
+function SectionsTab({
+  intro,
+  sections,
+  links,
+  children,
+}: {
+  intro: string;
+  sections: PrepSection[];
+  links: { title: string; source: string; url: string }[];
+  children?: React.ReactNode;
+}) {
+  const styles = useStyles(makeStyles);
+  return (
+    <>
+      <Text style={styles.lead}>{intro}</Text>
+      {sections.map((sec) => (
+        <Fold key={sec.title} emoji={sec.emoji} title={sec.title}>
+          {sec.points.map((d) => (
+            <Text key={d} style={styles.bullet}>{`•  ${d}`}</Text>
+          ))}
+        </Fold>
+      ))}
+      {children}
+      {links.map((l) => (
+        <Pressable
+          key={l.url}
+          onPress={() => Linking.openURL(l.url)}
+          style={({ pressed }) => [styles.card, styles.row, pressed && styles.pressed]}
+          accessibilityRole="link"
+          accessibilityLabel={`Öppna ${l.title}`}
+        >
+          <View style={styles.flex}>
+            <Text style={styles.itemTitle}>{l.title}</Text>
+            <Text style={styles.meta}>{l.source}</Text>
+          </View>
+          <Text style={styles.chevron}>↗</Text>
+        </Pressable>
+      ))}
     </>
   );
 }

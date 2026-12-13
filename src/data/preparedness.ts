@@ -298,31 +298,7 @@ export const SIGNALS: Signal[] = [
 export const SE_ALERT =
   'SE-Alert skickar VMA direkt till mobilen i det drabbade området – utan app eller registrering. Mobilen ger en skarp signal och vibrerar. Läs meddelandet och följ instruktionerna. Håll mobilen uppdaterad, och stäng inte av varningarna.';
 
-export const SHELTER_FACTS = [
-  'Det finns drygt 64 000 skyddsrum med plats för ungefär sju miljoner människor. De är märkta med en orange skylt med blå triangel och texten SKYDDSRUM.',
-  'Du tillhör inget särskilt skyddsrum – använd det som är närmast där du är.',
-  'Ta reda på var närmaste skyddsrum finns där du bor och där du är på dagarna.',
-  'Finns inget skyddsrum: sök skydd i en källare, tunnel eller tunnelbanestation.',
-  'Skyddsrummet har vatten, värme, ventilation och toalett – men ingen mat. Ta bara med det nödvändigaste.',
-  'Husdjur får inte följa med.',
-];
-
-export const SHELTER_BAG = [
-  'Ficklampa',
-  'Vatten i flaska, mugg eller kåsa',
-  'Mat som tål rumstemperatur och inte behöver tillagas',
-  'Hygienartiklar och toalettpapper',
-  'Mediciner och dosett',
-  'Glasögon, linser eller hörapparat',
-  'Första hjälpen-utrustning',
-  'Varma kläder',
-  'Id-kort, kontanter och kontokort',
-  'Nycklar',
-  'Mobil och laddare eller powerbank',
-  'Batteri- eller vevradio',
-  'Ligg- eller sittunderlag',
-  'Hörselkåpor eller öronproppar',
-];
+// Skyddsrummen (SHELTER_FACTS, SHELTER_BAG) ligger i src/data/shelter.ts sedan 2026-12-13 (modul 44).
 
 export const EVACUATION = [
   'Följ myndigheternas instruktioner. Vid krig beslutar länsstyrelsen om utrymning, vid olyckor räddningstjänsten eller polisen.',
@@ -366,6 +342,18 @@ export const STORAGE_PREFIX = 'homePrep:';
 //   orsak till bostadsbränder, inga ljus eller kaminer när du sover, vädra när du eldar inomhus.
 // - Brandskyddsföreningen, "Preppa brandsäkert", och Krisinformation.se, "Farlig gas": använd aldrig
 //   gasolvärmare, campingkök, grill eller aggregat gjorda för utomhusbruk inomhus – kolmonoxid saknar färg och lukt.
+// Tillägg för modul 43, mat och värme utan el (kontrollerat 2026-12-13):
+// - MCF, "Tillgång till värme i kris" och "Tillgång till mat i kris" (granskade 2026-10-01): samla hushållet i ett
+//   mindre rum, täta springor, filtar för fönstren på natten, kläder i lager och sovsäck, värmekällor enligt
+//   bruksanvisningen, vädra kort men ofta, tina aldrig rör med öppen låga, stormkök helst utomhus, plant på
+//   obrännbart underlag och långt från skåp och köksfläkt.
+// - Energimyndigheten, "Laga mat utan el – så gör du det säkert" och "Så bor du kvar vid ett längre värmeavbrott"
+//   (uppdaterade 2026-01-09): mycket god ventilation om sprit- eller gasolkök används inomhus, aldrig under
+//   köksfläkten, bränslet borta från köket, grill bara utomhus (kolmonoxid), stäng aldrig av ventilationen.
+// - Livsmedelsverket, "Laga mat utan el": snabblagad mat, pasta i krossade tomater eller soppa, bränsle och
+//   tändstickor, engångsporslin.
+// GRANSKA (räddningstjänsten): att stormkök inomhus bara nämns med mycket god ventilation. MCF skriver "helst
+//   utomhus", medan Lilla Krisinfo skriver "bara utomhus".
 
 export type PowerPhase = { emoji: string; when: string; title: string; do: string[] };
 
@@ -413,10 +401,14 @@ export const POWER_TOPICS: { emoji: string; title: string; points: string[] }[] 
     emoji: '🔥',
     title: 'Värme utan el',
     points: [
-      'Värm upp ett rum i stället för hela bostaden.',
+      'Samla hushållet i ett rum, helst ett mindre, och sov gärna tillsammans.',
+      'Täta springor vid fönster och dörrar med filtar, tejp eller plast, och lägg mattor på golvet.',
+      'Häng filtar för fönstren på natten och ta bort dem på dagen, så att solen värmer.',
+      'Klä dig i lager med ull närmast kroppen, mössa och raggsockor. Sov i sovsäck.',
       'Värmeljus ger lite värme, men kräver uppsikt och ventilation.',
-      'Har du kamin eller kakelugn: elda försiktigt, vädra och ha en brandvarnare med batteri.',
-      'Använd aldrig gasolvärmare, terrassvärmare, grill, campingkök eller elverk inomhus. De bildar kolmonoxid, som saknar färg och lukt och kan döda.',
+      'Har du kamin eller kakelugn: elda försiktigt, vädra kort men ofta och ha en brandvarnare med batteri.',
+      'Använd aldrig gasolvärmare, terrassvärmare, grill, campingkök eller elverk för att värma bostaden. De bildar kolmonoxid, som saknar färg och lukt och kan döda.',
+      'Tina aldrig frusna rör med öppen låga.',
     ],
   },
   {
@@ -425,7 +417,11 @@ export const POWER_TOPICS: { emoji: string; title: string; points: string[] }[] 
     points: [
       'Ordning: kylen först, sedan frysen, sist torrvaror och konserver.',
       'Mat som inte behöver tillagas är enklast: knäckebröd, konserver, nötter, torkad frukt.',
-      'Laga mat utomhus på grill eller campingkök – aldrig inomhus utan ventilation.',
+      'Välj mat som går fort att laga, till exempel snabbpasta eller couscous. Pasta kan kokas i krossade tomater eller soppa i stället för vatten.',
+      'Ha bränsle och tändstickor hemma, och gärna engångsporslin om det blir svårt att diska.',
+      'Laga helst mat utomhus. Ställ stormköket plant på ett underlag som inte brinner.',
+      'Måste du laga mat inomhus på sprit- eller gasolkök: vädra mycket väl, aldrig under köksfläkten, och håll bränslet borta från köket.',
+      'Grillen får bara användas utomhus – kolmonoxiden kan snabbt bli livsfarlig inomhus.',
     ],
   },
   {

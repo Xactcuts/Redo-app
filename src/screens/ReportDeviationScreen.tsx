@@ -1,11 +1,13 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Linking, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { useAuth } from '../auth/AuthContext';
 import { smsUrl } from '../components/CrisisContent';
 import { callHelpline } from '../components/HelplineList';
 import { DroneLightIcon, DroneSizeIcon, DroneTypeIcon } from '../components/drone/DroneIcons';
+import FlightPathMap, { type FlightPathMapHandle } from '../components/drone/FlightPathMap';
+import { clearSharedReport, shareReport } from '../reports/share';
 import {
   BEHAVIOURS,
   buildDroneReport,
@@ -24,6 +26,10 @@ import {
   HEIGHTS,
   LFV_DRONE_MAP_URL,
   loadDroneLog,
+  MAX_PATH_POINTS,
+  pathLines,
+  REPORT_EMAIL_SUBJECT,
+  type PathPoint,
   POLICE_NON_URGENT,
   POLICE_NON_URGENT_HINT,
   POLICE_TIP_URL,
@@ -60,12 +66,15 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'sea', label: 'Till sjöss' },
   { id: 'recruit', label: 'Värvning' },
 ];
-const STEPS = ['Vilken typ?', 'Hur stor?', 'Lampor?', 'Detaljer', 'Skicka rapport'];
+const STEPS = ['Vilken typ?', 'Hur stor?', 'Lampor?', 'Detaljer', 'Flygväg', 'Skicka rapport'];
+const PATH_STEP = 4;
+const SEND_STEP = 5;
 const STEP_HINTS = [
   'Tryck på den som liknar mest',
   'Ungefär, jämfört med något du känner igen',
   'Välj det som stämmer bäst',
   'Tid och position fylls i automatiskt',
+  'Tryck på kartan där drönaren flög, i den ordning den flög. Du kan hoppa över steget.',
   'Rapporten är klar. Du väljer själv vart den ska.',
 ];
 
@@ -76,8 +85,10 @@ const STEP_HINTS = [
 export default function ReportDeviationScreen({ route }: Props) {
   const styles = useStyles(makeStyles);
   const [tab, setTab] = useState<Tab>(route.params?.tab ?? 'drone');
+  // Sidan rullar inte medan fingret är på kartan i steget Flygväg.
+  const [scrollLocked, setScrollLocked] = useState(false);
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+    <ScrollView style={styles.screen} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled" scrollEnabled={!scrollLocked}>
       <View style={styles.tabs} accessibilityRole="tablist">
         {TABS.map((t) => (
           <Pressable
@@ -91,15 +102,15 @@ export default function ReportDeviationScreen({ route }: Props) {
           </Pressable>
         ))}
       </View>
-      {tab === 'drone' && <DroneTab />}
+      {tab === 'drone' && <DroneTab onMapTouch={setScrollLocked} />}
       {tab === 'sea' && <SeaTab />}
       {tab === 'recruit' && <RecruitTab />}
     </ScrollView>
   );
 }
 
-/** Drönarobservation, del 1 (utan karta). Positionen hämtas bara när den här fliken visas. */
-function DroneTab() {
+/** Drönarobservation med flygväg på karta. Positionen hämtas bara när den här fliken visas. */
+function DroneTab({ onMapTouch }: { onMapTouch: (touching: boolean) => void }) {
   const styles = useStyles(makeStyles);
   const { colors } = useTheme();
   const { user } = useAuth();
@@ -115,6 +126,18 @@ function DroneTab() {
   const [notice, setNotice] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   const [log, setLog] = useState<DroneLogEntry[]>([]);
+  const mapRef = useRef<FlightPathMapHandle>(null);
+  const [mapFailed, setMapFailed] = useState(false);
+  /** Kartbilden (fil i appens cache). Tas när användaren går vidare från Flygväg och raderas med rapporten. */
+  const [mapImage, setMapImage] = useState<string | null>(null);
+  const path = input.path ?? [];
+
+  useEffect(
+    () => () => {
+      clearSharedReport();
+    },
+    [],
+  );
 
   useEffect(() => {
     let alive = true;
@@ -129,7 +152,27 @@ function DroneTab() {
   const toggleBehaviour = (b: DroneReportInput['behaviours'][number]) =>
     setInput((i) => ({ ...i, behaviours: i.behaviours.includes(b) ? i.behaviours.filter((x) => x !== b) : [...i.behaviours, b] }));
 
+  const addPoint = (p: PathPoint) =>
+    setInput((i) => {
+      const prev = i.path ?? [];
+      return prev.length >= MAX_PATH_POINTS ? i : { ...i, path: [...prev, p] };
+    });
+  const undoPoint = () => setInput((i) => ({ ...i, path: (i.path ?? []).slice(0, -1) }));
+  const clearPath = () => setInput((i) => ({ ...i, path: [] }));
+
+  const next = async () => {
+    setNotice(null);
+    if (step === PATH_STEP) {
+      // Kartbilden tas bara när det finns en flygväg att visa.
+      setMapImage(path.length && !mapFailed ? ((await mapRef.current?.snapshot()) ?? null) : null);
+    }
+    setStep((s) => s + 1);
+  };
+
   const restart = () => {
+    clearSharedReport();
+    setMapImage(null);
+    setMapFailed(false);
     setInput(EMPTY_INPUT);
     setAt(new Date());
     setStep(0);
@@ -144,7 +187,12 @@ function DroneTab() {
     setSent(true);
   };
   const share = async () => {
-    await Share.share({ title: 'Drönarobservation', message: report }).catch(() => {});
+    await shareReport({ subject: REPORT_EMAIL_SUBJECT, text: report, imageUri: mapImage, email: false }).catch(() => {});
+    setSent(true);
+  };
+  const email = async () => {
+    const ok = await shareReport({ subject: REPORT_EMAIL_SUBJECT, text: report, imageUri: mapImage, email: true }).catch(() => false);
+    if (!ok) setNotice('Ingen mejlapp hittades. Kopiera rapporten och klistra in den i ett mejl.');
     setSent(true);
   };
   const sms = () => {
@@ -282,7 +330,55 @@ function DroneTab() {
         </>
       )}
 
-      {step === 4 && (
+      {step === PATH_STEP && (
+        <>
+          <View
+            style={styles.mapBox}
+            onTouchStart={() => onMapTouch(true)}
+            onTouchEnd={() => onMapTouch(false)}
+            onTouchCancel={() => onMapTouch(false)}
+          >
+            {mapFailed ? (
+              <View style={styles.mapOffline}>
+                <Text style={styles.cardTitle}>Kartan kräver uppkoppling</Text>
+                <Text style={styles.cardText}>Hoppa över steget, eller beskriv flygvägen under "Vad jag såg" i förra steget.</Text>
+              </View>
+            ) : (
+              <FlightPathMap ref={mapRef} path={path} position={position} onAdd={addPoint} onFail={() => setMapFailed(true)} />
+            )}
+          </View>
+          <View style={styles.card}>
+            {path.length ? (
+              <>
+                <Text style={styles.pointNo}>{`Punkt ${path.length}${path.length >= MAX_PATH_POINTS ? ' (högst ' + MAX_PATH_POINTS + ')' : ''}`}</Text>
+                <Text style={styles.cardText} selectable>
+                  {pathLines(path)[path.length - 1].replace(/^\d+\. /, '').replace(' · ', '\n')}
+                </Text>
+              </>
+            ) : (
+              <Text style={styles.cardText}>Inga punkter än. Börja där du först såg drönaren.</Text>
+            )}
+            {position && path.length < MAX_PATH_POINTS && (
+              <Pressable onPress={() => addPoint({ latitude: position.latitude, longitude: position.longitude })} style={styles.link} accessibilityRole="button">
+                <Text style={styles.linkText}>Lägg till min position som punkt</Text>
+              </Pressable>
+            )}
+            {path.length > 0 && (
+              <View style={styles.pathActions}>
+                <Pressable onPress={undoPoint} style={styles.link} accessibilityRole="button">
+                  <Text style={styles.linkText}>Ångra senaste punkten</Text>
+                </Pressable>
+                <Pressable onPress={clearPath} style={styles.link} accessibilityRole="button">
+                  <Text style={styles.linkText}>Rensa</Text>
+                </Pressable>
+              </View>
+            )}
+          </View>
+          <Text style={styles.small}>Kartan hämtas från OpenFreeMap och ser vilket område som visas, inte din exakta position.</Text>
+        </>
+      )}
+
+      {step === SEND_STEP && (
         <>
           <View style={styles.card}>
             <Text style={styles.cardTitle}>Rapporten – de sju S:en</Text>
@@ -292,7 +388,16 @@ function DroneTab() {
             <Text style={styles.small}>Fyll i ditt namn och telefonnummer vid Sagesman när du klistrar in rapporten.</Text>
           </View>
 
+          {mapImage && (
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>Kartbild</Text>
+              <Image source={{ uri: mapImage }} style={styles.mapImage} resizeMode="cover" accessibilityLabel={`Kartbild med flygvägen, ${path.length} punkter`} />
+              <Text style={styles.small}>Följer med som bilaga när du mejlar eller delar. Sparas inte i loggen.</Text>
+            </View>
+          )}
+
           <Action label="Kopiera rapport" onPress={copy} primary />
+          <Action label={mapImage ? 'Mejla rapport med karta' : 'Mejla rapporten'} onPress={email} />
           <Action label="Dela" onPress={share} />
           <Action label="Skicka sms" onPress={sms} />
           <Action label="Tipsa polisen" onPress={tipPolice} />
@@ -317,11 +422,11 @@ function DroneTab() {
         </>
       )}
 
-      {step < 4 && notice && <Text style={styles.notice}>{notice}</Text>}
+      {step < SEND_STEP && notice && <Text style={styles.notice}>{notice}</Text>}
 
       <View style={styles.nav}>
         {step > 0 && <Action label="Tillbaka" onPress={() => setStep((s) => s - 1)} flex />}
-        {step < 4 && <Action label="Nästa" onPress={() => { setNotice(null); setStep((s) => s + 1); }} primary flex />}
+        {step < SEND_STEP && <Action label={step === PATH_STEP && !path.length ? 'Hoppa över' : 'Nästa'} onPress={next} primary flex />}
       </View>
 
       {log.length > 0 && (
@@ -575,6 +680,11 @@ const makeStyles = (colors: Colors) =>
     input: { minHeight: 90, borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, backgroundColor: colors.surface, color: colors.text, padding: spacing.md, fontSize: 15, textAlignVertical: 'top' },
     report: { fontFamily: fonts.labelSoft, fontSize: 13, color: colors.text, lineHeight: 20, marginTop: spacing.sm },
     small: { fontSize: 12, color: colors.muted, marginTop: spacing.sm, lineHeight: 18 },
+    mapBox: { height: 340, borderRadius: radius.lg, overflow: 'hidden', borderWidth: 1, borderColor: colors.border, marginBottom: spacing.md, backgroundColor: colors.surface },
+    mapOffline: { flex: 1, justifyContent: 'center', padding: spacing.lg },
+    mapImage: { width: '100%', aspectRatio: 1, borderRadius: radius.md, marginTop: spacing.sm, backgroundColor: colors.border },
+    pointNo: { fontFamily: fonts.label, fontSize: 13, color: colors.accentText, textTransform: 'uppercase', letterSpacing: 1 },
+    pathActions: { flexDirection: 'row', gap: spacing.lg },
     notice: { fontSize: 14, fontWeight: '700', color: colors.text, textAlign: 'center', marginVertical: spacing.sm },
     action: { borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, paddingVertical: 14, alignItems: 'center', marginTop: spacing.sm },
     actionPrimary: { backgroundColor: colors.accent, borderColor: colors.accent },

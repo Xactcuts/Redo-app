@@ -55,7 +55,9 @@ export type RootStackParamList = {
   'Mountain Safety': { tab?: 'alarm' | 'prep' | 'advice' } | undefined;
   'Walk Safe': undefined;
   'Winter Car': { tab?: 'kit' | 'event' | 'before' | 'ev' } | undefined;
-  'Home Preparedness': { tab?: 'list' | 'calc' | 'power' | 'long' | 'war' } | undefined;
+  'Home Preparedness': { tab?: 'list' | 'calc' | 'power' | 'water' | 'care' | 'long' | 'war' } | undefined;
+  /** Skyddsrum och stanna inne (REDO_PLAN.md modul 44). */
+  Shelter: undefined;
   /** Vatten i kris: startsida med lista eller karta. */
   'Water Crisis': { tab?: 'list' | 'map' } | undefined;
   /** En vattenplats, `id` i vattenplatser.json. */

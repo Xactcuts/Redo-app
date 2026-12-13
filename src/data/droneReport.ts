@@ -1,4 +1,4 @@
-// Rapportera det som avviker – Drönarobservation, del 1 (utan karta).
+// Rapportera det som avviker – Drönarobservation (del 1 och del 2 med flygväg på karta).
 //
 // Användaren fyller i vad hen såg, och appen gör en färdig rapport enligt de sju S:en (Stund, Ställe,
 // Styrka, Slag, Symbol, Sysselsättning, Sagesman). APPEN SKICKAR ALDRIG NÅGOT SJÄLV: texten kopieras,
@@ -6,8 +6,10 @@
 // Efter skickat kan rapporten sparas i en lokal logg (prefix droneLog:, finns i LOCAL_PREFIXES) eller
 // raderas. Loggen innehåller positionen – den finns bara på telefonen.
 //
-// Del 2 (att göra): flygväg på karta, kartbild och e-post med bilaga, och sparade mottagare som
-// "Skicka till vaktcentralen" (Enterprise).
+// Del 2 (2026-12-13): användaren kan trycka ut flygvägen på en karta (`path`). Punkterna står i rapporten
+// under FLYGVÄG, och en kartbild kan följa med som bilaga när rapporten mejlas eller delas. Kartbilden
+// ligger bara tillfälligt i appens cache och sparas aldrig i loggen.
+// Att göra (Enterprise, fas 4): sparade mottagare som "Skicka till vaktcentralen".
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { formatDecimal, formatPositionNote, formatSweref, mapLink, type Position } from '../utils/location';
 
@@ -97,9 +99,35 @@ export type DroneReportInput = {
   sound?: (typeof SOUNDS)[number];
   behaviours: (typeof BEHAVIOURS)[number][];
   seen: string;
+  /** Flygvägen i den ordning användaren tryckte ut punkterna. */
+  path?: PathPoint[];
 };
 
-export const EMPTY_INPUT: DroneReportInput = { count: 1, behaviours: [], seen: '' };
+export type PathPoint = { latitude: number; longitude: number };
+/** Fler punkter än så blir svåra att läsa i rapporten. */
+export const MAX_PATH_POINTS = 12;
+export const REPORT_EMAIL_SUBJECT = 'Drönarobservation';
+
+export const EMPTY_INPUT: DroneReportInput = { count: 1, behaviours: [], seen: '', path: [] };
+
+/** Raderna under FLYGVÄG: en per punkt, i båda koordinatsystemen. */
+export function pathLines(path: PathPoint[] | undefined) {
+  return (path ?? []).map(
+    (p, i) => `${i + 1}. WGS 84: ${formatDecimal(p.latitude, p.longitude)} · SWEREF 99 TM: ${formatSweref(p.latitude, p.longitude)}`,
+  );
+}
+
+/** Flygvägen som GeoJSON för kartan: en linje (minst två punkter) och de numrerade punkterna. */
+export function pathGeoJson(path: PathPoint[]) {
+  const coords = path.map((p) => [p.longitude, p.latitude]);
+  const features: object[] = path.map((p, i) => ({
+    type: 'Feature',
+    properties: { n: `${i + 1}` },
+    geometry: { type: 'Point', coordinates: [p.longitude, p.latitude] },
+  }));
+  if (coords.length > 1) features.unshift({ type: 'Feature', properties: { line: true }, geometry: { type: 'LineString', coordinates: coords } });
+  return { type: 'FeatureCollection', features } as GeoJSON.FeatureCollection;
+}
 
 // ---- Rapporten -----------------------------------------------------------------------------------
 
@@ -153,6 +181,9 @@ export function buildDroneReport(input: DroneReportInput, position: Position | n
     `STUND: ${formatDate(at)} kl. ${formatTime(at)}${input.duration ? `, syntes i ${lower(input.duration)}` : ''}`,
     'STÄLLE:',
     ...placeLines(position).map((l) => `  ${l}`),
+    ...(input.path?.length
+      ? [`FLYGVÄG (${input.path.length} ${input.path.length === 1 ? 'punkt' : 'punkter i ordning'}):`, ...pathLines(input.path).map((l) => `  ${l}`)]
+      : []),
     `STYRKA: ${count} drönare`,
     `SLAG: ${slag.join(', ')}`,
     `SYMBOL: ${lights ? lights.label : 'Lampor ej angivna'}`,
