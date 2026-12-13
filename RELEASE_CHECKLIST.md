@@ -24,7 +24,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 **Claude Code**
 - Fyll i `firebaseConfig.js` lokalt när projektet finns (5. Firebase)
 - Ta reda på villkor och serverplats för Overpass, OpenFreeMap och Mapzen/AWS, och hur länge Google sparar säkerhetskopior. Fyll i policyn, kontrollera att inga hakparenteser är kvar och höj `PRIVACY_VERSION` (3. Integritetspolicy och dataskydd)
-- Kontrollera alla stödlinjenummer mot 1177 (6. KONTROLLERA och GRANSKA)
+- ~~Kontrollera alla stödlinjenummer mot 1177~~ Klart 2026-12-13: alla nummer stämmer, Jourhavande medmänniska och BRIS öppettider rättade. Ägaren kontrollerar i webbläsare: Säkerhetspolisen 010-568 70 00, Giftinformation 010-456 67 00 och 113 13 (sajterna stoppar automatisk hämtning).
 - Kontrollera med grep att inget KONTROLLERA eller GRANSKA är kvar, eller att det som är kvar är daterat (6. KONTROLLERA och GRANSKA)
 - Utkast till texterna i Play Console (datasäkerhet, behörigheter, butikstext) för ägaren att gå igenom (7. Google Play)
 

@@ -1,6 +1,6 @@
 // Krishantering – att ta hand om någon annan efter en traumatisk händelse.
 //
-// Underlag (kontrollerat 2026-11-29):
+// Underlag (kontrollerat 2026-11-29, stödlinjerna 2026-12-13):
 // - Socialstyrelsen, "Krisstöd vid allvarlig händelse" (2018): psykologisk första hjälp, Hobfolls fem
 //   principer (säkerhet, lugn, självtillit, samhörighet, hopp), proaktiv uppföljning, screening efter
 //   ca en månad och att avstå från psykologisk debriefing med enskilda.
@@ -288,7 +288,7 @@ export const CRISIS_LINES: Helpline[] = [
   { title: 'Hjälplinjen', text: '90 390 · för dig som mår dåligt eller är i kris. Du kan vara anonym', tel: '90390' },
   { title: 'Självmordslinjen', text: '90101 · telefon och chatt vid självmordstankar', tel: '90101', url: 'https://mind.se' },
   { title: 'Jourhavande präst', text: 'Ring 112 och fråga efter jourhavande präst · varje kväll och natt kl. 21–06. Du behöver inte vara troende', tel: '112', url: 'https://www.svenskakyrkan.se/jourhavande-prast' },
-  { title: 'Jourhavande medmänniska', text: '08-702 16 80 · samtal och chatt nattetid', tel: '087021680', url: 'https://jourhavande-medmanniska.se' },
+  { title: 'Jourhavande medmänniska', text: '08-702 16 80 · samtal varje natt kl. 21–06, chatt vissa kvällar', tel: '087021680', url: 'https://jourhavande-medmanniska.se' },
   { title: 'Brottsofferjouren', text: '116 006 · gratis och anonymt stöd till brottsoffer, vittnen och anhöriga', tel: '116006', url: 'https://www.brottsofferjouren.se' },
   { title: 'SPES', text: '020-18 18 00 · för dig som har förlorat någon genom självmord', tel: '020181800' },
   { title: 'BRIS', text: '116 111 · för barn och unga under 18', tel: '116111', url: 'https://www.bris.se' },

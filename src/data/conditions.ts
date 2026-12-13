@@ -11,7 +11,7 @@ import {
 import * as WORLD from './worldWorry';
 
 // Fördjupad översikt över vanliga former av psykisk ohälsa.
-// Texterna är skrivna med egna ord utifrån bl.a. 1177 Vårdguiden (kontrollerat november 2026)
+// Texterna är skrivna med egna ord utifrån bl.a. 1177 Vårdguiden (kontrollerat november 2026, BRIS öppettider 2026-12-13)
 // och vedertagen kunskap. Allmän information – inte diagnoser. Låt någon med klinisk kunskap granska.
 
 export type Myth = { myth: string; fact: string };
@@ -103,7 +103,7 @@ export const TOPICS: Topic[] = [
       { myth: 'Det går inte att hjälpa någon som har bestämt sig.', fact: 'Fel. Självmordskriser går ofta över, och stöd i rätt stund räddar liv.' },
     ],
     youth: [
-      'Är du under 18 kan du prata med BRIS (116 111) dygnet runt, anonymt och gratis.',
+      'Är du under 18 kan du prata med BRIS (116 111) anonymt och gratis. BRIS har öppet varje dag, även på natten.',
       'Berätta för en vuxen du litar på – en förälder, lärare, skolkurator eller skolsköterska.',
     ],
     relatives: [

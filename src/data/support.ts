@@ -1,5 +1,6 @@
 // Stödlinjer i Sverige. Nummer kontrollerade mot 1177:s lista "Råd och stöd på mejl, chatt och
-// telefon vid psykisk ohälsa och beroende" (november 2026). Kontrollera regelbundet – de kan ändras.
+// telefon vid psykisk ohälsa och beroende" (november 2026). Öppettider för Jourhavande medmänniska
+// kontrollerade mot jourhavande-medmanniska.se 2026-12-13. Kontrollera regelbundet – de kan ändras.
 export type Helpline = {
   title: string;
   text: string;
@@ -17,13 +18,13 @@ export const HELPLINES: Helpline[] = [
   { title: 'Självmordslinjen', text: '90101 · telefon och chatt, för dig som har tankar på att inte vilja leva', tel: '90101', url: 'https://mind.se', home: true },
   { title: '1177', text: 'Sjukvårdsrådgivning dygnet runt', tel: '1177', url: 'https://www.1177.se', home: true },
   { title: 'Hjälplinjen', text: '90 390 · för dig över 18 vid psykisk ohälsa, kris eller självmordstankar', tel: '90390' },
-  { title: 'Jourhavande medmänniska', text: '08-702 16 80 · samtal och chatt nattetid', tel: '087021680', url: 'https://jourhavande-medmanniska.se' },
+  { title: 'Jourhavande medmänniska', text: '08-702 16 80 · samtal varje natt kl. 21–06, chatt vissa kvällar', tel: '087021680', url: 'https://jourhavande-medmanniska.se' },
   { title: 'BRIS', text: '116 111 · för dig under 18 år', tel: '116111', url: 'https://www.bris.se' },
 ];
 
 // Anonyma samtal och chattar när man känner sig ensam.
 export const LONELINESS_LINES: Helpline[] = [
-  { title: 'Jourhavande medmänniska', text: 'Telefon och chatt · anonymt, för alla åldrar', tel: '087021680', url: 'https://jourhavande-medmanniska.se' },
+  { title: 'Jourhavande medmänniska', text: 'Samtal varje natt kl. 21–06, chatt vissa kvällar · anonymt, för alla åldrar', tel: '087021680', url: 'https://jourhavande-medmanniska.se' },
   { title: 'Hjälplinjen', text: '90 390 · för dig över 18', tel: '90390' },
   { title: 'BRIS', text: '116 111 · chatt och mejl för dig under 18', tel: '116111', url: 'https://www.bris.se' },
   { title: 'Äldrelinjen', text: '020-22 22 33 · för dig som är 65 år eller äldre', tel: '020222233', url: 'https://mind.se' },
