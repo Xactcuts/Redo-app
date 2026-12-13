@@ -18,6 +18,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 **Granskare utanför**
 - Jurist eller dataskyddsombud: integritetspolicyn och `DATASKYDD.md` (3. Integritetspolicy och dataskydd, CLAUDE.md Nästa steg 42)
 - Läkare eller sjuksköterska: första hjälpen, HLR och `medicalCare.ts` (6. KONTROLLERA och GRANSKA, Nästa steg 3, 19, 58)
+- Läkare: texterna i modul 51 Fästingar och TBE (händelsen `tick` i `naturalHazards.ts` och påminnelsen `ticks` i `reminders.ts`) före release, på samma sätt som för #45 (6. KONTROLLERA och GRANSKA)
 - Klinisk kompetens: psykisk ohälsa, Hjälp någon annan, Oro för omvärlden, barn och våld i nära relationer (6, Nästa steg 3, 20, 24, 28, 36, 45–47)
 - Myndigheter och organisationer: tabellen i avsnitt 6 och punkterna märkta GRANSKA i CLAUDE.md, Nästa steg (8, 10–12, 22, 25, 27, 29–31, 37, 39, 40, 53, 55–60)
 
@@ -91,7 +92,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 | `src/data/childSupportGuides.ts` | GRANSKA | Barnpsykolog eller kurator, t.ex. BRIS eller Rädda Barnen (24). |
 | `src/data/domesticViolence.ts` | GRANSKA | Kvinnofridslinjen/NCK eller en kvinnojour (45). |
 | `src/data/homeFire.ts` | GRANSKA | MCF eller Brandskyddsföreningen (29). |
-| `src/data/naturalHazards.ts` | GRANSKA | Räddningstjänsten (22). |
+| `src/data/naturalHazards.ts` | GRANSKA | Räddningstjänsten (22). Läkare: Fästingar och TBE (modul 51). |
 | `src/data/winterCar.ts` | GRANSKA | Motorkunnig (elbil) och räddningstjänsten (kolmonoxid) (10, 25). |
 | `src/data/iceSafety.ts` | GRANSKA | Svenska Livräddningssällskapet (37). |
 | `src/data/lost.ts` | GRANSKA | Polisen, fjällräddningen eller Missing People Sweden (39). |

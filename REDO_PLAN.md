@@ -199,7 +199,7 @@ Följ befintliga mönster:
 | 48 | Psykologisk första hjälp | Ny flik i Hjälp någon annan | Gratis | Stötta någon direkt efter en olycka: lugn, trygghet, kontakt, hopp | Röda Korset, 1177. `// GRANSKA` |
 | 49 | Normala krisreaktioner | Nytt ämne i Mental Health | Gratis | Vad som är vanligt efter en svår händelse och när man ska söka hjälp | 1177. `// GRANSKA` |
 | 50 | Spelproblem | Nytt ämne i Substance Abuse | Gratis | Varningstecken, stöd, självavstängning (Spelpaus) | Stödlinjen för spel, Spelpaus.se |
-| 51 | Åska, värme, fästingar | Ny flik i Natural Hazards / Mountain Safety | Gratis | Åska ute, värmebölja, fästingar och TBE | SMHI, 1177 |
+| 51 | Åska, värme, fästingar | Ny flik i Natural Hazards / Mountain Safety | Gratis | Åska ute, värmebölja, fästingar och TBE. **Fästingar och TBE klart 2026-12-13** (händelsen `tick` i Natural Hazards, påminnelse 1 februari). Värmebölja fanns redan. Åska ute får en egen plan | SMHI, 1177, Folkhälsomyndigheten |
 | 52 | Plocka svamp och bär säkert | Ny skärm `Foraging` | Premium | Giftiga förväxlingar (endast varning – aldrig artbestämning i appen), Giftinformationscentralen | Giftinformationscentralen |
 | 53 | Utrymningsledaren | Ny flik i Work Safety | Premium | Rollen, checklista, återsamlingsplats | Arbetsmiljöverket, Brandskyddsföreningen |
 | 54 | Hjärtstartare på jobbet | Ny flik i Work Safety | Premium | Placering, registrering i Hjärtstartarregistret, kontroll, utbildning | HLR-rådet, Hjärtstartarregistret |
@@ -258,7 +258,7 @@ Data i `src/data/worldWorry.ts`. Visas i psykisk hälsa med **mjuk** stil (inga 
 Data finns i `src/data/homeFire.ts`, `vma.ts`, `totalDefence.ts`, `sourceCriticism.ts`. Alla har `// GRANSKA`-rader. För VMA: spela signalerna med syntes enligt `synth` (aldrig påhittade ljud), visa "Nästa provlarm" (beräkna första helgfria måndagen i `TEST_MONTHS` kl. 15.00 – testa mot röda dagar), och en tydlig rad "Detta är bara en uppspelning".
 
 ### Modul 38 – Säsongspåminnelser
-**Klar 2026-12-13 (Android):** VMA-provlarm, brandvarnaren (varje månad enligt källorna, inte kvartalsvis), hemberedskapen (Beredskapsveckan, vecka 39), vinterbilen (1 oktober) och nödkortet (januari). Fästingar och TBE kommer med modul 51. iPhone saknas än.
+**Klar 2026-12-13 (Android):** VMA-provlarm, brandvarnaren (varje månad enligt källorna, inte kvartalsvis), hemberedskapen (Beredskapsveckan, vecka 39), vinterbilen (1 oktober) och nödkortet (januari). Fästingar och TBE (1 februari, före säsongen) kom med modul 51 2026-12-13. iPhone saknas än.
 
 Lokala notiser (inga servrar), av/på per påminnelse i Inställningar. Förslag: inför VMA-provlarm (kvällen innan), testa brandvarnaren (kvartalsvis), rotera matförrådet (halvårsvis), vinterutrusta bilen (hösten), fästingar och TBE (våren), kontrollera nödkortet (årligen). Texterna ska vara lugna – aldrig skrämmande.
 

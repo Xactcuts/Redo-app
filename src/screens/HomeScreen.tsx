@@ -123,7 +123,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
       { emoji: '🚰', title: 'Vatten i kris', text: 'Närmaste tappställe, vattenkiosk och nödvattenstation – med karta och vägbeskrivning', route: 'Water Crisis' },
       { emoji: '🔥', title: 'Brand i hemmet', text: 'Rädda, varna, larma, släck – och en plan för att ta sig ut', route: 'Home Fire' },
       { emoji: '🚗', title: 'Bilen på vintern', text: 'Packa bilen, få stopp eller bli stående länge i kyla', route: 'Winter Car' },
-      { emoji: '⛈️', title: 'Väder och natur', text: 'Storm, översvämning, skogsbrand, värmebölja och snöoväder', route: 'Natural Hazards' },
+      { emoji: '⛈️', title: 'Väder och natur', text: 'Storm, översvämning, skogsbrand, värmebölja, snöoväder och fästingar', route: 'Natural Hazards' },
       { emoji: '🛣️', title: 'På vägen', text: 'Trafikolycka och viltolycka – stanna, varna, larma, rädda', route: 'Road Safety' },
       { emoji: '🛡️', title: 'Bedrägerier', text: 'Bluffsamtal, falska sms och BankID – och vad du gör om du blivit lurad', route: 'Scams' },
     ],

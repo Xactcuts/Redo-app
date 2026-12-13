@@ -74,7 +74,7 @@ export default function NaturalHazardsScreen({ navigation, route }: Props) {
             accessibilityRole="tab"
             accessibilityState={{ selected: phase === p }}
           >
-            <Text style={[styles.tabText, phase === p && styles.tabTextOn]}>{PHASE_LABEL[p]}</Text>
+            <Text style={[styles.tabText, phase === p && styles.tabTextOn]}>{hazard.phaseLabels?.[p] ?? PHASE_LABEL[p]}</Text>
           </Pressable>
         ))}
       </View>
@@ -90,6 +90,16 @@ export default function NaturalHazardsScreen({ navigation, route }: Props) {
             accessibilityRole="button"
           >
             <Text style={styles.linkText}>{`Första hjälpen: ${hazard.firstAid} ›`}</Text>
+          </Pressable>
+        )}
+        {hazard.call1177 && (
+          <Pressable
+            onPress={() => callHelpline({ title: '1177', text: '', tel: '1177' })}
+            style={({ pressed }) => [styles.callButton, pressed && styles.pressed]}
+            accessibilityRole="button"
+            accessibilityLabel="Ring 1177 för sjukvårdsrådgivning"
+          >
+            <Text style={styles.infoText}>Råd om vård: 1177</Text>
           </Pressable>
         )}
       </View>
@@ -108,7 +118,7 @@ export default function NaturalHazardsScreen({ navigation, route }: Props) {
       </Pressable>
 
       <Text style={styles.section}>Varningar och mer information</Text>
-      {HAZARD_LINKS.map((l) => (
+      {[...(hazard.links ?? []), ...HAZARD_LINKS].map((l) => (
         <Pressable
           key={l.url}
           onPress={() => Linking.openURL(l.url)}
@@ -123,7 +133,7 @@ export default function NaturalHazardsScreen({ navigation, route }: Props) {
           <Text style={styles.chevron}>↗</Text>
         </Pressable>
       ))}
-      <Text style={styles.footer}>Råden kommer från Krisinformation.se, MCF, SMHI och Folkhälsomyndigheten. Kontrollerade december 2026.</Text>
+      <Text style={styles.footer}>Råden kommer från Krisinformation.se, MCF, SMHI, Folkhälsomyndigheten och 1177. Kontrollerade december 2026.</Text>
     </ScrollView>
   );
 }
@@ -155,6 +165,7 @@ const makeStyles = (colors: Colors) =>
   tabTextOn: { color: colors.text },
   bullet: { fontSize: 15, color: colors.text, lineHeight: 22, marginTop: 6 },
   linkRow: { marginTop: spacing.md, paddingVertical: 4 },
+  callButton: { marginTop: spacing.md, borderRadius: radius.md, paddingVertical: 12, alignItems: 'center', backgroundColor: colors.primarySoft },
   linkText: { color: colors.primary, fontWeight: '700', fontSize: 15 },
   row: { flexDirection: 'row', alignItems: 'center' },
   emoji: { fontSize: 24, width: 40 },

@@ -18,6 +18,7 @@ import {
   upcoming,
   yearly,
 } from '../src/data/reminders';
+import { HAZARDS } from '../src/data/naturalHazards';
 import { LOCAL_PREFIXES } from '../src/data/userData';
 import { syncReminders } from '../src/reminders/native';
 import { nextTestAlarm } from '../src/utils/testAlarm';
@@ -157,6 +158,17 @@ test('vid start läggs de sparade påminnelserna in igen – och tas bort om val
   await AsyncStorage.removeItem(REMINDER_STORAGE_KEY);
   await syncReminders();
   expect(JSON.parse(sync.mock.calls[1][0])).toEqual([]);
+});
+
+test('fästingar och TBE: 1 februari kl. 10, före säsongen, och öppnar händelsen i Väder och natur', () => {
+  const r = REMINDERS.find((x) => x.id === 'ticks')!;
+  expect(r.next(new Date(2026, 11, 13), 2).map(ymdh)).toEqual([
+    [2027, 2, 1, 10],
+    [2028, 2, 1, 10],
+  ]);
+  expect(r.route).toBe('Natural Hazards');
+  const hazard = (r.params as { hazard: string }).hazard;
+  expect(HAZARDS.some((h) => h.id === hazard)).toBe(true);
 });
 
 test('Beredskapsveckan: måndagen i vecka 39', () => {

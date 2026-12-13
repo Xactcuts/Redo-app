@@ -29,9 +29,9 @@ async function render(hazard?: string) {
 
 beforeEach(() => jest.clearAllMocks());
 
-test('fem händelser med före, under och efter, alltid gratis', () => {
+test('sex händelser med före, under och efter, alltid gratis', () => {
   expect(ALWAYS_FREE).toContain('Natural Hazards');
-  expect(HAZARDS.map((h) => h.id)).toEqual(['storm', 'flood', 'fire', 'heat', 'snow']);
+  expect(HAZARDS.map((h) => h.id)).toEqual(['storm', 'flood', 'fire', 'heat', 'snow', 'tick']);
   for (const h of HAZARDS) for (const p of ['before', 'during', 'after'] as const) expect(h[p].length).toBeGreaterThan(0);
 });
 
@@ -48,6 +48,36 @@ test('byt händelse och skede, och värmebölja länkar till första hjälpen', 
   expect(navigation.navigate).toHaveBeenCalledWith('First Aid', { tab: 'body' });
   await ReactTestRenderer.act(() => byText(r, 'Strömavbrott timme för timme').props.onPress());
   expect(navigation.navigate).toHaveBeenCalledWith('Home Preparedness', { tab: 'power' });
+  await ReactTestRenderer.act(() => r.unmount());
+});
+
+test('fästingar och TBE: egna flikar, 1177 frågar först och länkarna går till 1177 och Folkhälsomyndigheten', async () => {
+  const alertSpy = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+  const openSpy = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  const tick = HAZARDS.find((h) => h.id === 'tick')!;
+  for (const l of tick.links!) expect(l.url).toMatch(/^https:\/\/www\.(1177|folkhalsomyndigheten)\.se\//);
+  // Nationella sidan, inte en regions.
+  expect(tick.links!.find((l) => l.title === 'Fästingbett')!.url).toBe('https://www.1177.se/olyckor--skador/bett-stick-och-vaxter/fastingbett/');
+
+  const r = await render('tick');
+  expect(texts(r)).toContain('🌿  Fästingar och TBE');
+  expect(texts(r)).toEqual(expect.arrayContaining(['Skydda dig', 'Ta bort', 'Håll koll']));
+  expect(texts(r)).not.toContain('Före');
+  expect(texts(r).some((t) => t.includes('riskområde 1'))).toBe(true);
+  await ReactTestRenderer.act(() => byText(r, 'Ta bort').props.onPress());
+  expect(texts(r).some((t) => t.includes('dra långsamt rakt ut'))).toBe(true);
+  await ReactTestRenderer.act(() => byText(r, 'Håll koll').props.onPress());
+  expect(texts(r).some((t) => t.includes('en till fyra veckor efter bettet'))).toBe(true);
+
+  await ReactTestRenderer.act(() => byLabel(r, 'Ring 1177 för sjukvårdsrådgivning').props.onPress());
+  expect(alertSpy).toHaveBeenCalledWith('Ringa 1177?', expect.any(String), expect.any(Array));
+  await ReactTestRenderer.act(() => byLabel(r, 'Öppna Riskområden för TBE').props.onPress());
+  expect(openSpy).toHaveBeenCalledWith(expect.stringContaining('folkhalsomyndigheten.se'));
+
+  // Andra händelser behåller Före, Under och Efter, och har ingen 1177-knapp.
+  await ReactTestRenderer.act(() => byLabel(r, 'Storm').props.onPress());
+  expect(texts(r)).toEqual(expect.arrayContaining(['Före', 'Under', 'Efter']));
+  expect(byLabel(r, 'Ring 1177 för sjukvårdsrådgivning')).toBeUndefined();
   await ReactTestRenderer.act(() => r.unmount());
 });
 

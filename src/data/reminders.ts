@@ -13,13 +13,15 @@
 //   Ingen myndighet anger en månad för att packa bilen, så 1 oktober är REDO:s eget val.
 // - Nödkortet: 1177, "ICE – nödnummer till närstående i mobilen" (uppdaterad 2026-09-16) – håll uppgifterna aktuella.
 //   Inget intervall anges, så en gång om året i januari är REDO:s eget förslag.
-// - Fästingar och TBE (1177: säsongen mars–november, vaccinera i god tid före) kommer med modul 51.
+// - Fästingar och TBE (modul 51): 1177, "Fästingbett" (uppdaterad 2026-09-02) och "Vaccination mot TBE" (uppdaterad
+//   2026-06-02) – säsongen brukar vara mars–november, och "Vaccinera dig i god tid innan fästingsäsongen". Sidan anger
+//   inte hur många veckor före. En påminnelse 1 mars kommer när säsongen redan har börjat, så den kommer 1 februari
+//   för att ge tid att boka vaccin. Själva dagen är REDO:s eget val.
 // GRANSKA: tidpunkterna inför varje år.
 import type { RootStackParamList } from '../navigation/types';
 import { nextTestAlarm } from '../utils/testAlarm';
 
-// Fästingar och TBE väntar tills modul 51 (Åska, värme och fästingar) finns, så att notisen har något att öppna.
-export type ReminderId = 'vma' | 'smokeAlarm' | 'supplies' | 'winterCar' | 'iceCard';
+export type ReminderId = 'vma' | 'smokeAlarm' | 'supplies' | 'winterCar' | 'iceCard' | 'ticks';
 
 type Route = keyof RootStackParamList;
 
@@ -129,6 +131,15 @@ export const REMINDERS: Reminder[] = [
     body: 'Stämmer läkemedel, allergier och anhöriga på ditt nödkort fortfarande?',
     route: 'ICE Card',
     next: yearly([0], 15, 10),
+  },
+  {
+    id: 'ticks',
+    title: 'Fästingar och TBE',
+    when: 'Varje år 1 februari, före fästingsäsongen',
+    body: 'Fästingsäsongen börjar oftast i mars. Vill du vaccinera dig mot TBE är det bra att göra det i god tid. Kolla gärna om du är i ett riskområde.',
+    route: 'Natural Hazards',
+    params: { hazard: 'tick' },
+    next: yearly([1], 1, 10),
   },
 ];
 
