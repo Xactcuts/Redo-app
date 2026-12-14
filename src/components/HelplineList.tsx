@@ -1,13 +1,22 @@
 import React from 'react';
 import { Alert, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
-import type { Helpline } from '../data/support';
+import { CLOSED_HINT, CLOSED_HINT_SHORT, HOURS_NOTE, type Helpline, helplineLine, isLimited } from '../data/support';
 import { type Colors, radius, spacing } from '../theme';
 import { useStyles } from '../ThemeContext';
+
+/** Texten i ringfrågan: öppettiden och, om linjen inte alltid är öppen, vart man kan vända sig annars. */
+export function callPrompt(h: Helpline): string {
+  const parts: string[] = [];
+  if (h.hours) parts.push(`Öppettider: ${h.hours}.`);
+  if (isLimited(h)) parts.push(CLOSED_HINT_SHORT);
+  parts.push('Du kommer att lämna appen och ringa.');
+  return parts.join('\n\n');
+}
 
 /** Frågar alltid innan appen ringer, så att ingen ringer av misstag. */
 export function callHelpline(h: Helpline) {
   if (!h.tel) return;
-  Alert.alert(`Ringa ${h.title}?`, 'Du kommer att lämna appen och ringa.', [
+  Alert.alert(`Ringa ${h.title}?`, callPrompt(h), [
     { text: 'Avbryt', style: 'cancel' },
     { text: 'Ring', onPress: () => Linking.openURL(`tel:${h.tel}`) },
   ]);
@@ -15,13 +24,14 @@ export function callHelpline(h: Helpline) {
 
 export default function HelplineList({ lines, tone = 'warm' }: { lines: Helpline[]; tone?: 'warm' | 'calm' }) {
   const styles = useStyles(makeStyles);
+  const limited = lines.some(isLimited);
   return (
     <View>
       {lines.map((h) => (
         <View key={h.title} style={[styles.row, tone === 'calm' && styles.rowCalm]}>
           <View style={styles.flex}>
             <Text style={styles.title}>{h.title}</Text>
-            <Text style={styles.text}>{h.text}</Text>
+            <Text style={styles.text}>{helplineLine(h)}</Text>
           </View>
           {h.url && (
             <Pressable
@@ -45,6 +55,12 @@ export default function HelplineList({ lines, tone = 'warm' }: { lines: Helpline
           )}
         </View>
       ))}
+      {limited && (
+        <View style={styles.hint}>
+          <Text style={styles.hintText}>{CLOSED_HINT}</Text>
+          <Text style={styles.note}>{HOURS_NOTE}</Text>
+        </View>
+      )}
     </View>
   );
 }
@@ -70,4 +86,7 @@ const makeStyles = (colors: Colors) =>
   actionSoft: { backgroundColor: colors.primarySoft },
   actionSoftText: { color: colors.primary, fontWeight: '700', fontSize: 14 },
   pressed: { opacity: 0.7 },
+  hint: { marginTop: spacing.md, paddingHorizontal: 4 },
+  hintText: { fontSize: 14, color: colors.text, lineHeight: 20 },
+  note: { fontSize: 13, color: colors.muted, marginTop: 4, lineHeight: 18 },
 });

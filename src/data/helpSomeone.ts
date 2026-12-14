@@ -8,7 +8,7 @@
 // - Mind, Självmordslinjen 90101 – tar även emot samtal från närstående (mind.se).
 // - Karolinska institutet / NASP, "Fakta om självmord".
 // GRANSKA: klinisk kompetens (psykiatri eller suicidprevention) – särskilt formuleringarna i "Du kan säga".
-import type { Helpline } from './support';
+import { type Helpline, LINES } from './support';
 
 export type HelpStep = { emoji: string; title: string; text: string; say?: string[]; avoid?: string[]; urgent?: boolean };
 
@@ -79,11 +79,11 @@ export const SELF_CARE = [
 ];
 
 export const HELP_LINES: Helpline[] = [
-  { title: '112', text: 'Akut fara för liv', tel: '112' },
-  { title: 'Självmordslinjen', text: '90101 · telefon och chatt, även för dig som är orolig för någon', tel: '90101', url: 'https://mind.se' },
-  { title: '1177', text: 'Sjukvårdsrådgivning dygnet runt – och hjälp att hitta vård', tel: '1177', url: 'https://www.1177.se' },
-  { title: 'Hjälplinjen', text: '90 390 · för dig över 18', tel: '90390' },
-  { title: 'BRIS för vuxna', text: '0771-50 50 50 · om personen du är orolig för är ett barn', tel: '0771505050', url: 'https://www.bris.se' },
+  { ...LINES.r112, text: 'Akut fara för liv' },
+  { ...LINES.sjalvmord, text: '90101 · telefon och chatt, även för dig som är orolig för någon' },
+  { ...LINES.r1177, text: 'Sjukvårdsrådgivning – och hjälp att hitta vård' },
+  { ...LINES.hjalplinjen, text: '90 390 · för dig över 18' },
+  { ...LINES.brisVuxen, text: '0771-50 50 50 · om personen du är orolig för är ett barn', url: 'https://www.bris.se' },
 ];
 
 export const HELP_SOURCES = [

@@ -2,6 +2,7 @@ import type { ToolLink } from './articles';
 import {
   CHILD_CALL_LINES,
   HELPLINES,
+  LINES,
   RELATIVE_LINES,
   SUBSTANCE_LINES,
   SUPPORT_LIST_URL,
@@ -59,8 +60,8 @@ const L = {
   spel: line(SUBSTANCE_LINES, 'Stödlinjen för spelare och anhöriga'),
   brottsoffer: line(VIOLENCE_LINES, 'Brottsofferjouren'),
   kvinnofrid: line(VIOLENCE_LINES, 'Kvinnofridslinjen'),
-  friskfri: { title: 'Frisk och Fri', text: '020-20 80 18 · stöd vid ätstörning – chatt, mejl och telefon', tel: '020208018', url: 'https://www.friskfri.se' } as Helpline,
-  friskfriAnhorig: { title: 'Frisk och Fri för anhöriga', text: '0200-12 50 85 · för dig som är anhörig', tel: '0200125085', url: 'https://www.friskfri.se' } as Helpline,
+  friskfri: LINES.friskfri as Helpline,
+  narstaende: LINES.narstaende as Helpline,
 };
 
 const S1177 = 'https://www.1177.se';
@@ -550,13 +551,13 @@ export const TOPICS: Topic[] = [
       { myth: 'Det drabbar bara unga tjejer.', fact: 'Ätstörningar drabbar alla kön och åldrar.' },
     ],
     youth: ['Prata med skolsköterskan eller ungdomsmottagningen. Ju tidigare hjälp, desto bättre.'],
-    relatives: ['Fokusera på hur personen mår, inte på vikt och mat. Frisk och Fri har en stödlinje för anhöriga.'],
+    relatives: ['Fokusera på hur personen mår, inte på vikt och mat. Frisk och Fri har Närståendelinjen för anhöriga.'],
     tools: [{ label: 'Följ ditt mående i humördagboken', route: 'Mood Tracking' }],
     seekHelp: [
       'Kontakta vårdcentralen, 1177 eller ungdomsmottagningen. Det finns specialiserad ätstörningsvård.',
       'Vid svimning, hjärtklappning eller mycket snabb viktnedgång – sök vård direkt.',
     ],
-    lines: [L.friskfri, L.friskfriAnhorig, L.r1177, L.bris],
+    lines: [L.friskfri, L.narstaende, L.r1177, L.bris],
     sources: [
       { title: '1177: Ätstörningar', url: `${S1177}/sjukdomar--besvar/psykiska-sjukdomar-och-besvar/atstorningar/atstorningar/` },
       { title: '1177: Bulimi', url: `${S1177}/sjukdomar--besvar/psykiska-sjukdomar-och-besvar/atstorningar/bulimi/` },
@@ -701,7 +702,7 @@ export const TOPICS: Topic[] = [
     relatives: [
       'Ta kontakt själv, gärna flera gånger. Lyssna utan att ge goda råd, och hjälp till med praktiska saker.',
       'Finns kvar även efter begravningen – det är ofta då stödet behövs mest.',
-      'Har någon tagit sitt liv finns SPES (020-18 18 00) för efterlevande.',
+      'Har någon tagit sitt liv finns SPES (020-18 18 00, alla dagar kl. 19–22) för efterlevande.',
     ],
     tools: [
       { label: 'Känner du dig ensam?', route: 'Loneliness' },
@@ -786,7 +787,7 @@ export const TOPICS: Topic[] = [
     youth: ['Ungdomsmottagningen och skolkuratorn kan hjälpa. Det finns ingen gräns för hur "illa" det måste vara.'],
     relatives: ['Alkoholhjälpen och Droghjälpen tar också emot samtal från anhöriga. Ta hand om dig själv.'],
     tools: [{ label: 'Håll koll och hantera suget', route: 'Substance Abuse' }],
-    seekHelp: ['Ring Alkoholhjälpen (020-84 44 48) eller Droghjälpen (020-91 91 91) anonymt, eller kontakta vårdcentralen eller 1177.'],
+    seekHelp: ['Ring Alkoholhjälpen (020-84 44 48, helgfria vardagar) eller Droghjälpen (020-91 91 91, helgfria måndagar och torsdagar) anonymt, eller kontakta vårdcentralen eller 1177.'],
     lines: [L.alkohol, L.drog, L.spel, L.r1177],
     sources: [
       { title: '1177: Alkohol', url: `${S1177}/liv--halsa/tobak-och-alkohol/alkohol/` },

@@ -21,7 +21,7 @@
 // Fliken Nätet hålls på mönsternivå, utan exempelrepliker (REDO_PLAN #12).
 // GRANSKA: barnpsykolog eller kurator (BRIS, Rädda Barnen eller elevhälsan) – åldersråden och fliken Nätet.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Helpline } from './support';
+import { type Helpline, LINES } from './support';
 
 // ---------- Fliken Nätet (för barnet) ----------
 
@@ -180,11 +180,11 @@ export const WORRY_FOR_CHILD = [
 ];
 
 export const PARENT_LINES: Helpline[] = [
-  { title: '112', text: 'Om ett barn är i akut fara', tel: '112' },
-  { title: 'Föräldralinjen (Mind)', text: '020-85 20 00 · för föräldrar och andra vuxna som är oroliga för ett barn. Anonymt', tel: '020852000', url: 'https://mind.se' },
-  { title: 'BRIS vuxentelefon om barn', text: '0771-50 50 50 · för dig som är vuxen och orolig för ett barn', tel: '0771505050', url: 'https://www.bris.se' },
-  { title: '1177', text: 'Råd om barns hälsa, och var ni kan få vård', tel: '1177', url: 'https://www.1177.se' },
-  { title: 'Polisen', text: '114 14 · anmäl brott mot barn, även på nätet', tel: '11414', url: 'https://polisen.se' },
+  { ...LINES.r112, text: 'Om ett barn är i akut fara' },
+  { ...LINES.foraldra, text: '020-85 20 00 · för föräldrar och andra vuxna som är oroliga för ett barn. Anonymt', url: 'https://mind.se' },
+  { ...LINES.brisVuxen, title: 'BRIS vuxentelefon om barn', text: '0771-50 50 50 · för dig som är vuxen och orolig för ett barn', url: 'https://www.bris.se' },
+  { ...LINES.r1177, text: 'Råd om barns hälsa, och var ni kan få vård' },
+  { ...LINES.polisen, text: '114 14 · anmäl brott mot barn, även på nätet', url: 'https://polisen.se' },
 ];
 
 export const PARENT_SOURCES = [

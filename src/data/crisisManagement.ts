@@ -8,7 +8,7 @@
 // - Arbetsmiljöverket, "Första hjälpen och krisstöd" (AFS 2023:2) och anmälan enligt AML 3 kap. 3 a §.
 // - Svenska kyrkan (jourhavande präst) och Brottsofferjouren.
 // Låt någon med kunskap om krisstöd och arbetsrätt granska texterna före publicering.
-import type { Helpline } from './support';
+import { type Helpline, LINES } from './support';
 
 export type RoleId = 'fellow' | 'colleague' | 'manager';
 export type PhaseId = 'now' | 'days' | 'weeks' | 'later';
@@ -283,17 +283,17 @@ export const MYTHS = [
 // ---- Vidare hjälp -----------------------------------------------------------------
 
 export const CRISIS_LINES: Helpline[] = [
-  { title: '112', text: 'Akut fara, skada eller tankar på att inte vilja leva', tel: '112' },
-  { title: '1177', text: 'Sjukvårdsrådgivning dygnet runt – var du kan få hjälp', tel: '1177', url: 'https://www.1177.se/liv--halsa/psykisk-halsa/att-hamna-i-kris/' },
-  { title: 'Hjälplinjen', text: '90 390 · för dig som mår dåligt eller är i kris. Du kan vara anonym', tel: '90390' },
-  { title: 'Självmordslinjen', text: '90101 · telefon och chatt vid självmordstankar', tel: '90101', url: 'https://mind.se' },
-  { title: 'Jourhavande präst', text: 'Ring 112 och fråga efter jourhavande präst · varje kväll och natt kl. 21–06. Du behöver inte vara troende', tel: '112', url: 'https://www.svenskakyrkan.se/jourhavande-prast' },
-  { title: 'Jourhavande medmänniska', text: '08-702 16 80 · samtal varje natt kl. 21–06, chatt vissa kvällar', tel: '087021680', url: 'https://jourhavande-medmanniska.se' },
-  { title: 'Brottsofferjouren', text: '116 006 · gratis och anonymt stöd till brottsoffer, vittnen och anhöriga', tel: '116006', url: 'https://www.brottsofferjouren.se' },
-  { title: 'SPES', text: '020-18 18 00 · för dig som har förlorat någon genom självmord', tel: '020181800' },
-  { title: 'BRIS', text: '116 111 · för barn och unga under 18', tel: '116111', url: 'https://www.bris.se' },
-  { title: 'BRIS för vuxna', text: '0771-50 50 50 · om du är orolig för ett barn', tel: '0771505050' },
-  { title: '113 13', text: 'Information om allvarliga händelser i Sverige', tel: '11313' },
+  { ...LINES.r112, text: 'Akut fara, skada eller tankar på att inte vilja leva' },
+  { ...LINES.r1177, text: 'Sjukvårdsrådgivning – var du kan få hjälp', url: 'https://www.1177.se/liv--halsa/psykisk-halsa/att-hamna-i-kris/' },
+  { ...LINES.hjalplinjen, text: '90 390 · för dig som mår dåligt eller är i kris. Du kan vara anonym' },
+  { ...LINES.sjalvmord, text: '90101 · telefon och chatt vid självmordstankar' },
+  LINES.prast,
+  LINES.medmanniska,
+  { ...LINES.brottsoffer, text: '116 006 · gratis och anonymt stöd till brottsoffer, vittnen och anhöriga' },
+  LINES.spes,
+  { ...LINES.bris, text: '116 111 · för barn och unga under 18' },
+  LINES.brisVuxen,
+  LINES.info11313,
 ];
 
 export const WORK_LINES: Helpline[] = [

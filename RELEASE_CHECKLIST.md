@@ -14,6 +14,8 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 - Play Console: Play App Signing, hälsodeklarationen, datasäkerheten, motiveringen av behörigheter, länk till policyn, åldersgräns och målgrupp, butikstext, skärmbilder och ikon (7. Google Play)
 - Prova app-release.aab i intern testning (7. Google Play)
 - Varumärket hos PRV och EUIPO (8. Varumärke och iOS)
+- Kontrollera i webbläsaren öppettiderna för Minds tre linjer (Självmordslinjen 90101, Äldrelinjen 020-22 22 33, Föräldralinjen 020-85 20 00) och Giftinformationscentralen 010-456 67 00, och att länken till Jourhavande präst fungerar (6. KONTROLLERA och GRANSKA)
+- Stäm av alla öppettider i stödlinjerna mot linjernas webbplatser strax före release (6. KONTROLLERA och GRANSKA)
 
 **Granskare utanför**
 - Jurist eller dataskyddsombud: integritetspolicyn och `DATASKYDD.md` (3. Integritetspolicy och dataskydd, CLAUDE.md Nästa steg 42)
@@ -116,6 +118,8 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 - [ ] Alla rader ovan är klara.
 - [ ] Kör `grep -rn "KONTROLLERA\|GRANSKA" src` och kontrollera att inget är kvar (eller att det som är kvar är medvetet och daterat).
 - [x] Kontrollera alla stödlinjenummer mot 1177 (`src/data/support.ts`, `domesticViolence.ts`, `PARENT_LINES`) – de ändras (Nästa steg 4, 26, 48). Klart 2026-12-13. Tre nummer återstår att kontrollera i webbläsare (se översikten).
+- [ ] Kontrollera i webbläsaren öppettiderna för Minds tre linjer och Giftinformationscentralen (`// KONTROLLERA` i `src/data/support.ts` och `__tests__/Helplines.test.tsx`) – mind.se och giftinformation.se blockerar automatisk läsning. Lägg in `hours` och ta bort undantaget i testet. Kontrollera också att länken till Jourhavande präst (`svenskakyrkan.se/jourhavande-prast`) fungerar – sidan som lästes 2026-12-14 låg på `/jourhavandeprast`.
+- [ ] Stäm av alla öppettider i stödlinjerna mot linjernas webbplatser strax före release (de ändras ofta och hämtades via sammanfattning 2026-12-14).
 - [ ] Låt någon med klinisk kunskap granska texterna om psykisk ohälsa, och någon med medicinsk kunskap HLR och första hjälpen (Nästa steg 3).
 
 ## 7. Google Play

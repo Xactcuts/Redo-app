@@ -7,13 +7,14 @@
 // - Kvinnofridslinjen (kvinnofridslinjen.se): 116 016 dygnet runt, anonymt, ingen åldersgräns, även närstående.
 //   Det går inte att sms:a. Sidan har "Lämna sidan" och råd om att dölja besöket.
 // - Nationellt centrum för kvinnofrid (pressmeddelande januari 2026): Stödlinjen för män 020-80 80 80 och
-//   Stödlinjen för transpersoner 020-55 00 00, alla NCK:s stödlinjer öppna dygnet runt.
+//   Stödlinjen för transpersoner 020-55 00 00, alla NCK:s stödlinjer öppna dygnet runt (telefonen bekräftad
+//   på linjernas egna sidor 2026-12-14). Öppettiderna för alla linjer står i `LINES` i support.ts.
 // - Brottsofferjouren (brottsofferjouren.se): 116 006, vardagar 9–19, helger 9–12 och 13–16.
 // - Välj att sluta 020-555 666 (Socialstyrelsen, 1177). BRIS 116 111.
 // Säkerhetsplanens rubriker bygger på hur stödlinjer och kvinnojourer brukar beskriva en säkerhetsplan – skrivna med egna ord.
 // GRANSKA: sakkunnig, både klinisk och juridisk (till exempel Kvinnofridslinjen/NCK eller en kvinnojour), innan publicering.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Helpline } from './support';
+import { type Helpline, LINES } from './support';
 
 export const DV_PREFIX = 'dvPlan:';
 export const dvKey = (uid?: string | null) => `${DV_PREFIX}${uid ?? 'guest'}`;
@@ -92,14 +93,14 @@ export const DV_HELP = [
 ];
 
 export const DV_LINES: Helpline[] = [
-  { title: '112', text: 'Om du eller någon annan är i fara just nu', tel: '112' },
-  { title: 'Kvinnofridslinjen', text: '116 016 · dygnet runt, anonymt. Alla åldrar, även närstående. Går inte att sms:a', tel: '116016', url: 'https://kvinnofridslinjen.se' },
-  { title: 'Stödlinjen för män', text: '020-80 80 80 · för män utsatta för våld i nära relation eller sexuellt våld', tel: '020808080' },
-  { title: 'Stödlinjen för transpersoner', text: '020-55 00 00 · för transpersoner utsatta för våld', tel: '020550000' },
-  { title: 'Brottsofferjouren', text: '116 006 · stöd efter brott, även för anhöriga och vittnen', tel: '116006', url: 'https://www.brottsofferjouren.se' },
-  { title: 'BRIS', text: '116 111 · för dig under 18 år', tel: '116111', url: 'https://www.bris.se' },
-  { title: 'Polisen', text: '114 14 · anmäla när det inte är akut', tel: '11414' },
-  { title: 'Välj att sluta', text: '020-555 666 · för dig som vill sluta med kontrollerande eller våldsamt beteende', tel: '020555666' },
+  { ...LINES.r112, text: 'Om du eller någon annan är i fara just nu' },
+  { ...LINES.kvinnofrid, text: '116 016 · anonymt. Alla åldrar, även närstående. Går inte att sms:a' },
+  { ...LINES.stodMan, text: '020-80 80 80 · för män utsatta för våld i nära relation eller sexuellt våld' },
+  LINES.stodTrans,
+  LINES.brottsoffer,
+  LINES.bris,
+  { ...LINES.polisen, text: '114 14 · anmäla när det inte är akut' },
+  LINES.valjAttSluta,
 ];
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '');

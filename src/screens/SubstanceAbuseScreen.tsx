@@ -359,7 +359,7 @@ function Tracking() {
                 overWeekly
                   ? `Den här veckan blev det ${week.alcoholTotal} standardglas.`
                   : `Någon dag blev det ${week.maxDay} standardglas.`
-              } Socialstyrelsen räknar ${WEEKLY_RISK_LIMIT} standardglas i veckan, eller ${OCCASION_RISK_LIMIT} vid samma tillfälle, som en nivå där risken för hälsan ökar. Vill du prata med någon om det? Alkoholhjälpen (020-84 44 48) är anonym.`}
+              } Socialstyrelsen räknar ${WEEKLY_RISK_LIMIT} standardglas i veckan, eller ${OCCASION_RISK_LIMIT} vid samma tillfälle, som en nivå där risken för hälsan ökar. Vill du prata med någon om det? Alkoholhjälpen (020-84 44 48, helgfria vardagar) är anonym.`}
             </Text>
           </View>
         )}
