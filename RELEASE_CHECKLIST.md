@@ -25,7 +25,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 **Claude Code**
 - Fyll i `firebaseConfig.js` lokalt när projektet finns (5. Firebase)
 - Ta reda på villkor och serverplats för Overpass, OpenFreeMap och Mapzen/AWS, och hur länge Google sparar säkerhetskopior. Fyll i policyn, kontrollera att inga hakparenteser är kvar och höj `PRIVACY_VERSION` (3. Integritetspolicy och dataskydd)
-- ~~Kontrollera alla stödlinjenummer mot 1177~~ Klart 2026-12-13: alla nummer stämmer, Jourhavande medmänniska och BRIS öppettider rättade. Ägaren kontrollerar i webbläsare: Säkerhetspolisen 010-568 70 00, Giftinformation 010-456 67 00 och 113 13 (sajterna stoppar automatisk hämtning).
+- ~~Kontrollera alla stödlinjenummer mot 1177~~ Klart 2026-12-13: alla nummer stämmer, Jourhavande medmänniska och BRIS öppettider rättade. Ägaren kontrollerar i webbläsare: Säkerhetspolisen 010-568 70 00, Giftinformation 010-456 67 00 och 113 13 (gick inte att kontrollera automatiskt).
 - Kontrollera med grep att inget KONTROLLERA eller GRANSKA är kvar, eller att det som är kvar är daterat (6. KONTROLLERA och GRANSKA)
 - Utkast till texterna i Play Console (datasäkerhet, behörigheter, butikstext) för ägaren att gå igenom (7. Google Play)
 
@@ -115,7 +115,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 
 - [ ] Alla rader ovan är klara.
 - [ ] Kör `grep -rn "KONTROLLERA\|GRANSKA" src` och kontrollera att inget är kvar (eller att det som är kvar är medvetet och daterat).
-- [ ] Kontrollera alla stödlinjenummer mot 1177 (`src/data/support.ts`, `domesticViolence.ts`, `PARENT_LINES`) – de ändras (Nästa steg 4, 26, 48).
+- [x] Kontrollera alla stödlinjenummer mot 1177 (`src/data/support.ts`, `domesticViolence.ts`, `PARENT_LINES`) – de ändras (Nästa steg 4, 26, 48). Klart 2026-12-13. Tre nummer återstår att kontrollera i webbläsare (se översikten).
 - [ ] Låt någon med klinisk kunskap granska texterna om psykisk ohälsa, och någon med medicinsk kunskap HLR och första hjälpen (Nästa steg 3).
 
 ## 7. Google Play
