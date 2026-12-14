@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { StackScreenProps } from '@react-navigation/stack';
 import { callHelpline } from '../components/HelplineList';
@@ -22,10 +22,16 @@ const TABS: [Tab, string][] = [
 
 export default function FirstAidScreen({ navigation, route }: Props) {
   const styles = useStyles(makeStyles);
-  const [tab, setTab] = useState<Tab>(route.params?.tab ?? 'guides');
+  // `guide` (t.ex. från sökningen) öppnar en viss guide i rätt flik.
+  const guide = route.params?.guide;
+  const guideIndex = guide ? GUIDES.findIndex((g) => g.title === guide) : -1;
+  const bodyIndex = guide ? BODY_GUIDES.findIndex((g) => g.title === guide) : -1;
+  const [tab, setTab] = useState<Tab>(route.params?.tab ?? (bodyIndex >= 0 ? 'body' : 'guides'));
+  const scroll = useRef<ScrollViewInstance>(null);
+  const scrollTo = (y: number) => scroll.current?.scrollTo({ y: Math.max(0, y - spacing.md), animated: false });
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.scroll}>
+    <ScrollView ref={scroll} style={styles.screen} contentContainerStyle={styles.scroll}>
       <Pressable
         onPress={() => callHelpline({ title: '112', text: '', tel: '112' })}
         style={({ pressed }) => [styles.urgent, pressed && styles.pressed]}
@@ -51,12 +57,23 @@ export default function FirstAidScreen({ navigation, route }: Props) {
       </View>
 
       {tab === 'guides' && (
-        <Guides guides={GUIDES} onCpr={() => navigation.navigate('CPR')} onHelpSomeone={() => navigation.navigate('Help Someone')} />
+        <Guides
+          guides={GUIDES}
+          onCpr={() => navigation.navigate('CPR')}
+          onHelpSomeone={() => navigation.navigate('Help Someone')}
+          initialOpen={guideIndex >= 0 ? guideIndex : 0}
+          onFocusLayout={guideIndex >= 0 ? scrollTo : undefined}
+        />
       )}
       {tab === 'body' && (
         <>
           <Text style={styles.intro}>Akuta sjukdomsfall och skador. Vid fara för liv: ring 112 först – larmoperatören hjälper dig.</Text>
-          <Guides guides={BODY_GUIDES} onCpr={() => navigation.navigate('CPR')} initialOpen={null} />
+          <Guides
+            guides={BODY_GUIDES}
+            onCpr={() => navigation.navigate('CPR')}
+            initialOpen={bodyIndex >= 0 ? bodyIndex : null}
+            onFocusLayout={bodyIndex >= 0 ? scrollTo : undefined}
+          />
         </>
       )}
       {tab === 'videos' && <Videos />}
@@ -84,20 +101,36 @@ function Guides({
   onCpr,
   onHelpSomeone,
   initialOpen = 0,
+  onFocusLayout,
 }: {
   guides: Guide[];
   onCpr: () => void;
   onHelpSomeone?: () => void;
   initialOpen?: number | null;
+  /** Anropas en gång med var den först öppnade guiden ligger, så att skärmen kan rulla dit. */
+  onFocusLayout?: (y: number) => void;
 }) {
   const styles = useStyles(makeStyles);
   const [open, setOpen] = useState<number | null>(initialOpen);
+  const scrolled = useRef(false);
   return (
     <>
       {guides.map((g, i) => {
         const isOpen = open === i;
         return (
-          <View key={g.title} style={[styles.card, g.urgent && styles.cardUrgent]}>
+          <View
+            key={g.title}
+            style={[styles.card, g.urgent && styles.cardUrgent]}
+            onLayout={
+              onFocusLayout && i === initialOpen
+                ? (ev) => {
+                    if (scrolled.current) return;
+                    scrolled.current = true;
+                    onFocusLayout(ev.nativeEvent.layout.y);
+                  }
+                : undefined
+            }
+          >
             <Pressable onPress={() => setOpen(isOpen ? null : i)} style={styles.head} accessibilityRole="button" accessibilityState={{ expanded: isOpen }}>
               <Text style={styles.emoji}>{g.emoji}</Text>
               <Text style={[styles.cardTitle, styles.flex]}>{g.title}</Text>

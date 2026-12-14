@@ -22,7 +22,8 @@ export type RootStackParamList = {
   'Emotion Exercises': undefined;
   'Educational Resources': { articleId?: string } | undefined;
   'Mental Health': { topic?: string } | undefined;
-  'First Aid': { tab?: 'guides' | 'body' | 'videos' | 'exercises' | 'checklists' } | undefined;
+  /** `guide` är guidens titel i GUIDES eller BODY_GUIDES – den guiden öppnas och visas (t.ex. från sökningen). */
+  'First Aid': { tab?: 'guides' | 'body' | 'videos' | 'exercises' | 'checklists'; guide?: string } | undefined;
   'Help Someone': { tab?: 'suicide' | 'pfa' } | undefined;
   'ICE Card': undefined;
   'Family Plan': undefined;

@@ -97,8 +97,8 @@ test('knappen finns i Inställningar och längst ner på startsidan', () => {
   const settings = fs.readFileSync('src/screens/SettingsScreen.tsx', 'utf8');
   const home = fs.readFileSync('src/screens/HomeScreen.tsx', 'utf8');
   expect(settings).toContain('<FeedbackButton />');
-  // Startsidan: sist i listan, direkt före slutet av ScrollView.
-  expect(home).toMatch(/<FeedbackButton \/>\s*<\/ScrollView>/);
+  // Startsidan: sist i listan, direkt före slutet av ScrollView (eller av innehållet som döljs medan man söker).
+  expect(home).toMatch(/<FeedbackButton \/>\s*(<\/>\s*\)\}\s*)?<\/ScrollView>/);
   // Inställningar visar samma version som mejlet.
   expect(settings).toContain('APP_VERSION_LABEL');
   expect(settings).not.toContain('Version 0.1');

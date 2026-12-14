@@ -21,6 +21,8 @@ class MainApplication : Application(), ReactApplication {
           // Säsongspåminnelser: lokala notiser som schemaläggs på telefonen.
           add(app.getredo.reminders.ReminderPackage())
           add(app.getredo.reportshare.ReportSharePackage())
+          // Sökrutan: stänger av tangentbordets inlärning (IME_FLAG_NO_PERSONALIZED_LEARNING).
+          add(app.getredo.keyboard.IncognitoKeyboardPackage())
         },
     )
   }

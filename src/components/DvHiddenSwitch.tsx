@@ -27,7 +27,9 @@ export default function DvHiddenSwitch() {
     <View style={[styles.card, styles.row]}>
       <View style={styles.flex}>
         <Text style={styles.label}>Dölj Våld i nära relationer från startsidan</Text>
-        <Text style={styles.hint}>Verktyget finns ändå kvar under Krisstöd och säkerhetsplan.</Text>
+        <Text style={styles.hint}>
+          Verktyget finns ändå kvar under Krisstöd och säkerhetsplan. I sökningen visas det bara om du skriver till exempel våld eller misshandel.
+        </Text>
       </View>
       <Switch value={hidden} onValueChange={change} accessibilityLabel="Dölj Våld i nära relationer från startsidan" trackColor={{ true: colors.primary, false: colors.border }} />
     </View>

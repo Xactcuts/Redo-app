@@ -268,7 +268,7 @@ Knapp "Skriv ut" som skapar en PDF (t.ex. `react-native-html-to-pdf`) med familj
 ### Modul 40 – Våld i nära relationer
 Måste byggas med extra omsorg:
 - **Snabbstängning**: en tydlig knapp "Lämna snabbt" som direkt byter till startsidan och rensar skärmen från historiken.
-- **Diskret läge**: verktyget kan döljas från startsidan och nås via sök.
+- **Diskret läge**: verktyget kan döljas från startsidan och nås via sök. **Sökningen är byggd 2026-12-14** (sökrutan överst på startsidan). När verktyget är dolt visas det och Kvinnofridslinjen i sökningen bara när frågan innehåller ett specifikt ord (våld, misshandel, slår mig, hotar mig, hotad, våldtäkt, övergrepp, kvinnofrid, våld i nära relation) – aldrig som en bredare träff. Krisblocket med 112 och Hjälplinjen visas som vanligt. Sökrutan stänger alltid av tangentbordets inlärning (`IME_FLAG_NO_PERSONALIZED_LEARNING`, egen Android-modul `IncognitoKeyboardModule.kt`), så att sökorden inte hamnar i tangentbordets förslag. På iPhone finns ingen motsvarande flagga – där stänger `autoCorrect={false}` och `spellCheck={false}` av förslagen. Sökningar sparas aldrig.
 - Innehåll: varningstecken, säkerhetsplan (sparas lokalt, kan raderas med ett tryck), stödlinjer (Kvinnofridslinjen, Polisen 112/114 14, Brottsofferjouren), stöd för barn som ser våld.
 - Alltid gratis och utan inloggning (lägg i `ALWAYS_FREE`). `// GRANSKA: av sakkunnig innan publicering.`
 
