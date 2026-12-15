@@ -138,17 +138,21 @@ test('LockedLinkHint visar Premium-märkning och förklaring för gratis, och in
   await ReactTestRenderer.act(() => r.unmount());
 });
 
-test('artiklarna som länkas från Psykisk ohälsa är gratis, övriga kräver Premium – även i sökningen', () => {
+test('artiklarna från Psykisk ohälsa, terapi, söka hjälp och stötta någon är gratis – bara självkänsla kräver Premium, även i sökningen', () => {
   const linked = TOPICS.flatMap((t) => (t.articleId ? [t.articleId] : []));
   expect(linked.length).toBeGreaterThan(0);
-  for (const id of linked) expect(isFreeArticle(id)).toBe(true);
-  const locked = ARTICLES.filter((a) => !linked.includes(a.id));
-  expect(locked.length).toBeGreaterThan(0);
+  const free = [...linked, 'therapy', 'whenhelp', 'support'];
+  for (const id of free) {
+    expect(ARTICLES.some((a) => a.id === id)).toBe(true);
+    expect(isFreeArticle(id)).toBe(true);
+  }
+  const locked = ARTICLES.filter((a) => !free.includes(a.id));
+  expect(locked.map((a) => a.id)).toEqual(['selfesteem']);
   for (const a of locked) expect(isFreeArticle(a.id)).toBe(false);
 
   const index = buildIndex();
   const entry = (id: string) => index.find((e) => e.id === `article:${id}`)!;
-  for (const id of linked) expect(lockedTier(entry(id), 'free')).toBeNull();
+  for (const id of free) expect(lockedTier(entry(id), 'free')).toBeNull();
   for (const a of locked) {
     expect(lockedTier(entry(a.id), 'free')).toBe('premium');
     expect(lockedTier(entry(a.id), 'premium')).toBeNull();

@@ -19,8 +19,8 @@
 // Känsloövningar (barn och unga) ligger i ALWAYS_FREE. Familjens krisplan, Hantera stress, Hitta din roll,
 // Totalförsvarsplikt, Källkritik, Allemansrätten och Bedrägerier kräver Premium. Länkar dit från gratisskärmar
 // visar LockedLinkHint (src/components/RequireTier.tsx), och skärmen visar UpgradePrompt – aldrig en död länk.
-// Lär dig mer är gratis att öppna: artiklarna som länkas från Psykisk ohälsa är gratis, övriga artiklar och
-// videorna kräver Premium (FEATURE_TIER.articles, src/data/freeArticles.ts).
+// Lär dig mer är gratis att öppna: artiklarna som länkas från Psykisk ohälsa samt terapi, söka hjälp och stötta
+// någon är gratis. Självkänsla och videorna kräver Premium (FEATURE_TIER.articles, src/data/freeArticles.ts).
 import type { RootStackParamList } from '../navigation/types';
 
 export type Tier = 'free' | 'premium' | 'enterprise';
@@ -166,8 +166,8 @@ export const FEATURE_TIER = {
   winterCarEv: 'premium',
   parentPrep: 'premium',
   iceSafety: 'premium',
-  // Lär dig mer: artiklarna som länkas från Psykisk ohälsa är gratis (src/data/freeArticles.ts), övriga artiklar
-  // och videorna kräver Premium (beslut 2026-12-15).
+  // Lär dig mer: gratisartiklarna står i src/data/freeArticles.ts. Övriga artiklar (självkänsla) och videorna
+  // kräver Premium (beslut 2026-12-15).
   articles: 'premium',
 } as const satisfies Record<string, Tier>;
 
