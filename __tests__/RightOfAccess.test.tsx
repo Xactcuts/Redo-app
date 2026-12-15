@@ -15,8 +15,8 @@ jest.useFakeTimers();
 const texts = (r: ReactTestRenderer.ReactTestRenderer) =>
   r.root.findAll((n) => typeof n.type === 'string' && typeof n.props.children === 'string').map((n) => n.props.children as string);
 
-test('gratis, i Friluftsliv tillsammans med Isvett, och alla länkar går till https', () => {
-  expect(MODULE_TIER['Right Of Access']).toBe('free');
+test('Premium (beslut 2026-12-15), i Friluftsliv tillsammans med Isvett, och alla länkar går till https', () => {
+  expect(MODULE_TIER['Right Of Access']).toBe('premium');
   const outdoor = TOOL_GROUPS.find((g) => g.title === 'Friluftsliv')!;
   expect(outdoor.tools.map((t) => t.route)).toEqual(expect.arrayContaining(['Ice Safety', 'Right Of Access']));
   for (const l of ACCESS_LINKS) expect(l.url.startsWith('https://')).toBe(true);

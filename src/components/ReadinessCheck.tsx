@@ -12,6 +12,7 @@ import {
   type ReadinessAnswers,
   type ReadinessQuestion,
 } from '../data/readiness';
+import { LockedLinkHint } from './RequireTier';
 import { type Colors, fonts, radius, spacing } from '../theme';
 import { useStyles } from '../ThemeContext';
 
@@ -68,6 +69,7 @@ export default function ReadinessCheck({ onOpen }: { onOpen: (target: ReadinessQ
       {score === TOTAL && (
         <Pressable onPress={() => onOpen({ route: 'Volunteering' })} style={({ pressed }) => [styles.fix, pressed && styles.pressed]} accessibilityRole="button">
           <Text style={styles.fixText}>Du är redo – hitta din roll →</Text>
+          <LockedLinkHint route="Volunteering" />
         </Pressable>
       )}
 
@@ -103,6 +105,7 @@ export default function ReadinessCheck({ onOpen }: { onOpen: (target: ReadinessQ
               {a === 'no' && (
                 <Pressable onPress={() => onOpen(q.target)} style={({ pressed }) => [styles.fix, pressed && styles.pressed]} accessibilityRole="button">
                   <Text style={styles.fixText}>{`${q.fix} ›`}</Text>
+                  <LockedLinkHint route={q.target.route} />
                 </Pressable>
               )}
             </View>

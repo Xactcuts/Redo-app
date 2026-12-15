@@ -28,8 +28,8 @@ beforeEach(async () => {
   jest.clearAllMocks();
 });
 
-test('gratis och eget prefix', () => {
-  expect(MODULE_TIER['Family Plan']).toBe('free');
+test('Premium (beslut 2026-12-15) och eget prefix', () => {
+  expect(MODULE_TIER['Family Plan']).toBe('premium');
   expect(LOCAL_PREFIXES).toContain('familyPlan:');
 });
 

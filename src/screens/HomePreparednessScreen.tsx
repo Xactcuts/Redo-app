@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
+import { LockedLinkHint } from '../components/RequireTier';
 import { callHelpline } from '../components/HelplineList';
 import PrepChecklist from '../components/PrepChecklist';
 import {
@@ -144,6 +145,7 @@ export default function HomePreparednessScreen({ route, navigation }: Props) {
         <View style={styles.flex}>
           <Text style={styles.itemTitle}>👨‍👩‍👧 Familjens krisplan</Text>
           <Text style={styles.meta}>Mötesplats, telefonnummer och vem som hämtar barnen</Text>
+          <LockedLinkHint route="Family Plan" />
         </View>
         <Text style={styles.chevron}>›</Text>
       </Pressable>

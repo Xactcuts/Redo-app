@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
 import HelplineList, { callHelpline } from '../components/HelplineList';
+import { LockedLinkHint } from '../components/RequireTier';
 import { ARTICLES, type ToolLink } from '../data/articles';
 import { CARE_PATH, GENERAL_SOURCES, TOPICS, type Topic } from '../data/conditions';
 import type { RootStackParamList } from '../navigation/types';
@@ -165,7 +166,10 @@ function TopicView({ topic, onTool, onArticle, onBack }: { topic: Topic; onTool:
       <Section title="Det här kan du göra nu">
         {topic.tools.map((t) => (
           <Pressable key={t.label} onPress={() => onTool(t)} style={({ pressed }) => [styles.tool, pressed && styles.pressed]} accessibilityRole="button">
-            <Text style={[styles.toolText, styles.flex]}>{t.label}</Text>
+            <View style={styles.flex}>
+              <Text style={styles.toolText}>{t.label}</Text>
+              <LockedLinkHint route={t.route} />
+            </View>
             <Text style={styles.chevron}>›</Text>
           </Pressable>
         ))}

@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
 import type { StackScreenProps } from '@react-navigation/stack';
+import { LockedLinkHint } from '../components/RequireTier';
 import {
   CHANNELS,
   DOC_TIPS,
@@ -97,6 +98,7 @@ export default function WhistleblowerScreen({ navigation }: Props) {
           ))}
           <Pressable onPress={() => navigation.navigate('Stress Management')} style={styles.linkRow} accessibilityRole="button">
             <Text style={styles.linkText}>Hantera stress ›</Text>
+            <LockedLinkHint route="Stress Management" />
           </Pressable>
         </View>
         <Text style={styles.footer}>Allmän information – inte juridisk rådgivning.</Text>

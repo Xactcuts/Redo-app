@@ -15,8 +15,8 @@ jest.useFakeTimers();
 const texts = (r: ReactTestRenderer.ReactTestRenderer) =>
   r.root.findAll((n) => typeof n.type === 'string' && typeof n.props.children === 'string').map((n) => n.props.children as string);
 
-test('gratis, i Hem och beredskap, och länkarna går till https', () => {
-  expect(MODULE_TIER.Scams).toBe('free');
+test('Premium (beslut 2026-12-15), i Hem och beredskap, och länkarna går till https', () => {
+  expect(MODULE_TIER.Scams).toBe('premium');
   expect(TOOL_GROUPS.find((g) => g.title === 'Hem och beredskap')!.tools.map((t) => t.route)).toContain('Scams');
   for (const l of SCAM_LINKS) expect(l.url.startsWith('https://')).toBe(true);
   expect(SCAM_TYPES.map((s) => s.id)).toEqual(['phone', 'sms', 'bankid', 'romance']);

@@ -74,6 +74,29 @@ export function TierBadge({ tier, locked = true }: { tier: Tier; locked?: boolea
   );
 }
 
+/** Nivån som krävs för skärmen, eller null om användaren redan har tillgång. */
+export function useLockedTier(route: Route): Tier | null {
+  const { hasAccess } = useEntitlement();
+  return hasAccess(route) ? null : requiredTier(route);
+}
+
+/**
+ * Märkning vid en länk till en låst skärm, så att länken aldrig känns död: "🔒 Premium" och en förklaring.
+ * Länken öppnar fortfarande skärmen, som då visar UpgradePrompt. Visas inte när användaren har nivån.
+ */
+export function LockedLinkHint({ route }: { route: Route }) {
+  const styles = useStyles(makeStyles);
+  const tier = useLockedTier(route);
+  if (!tier) return null;
+  const label = TIER_LABEL[tier];
+  return (
+    <View style={styles.hint}>
+      <TierBadge tier={tier} />
+      <Text style={styles.hintText}>{`Ingår i ${label}. Tryck för att se vad ${label} ger.`}</Text>
+    </View>
+  );
+}
+
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // Gult (accent) bara som yta med mörk text (onAccent), enligt färgreglerna i CLAUDE.md.
@@ -93,4 +116,6 @@ const makeStyles = (colors: Colors) =>
   pressed: { opacity: 0.7 },
   badge: { backgroundColor: colors.accent, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, alignSelf: 'flex-start', marginTop: 4 },
   badgeText: { color: colors.onAccent, fontSize: 11, fontWeight: '800' },
+  hint: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 4 },
+  hintText: { flexShrink: 1, fontSize: 12, color: colors.muted, marginTop: 4 },
 });

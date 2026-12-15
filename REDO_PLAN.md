@@ -40,21 +40,24 @@ Rangordning: `free < premium < enterprise`. En högre nivå innehåller allt som
 > **Beslut 2026-12-11: nivån Plus är borttagen.** Allt som krävde Plus kräver nu Premium, och Visselblåsning är gratis. Där det står "Plus" längre ner i planen (indelningen och modultabellerna) gäller Premium.
 >
 > **Beslut 2026-12-13:** den gällande fördelningen står i avsnittet *Fördelning mellan nivåerna* nedan. Modultabellen i fas 3 är uppdaterad, och indelningen i fas 1 är historisk.
+>
+> **Beslut 2026-12-15 (gren `tier-split`):** uppdelningen Gratis/Premium är skärpt. Gratisversionen har hemberedskap, vinterkit för bilen, första hjälpen, stöd för barn och unga, stöd för psykisk hälsa och visselblåsning, plus allt i `ALWAYS_FREE`. Sju skärmar som var gratis kräver nu Premium (se tabellen nedan). Känsloövningar ligger i `ALWAYS_FREE`. I Lär dig mer är artiklarna som länkas från Psykisk ohälsa gratis, och övriga artiklar och videorna kräver Premium. #41 Hemmets nödkarta blir gratis, och nivån för #46 Grannsamverkan och #47 Cybersäkerhet hemma beslutas när modulen byggs.
 
 ---
 
-## Fördelning mellan nivåerna (beslut 2026-12-13)
+## Fördelning mellan nivåerna (beslut 2026-12-13, uppdelningen ändrad 2026-12-15)
 
-Gäller före tabellerna längre ner i planen. Källan för de byggda skärmarna är `src/access/tiers.ts`. Den ska stämma med det här avsnittet.
+Gäller före tabellerna längre ner i planen. Källan för de byggda skärmarna är `src/access/tiers.ts`. Den ska stämma med det här avsnittet. Testet `__tests__/TierSplit.test.tsx` kontrollerar uppdelningen.
 
 ### Byggda skärmar
 
 | Nivå | Skärmar |
 |---|---|
-| **Gratis, får aldrig låsas** (`ALWAYS_FREE`) | Crisis Resources, Vulnerability, Self-Harm, Mental Health, Child Support, Parent Support, Help Someone, Domestic Violence, First Aid, CPR (även röstguide och hjärtstartare), ICE Card, Home Preparedness, Winter Car, Substance Abuse, Sea Rescue, Walk Safe, Natural Hazards, Road Safety, Situation, Safe Message, Home Fire, Warning Signals, Lost, Water Crisis, Water Site, Whistleblower, Report Deviation |
-| **Gratis** | Login, Home, Settings, Privacy Policy, Upgrade, Emotion Exercises, Educational Resources, Stress Management, Family Plan, Volunteering, Total Defence, Source Criticism, Right Of Access, Scams |
-| **Gratis att öppna, delar kräver Premium** (`FEATURE_TIER`) | Self-Help Exercises (andning och jordning gratis, meditation och muskelavslappning Premium), Mountain Safety (Larma gratis, Före turen och Råd i fjällen Premium), Ice Safety (Om du går igenom och Hjälpa någon gratis, Isen och Utrustning Premium), Winter Car (fliken Elbil Premium), Parent Support (Förbered samtalet Premium), Crisis Management (kollega och medmänniska gratis, chef Premium) |
+| **Gratis, får aldrig låsas** (`ALWAYS_FREE`) | Crisis Resources, Vulnerability, Self-Harm, Mental Health, Child Support, Parent Support, Emotion Exercises (beslut 2026-12-15), Shelter, Help Someone, Domestic Violence, First Aid, CPR (även röstguide och hjärtstartare), ICE Card, Home Preparedness, Winter Car, Substance Abuse, Sea Rescue, Walk Safe, Natural Hazards, Road Safety, Situation, Safe Message, Home Fire, Warning Signals, Lost, Water Crisis, Water Site, Whistleblower, Report Deviation |
+| **Gratis** | Login, Home, Settings, Privacy Policy, Upgrade |
+| **Gratis att öppna, delar kräver Premium** (`FEATURE_TIER`) | Self-Help Exercises (andning och jordning gratis, meditation och muskelavslappning Premium), Mountain Safety (Larma gratis, Före turen och Råd i fjällen Premium), Ice Safety (Om du går igenom och Hjälpa någon gratis, Isen och Utrustning Premium), Winter Car (fliken Elbil Premium), Parent Support (Förbered samtalet Premium), Crisis Management (kollega och medmänniska gratis, chef Premium), Educational Resources (artiklarna som länkas från Psykisk ohälsa gratis, övriga artiklar och videorna Premium – `FEATURE_TIER.articles`, listan i `src/data/freeArticles.ts`, beslut 2026-12-15) |
 | **Premium** | Mood Tracking, Trail Map, Safe Circle, Conflict Resolution, Loneliness (stödlinjerna syns alltid, `INNER_GATED`), Leadership Strategies, Work Safety |
+| **Premium, flyttade från Gratis 2026-12-15** | Family Plan, Stress Management, Volunteering, Total Defence, Source Criticism, Right Of Access, Scams |
 | **Enterprise** | Alarm Center, Alarm Demo, Alarm Building |
 
 ### Moduler som inte är byggda
@@ -63,7 +66,8 @@ Nivån här gäller när modulen byggs. Numren hänvisar till tabellen i fas 3.
 
 | Nivå | Moduler |
 |---|---|
-| **Gratis** | #39 Krisplanen på papper, #41 Hemmets nödkarta, #42 Vatten och hygien, #43 Mat och värme utan el, #44 Skyddsrum, #45 Läkemedel och hjälpmedel, #46 Grannsamverkan, #47 Cybersäkerhet hemma, #50 Spelproblem, #51 Åska, värme och fästingar, #56 Barnens beredskap |
+| **Gratis** | #39 Krisplanen på papper, #41 Hemmets nödkarta, #42 Vatten och hygien, #43 Mat och värme utan el, #44 Skyddsrum, #45 Läkemedel och hjälpmedel, #50 Spelproblem, #51 Åska, värme och fästingar, #56 Barnens beredskap. #41 bekräftad som gratis 2026-12-15 |
+| **Beslutas när modulen byggs** (2026-12-15) | #46 Grannsamverkan, #47 Cybersäkerhet hemma |
 | **Gratis, avvikelse från planen** | #38 Säsongspåminnelser (påminnelser om brandvarnare och VMA-provlarm är säkerhetsråd). Fas 5 punkt 2, VMA och officiella varningar som notis (myndigheternas information vid kris ska alltid gå att nå, som Lägesbild) |
 | **Gratis och Premium, avvikelse från planen** | #26 Hot och våld på jobbet: "Vid en händelse" är gratis eftersom det är akut. Förebygga och Efteråt kräver Premium |
 | **Premium, privatperson** | #18 Sömnskola, #23 Överlevnadsgrunder, #24 Lavin och paddling, #52 Svamp och bär (Giftinformationscentralens nummer syns alltid) |
@@ -73,6 +77,8 @@ Nivån här gäller när modulen byggs. Numren hänvisar till tabellen i fas 3.
 Regler som gäller alla nivåer:
 - Inget i `ALWAYS_FREE` får låsas eller döljas, varken av nivå, betalvägg eller organisation.
 - Stödlinjer och 112 syns alltid, även på en låst skärm.
+- Krisinnehållet i sökningen (`CRISIS_ROUTES`) låses aldrig.
+- En länk från en gratisskärm till en låst skärm är aldrig död: den visar `LockedLinkHint` ("🔒 Premium – Ingår i Premium. Tryck för att se vad Premium ger.") och öppnar skärmen, som då visar `UpgradePrompt`.
 - En ny modul läggs in i `MODULE_TIER` (och vid behov `FEATURE_TIER`) med nivån i den här tabellen.
 
 ---
@@ -194,8 +200,8 @@ Följ befintliga mönster:
 | 43 | Laga mat och hålla värmen utan el | Ny flik `heat` i Home Preparedness | Gratis | Stormkök, värme, **kolmonoxidvarning** (aldrig grill/gasol inomhus) | MCF, Elsäkerhetsverket |
 | 44 | Skyddsrum och "stanna inne" | Ny skärm `Shelter` | Gratis | Hitta närmaste skyddsrum (länk till MCF:s karta), vad du tar med, stäng ventilation | MCF |
 | 45 | Läkemedel, hjälpmedel, äldre och funktionsnedsättning | Ny flik i Home Preparedness | Gratis | Läkemedelsförråd, el-beroende hjälpmedel, hemtjänst vid kris | 1177, MCF |
-| 46 | Grannsamverkan i kris | Ny flik i Hitta din roll | Gratis | Känn dina grannar, äldre grannar, dela resurser | Samverkan mot brott, MCF |
-| 47 | Cybersäkerhet hemma | Ny skärm `Cyber Home` | Gratis | Lösenordshanterare, tvåstegsverifiering, säkerhetskopior, uppdateringar | CERT-SE, MCF |
+| 46 | Grannsamverkan i kris | Ny flik i Hitta din roll | Beslutas när modulen byggs (2026-12-15; Hitta din roll är Premium) | Känn dina grannar, äldre grannar, dela resurser | Samverkan mot brott, MCF |
+| 47 | Cybersäkerhet hemma | Ny skärm `Cyber Home` | Beslutas när modulen byggs (2026-12-15) | Lösenordshanterare, tvåstegsverifiering, säkerhetskopior, uppdateringar | CERT-SE, MCF |
 | 48 | Psykologisk första hjälp | Ny flik i Hjälp någon annan | Gratis | Stötta någon direkt efter en olycka: lugn, trygghet, kontakt, hopp | Röda Korset, 1177. `// GRANSKA` |
 | 49 | Normala krisreaktioner | Nytt ämne i Mental Health | Gratis | Vad som är vanligt efter en svår händelse och när man ska söka hjälp | 1177. `// GRANSKA` |
 | 50 | Spelproblem | Nytt ämne i Substance Abuse | Gratis | Varningstecken, stöd, självavstängning (Spelpaus) | Stödlinjen för spel, Spelpaus.se |

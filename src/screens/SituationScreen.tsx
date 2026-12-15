@@ -1,6 +1,7 @@
 import React from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
+import { LockedLinkHint } from '../components/RequireTier';
 import type { RootStackParamList } from '../navigation/types';
 import { AIR_NOTE, SITUATION_DISCLAIMER, SITUATION_GROUPS, type SituationLink } from '../data/situation';
 import { type Colors, fonts, radius, spacing } from '../theme';
@@ -44,6 +45,7 @@ export default function SituationScreen({ navigation }: Props) {
         accessibilityRole="button"
       >
         <Text style={styles.worryText}>Innan du delar – kolla källan ›</Text>
+        <LockedLinkHint route="Source Criticism" />
       </Pressable>
       <Pressable
         onPress={() => navigation.navigate('Mental Health', { topic: 'worldWorry' })}

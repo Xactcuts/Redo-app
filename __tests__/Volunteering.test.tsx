@@ -55,8 +55,8 @@ test('varje organisation har https-länk (utom FPF), minst en förmåga och en k
   expect(ORGS.filter((o) => o.ffo)).toHaveLength(18);
 });
 
-test('gratis, och valen sparas lokalt under ett prefix som följer med vid export och radering', () => {
-  expect(MODULE_TIER.Volunteering).toBe('free');
+test('Premium (beslut 2026-12-15), och valen sparas lokalt under ett prefix som följer med vid export och radering', () => {
+  expect(MODULE_TIER.Volunteering).toBe('premium');
   expect(MODULE_TIER.Situation).toBe('free');
   expect(ALWAYS_FREE).toContain('Situation');
   expect(LOCAL_PREFIXES).toContain('volunteerSkills:');

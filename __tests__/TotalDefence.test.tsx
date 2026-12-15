@@ -18,9 +18,9 @@ const texts = (r: ReactTestRenderer.ReactTestRenderer) =>
 const byLabel = (r: ReactTestRenderer.ReactTestRenderer, label: string) =>
   r.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
 
-test('gratis, och alla länkar går till https', () => {
-  expect(MODULE_TIER['Total Defence']).toBe('free');
-  expect(MODULE_TIER['Source Criticism']).toBe('free');
+test('Premium (beslut 2026-12-15), och alla länkar går till https', () => {
+  expect(MODULE_TIER['Total Defence']).toBe('premium');
+  expect(MODULE_TIER['Source Criticism']).toBe('premium');
   for (const l of [...LINKS, ...TRUSTED]) expect(l.url.startsWith('https://')).toBe(true);
 });
 

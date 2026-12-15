@@ -22,7 +22,7 @@ import { formatAccuracy, formatPositionNote, formatDecimal, formatSweref, mapLin
 import { type Colors, radius, spacing, fonts } from '../theme';
 import { useStyles, useTheme } from '../ThemeContext';
 import { FEATURE_TIER } from '../access/tiers';
-import RequireTier from '../components/RequireTier';
+import RequireTier, { LockedLinkHint } from '../components/RequireTier';
 
 type Props = StackScreenProps<RootStackParamList, 'Mountain Safety'>;
 type Tab = 'alarm' | 'prep' | 'advice';
@@ -140,6 +140,7 @@ export default function MountainSafetyScreen({ navigation, route }: Props) {
       >
         <Text style={styles.volunteerText}>Allemansrätten och eldning ›</Text>
         <Text style={styles.volunteerSub}>Tälta, elda och ha hund med dig i naturen</Text>
+        <LockedLinkHint route="Right Of Access" />
       </Pressable>
       <Pressable
         onPress={() => navigation.navigate('Volunteering', { category: 'search' })}
@@ -148,6 +149,7 @@ export default function MountainSafetyScreen({ navigation, route }: Props) {
       >
         <Text style={styles.volunteerText}>Bli frivillig räddare ›</Text>
         <Text style={styles.volunteerSub}>Fjällräddningen, räddningshundar och sökinsatser</Text>
+        <LockedLinkHint route="Volunteering" />
       </Pressable>
       <Text style={styles.footer}>
         Råden kommer från Polisen, Fjällsäkerhetsrådet (Naturvårdsverket) och Svenska Turistföreningen. Kontrollerade november 2026.

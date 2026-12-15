@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
+import { LockedLinkHint } from '../components/RequireTier';
 import { useAuth } from '../auth/AuthContext';
 import { sendSafe } from '../components/SafeButton';
 import { loadPlan, type FamilyContact } from '../data/familyPlan';
@@ -146,6 +147,7 @@ export default function SafeMessageScreen({ navigation }: Props) {
         </Pressable>
         <Pressable onPress={() => navigation.navigate('Family Plan')} style={({ pressed }) => [styles.link, pressed && styles.pressed]} accessibilityRole="button">
           <Text style={styles.linkText}>Gör familjens krisplan ›</Text>
+          <LockedLinkHint route="Family Plan" />
         </Pressable>
       </ScrollView>
     </KeyboardAvoidingView>

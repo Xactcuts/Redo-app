@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { callHelpline } from '../components/HelplineList';
+import { LockedLinkHint } from '../components/RequireTier';
 import { smsUrl } from '../components/CrisisContent';
 import {
   APP_112_URL,
@@ -143,6 +144,7 @@ export default function SeaRescueScreen({ navigation }: Props) {
       >
         <Text style={styles.volunteerText}>Bli frivillig räddare ›</Text>
         <Text style={styles.volunteerSub}>Sjöräddare, livräddare och sjövärn</Text>
+        <LockedLinkHint route="Volunteering" />
       </Pressable>
       <Pressable onPress={() => Linking.openURL(SEA_SOURCE_URL)} accessibilityRole="link" style={styles.source}>
         <Text style={styles.footer}>Källa: Sjöfartsverket – När olyckan är framme ↗</Text>

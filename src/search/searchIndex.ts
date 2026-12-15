@@ -6,6 +6,7 @@
 import { FEATURE_TIER, atLeast, hasAccess, requiredTier, type Route, type Tier } from '../access/tiers';
 import { ARTICLES } from '../data/articles';
 import { TOPICS } from '../data/conditions';
+import { isFreeArticle } from '../data/freeArticles';
 import { BODY_GUIDES, GUIDES } from '../data/firstAid';
 import { HAZARDS } from '../data/naturalHazards';
 import {
@@ -121,7 +122,9 @@ export function buildIndex(): SearchEntry[] {
     }
   }
   for (const a of ARTICLES) {
-    raw.push({ id: `article:${a.id}`, kind: 'section', title: a.title, text: `Lär dig mer · ${a.summary}`, emoji: a.emoji, route: 'Educational Resources', params: { articleId: a.id } });
+    // Artiklar som inte länkas från Psykisk ohälsa kräver Premium (FEATURE_TIER.articles).
+    const feature = isFreeArticle(a.id) ? undefined : 'articles';
+    raw.push({ id: `article:${a.id}`, kind: 'section', title: a.title, text: `Lär dig mer · ${a.summary}`, emoji: a.emoji, route: 'Educational Resources', params: { articleId: a.id }, feature });
   }
   for (const [key, h] of Object.entries(LINES) as [keyof typeof LINES, Helpline][]) {
     raw.push({

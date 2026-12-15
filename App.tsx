@@ -83,9 +83,17 @@ const Stack = createStackNavigator<RootStackParamList>();
 
 // Nivåspärr där skärmen registreras (MODULE_TIER i src/access/tiers.ts). Gratisskärmar och skärmar
 // som spärras inne i skärmen (INNER_GATED) lämnas orörda. Skapas en gång, inte vid varje rendering.
-function gated<P extends object>(route: Route, Screen: React.ComponentType<P>): React.ComponentType<P> {
-  return MODULE_TIER[route] === 'free' || INNER_GATED.includes(route) ? Screen : withTier(Screen, route);
+function gated<P extends object>(route: Route, Screen: React.ComponentType<P>, feature?: string): React.ComponentType<P> {
+  return MODULE_TIER[route] === 'free' || INNER_GATED.includes(route) ? Screen : withTier(Screen, route, feature);
 }
+// Premium sedan 2026-12-15 (tier-split). feature ger rubriken "Familjens krisplan ingår i Premium" osv.
+const FamilyPlan = gated('Family Plan', FamilyPlanScreen, 'familjens krisplan');
+const StressManagement = gated('Stress Management', StressManagementScreen, 'hantera stress');
+const Volunteering = gated('Volunteering', VolunteeringScreen, 'hitta din roll');
+const TotalDefence = gated('Total Defence', TotalDefenceScreen, 'totalförsvarsplikt');
+const SourceCriticism = gated('Source Criticism', SourceCriticismScreen, 'källkritik');
+const RightOfAccess = gated('Right Of Access', RightOfAccessScreen, 'allemansrätten');
+const Scams = gated('Scams', ScamsScreen, 'råden om bedrägerier');
 const MoodTracking = gated('Mood Tracking', MoodTrackingScreen);
 const ConflictResolution = gated('Conflict Resolution', ConflictResolutionScreen);
 const LeadershipStrategies = gated('Leadership Strategies', LeadershipStrategiesScreen);
@@ -172,7 +180,7 @@ function RootNavigator() {
             <Stack.Screen name="Vulnerability" component={VulnerabilityScreen} options={{ title: 'Krisstöd' }} />
             <Stack.Screen name="Substance Abuse" component={SubstanceAbuseScreen} options={{ title: 'Alkohol & droger' }} />
             <Stack.Screen name="Conflict Resolution" component={ConflictResolution} options={{ title: 'Hantera konflikter' }} />
-            <Stack.Screen name="Stress Management" component={StressManagementScreen} options={{ title: 'Hantera stress' }} />
+            <Stack.Screen name="Stress Management" component={StressManagement} options={{ title: 'Hantera stress' }} />
             <Stack.Screen name="Leadership Strategies" component={LeadershipStrategies} options={{ title: 'Hållbart ledarskap' }} />
             <Stack.Screen name="Crisis Resources" component={CrisisResourcesScreen} options={{ title: 'Akut hjälp' }} />
             <Stack.Screen name="Child Support" component={ChildSupportScreen} options={{ title: 'För barn och unga' }} />
@@ -182,7 +190,7 @@ function RootNavigator() {
             <Stack.Screen name="CPR" component={CPRScreen} options={{ title: 'HLR' }} />
             <Stack.Screen name="Help Someone" component={HelpSomeoneScreen} options={{ title: 'Hjälp någon annan' }} />
             <Stack.Screen name="ICE Card" component={IceCardScreen} options={{ title: 'Nödkort' }} />
-            <Stack.Screen name="Family Plan" component={FamilyPlanScreen} options={{ title: 'Familjens krisplan' }} />
+            <Stack.Screen name="Family Plan" component={FamilyPlan} options={{ title: 'Familjens krisplan' }} />
             <Stack.Screen name="Parent Support" component={ParentSupportScreen} options={{ title: 'Barn i kris – för vuxna' }} />
             <Stack.Screen name="Natural Hazards" component={NaturalHazardsScreen} options={{ title: 'Väder och natur' }} />
             <Stack.Screen name="Road Safety" component={RoadSafetyScreen} options={{ title: 'På vägen' }} />
@@ -192,15 +200,15 @@ function RootNavigator() {
             <Stack.Screen name="Home Fire" component={HomeFireScreen} options={{ title: 'Brand i hemmet' }} />
             <Stack.Screen name="Warning Signals" component={WarningSignalsScreen} options={{ title: 'VMA och Hesa Fredrik' }} />
             <Stack.Screen name="Shelter" component={ShelterScreen} options={{ title: 'Skyddsrum och stanna inne' }} />
-            <Stack.Screen name="Total Defence" component={TotalDefenceScreen} options={{ title: 'Totalförsvarsplikt' }} />
-            <Stack.Screen name="Source Criticism" component={SourceCriticismScreen} options={{ title: 'Källkritik' }} />
+            <Stack.Screen name="Total Defence" component={TotalDefence} options={{ title: 'Totalförsvarsplikt' }} />
+            <Stack.Screen name="Source Criticism" component={SourceCriticism} options={{ title: 'Källkritik' }} />
             <Stack.Screen name="Report Deviation" component={ReportDeviationScreen} options={{ title: 'Rapportera det som avviker' }} />
             <Stack.Screen name="Ice Safety" component={IceSafetyScreen} options={{ title: 'Isvett' }} />
-            <Stack.Screen name="Right Of Access" component={RightOfAccessScreen} options={{ title: 'Allemansrätten' }} />
+            <Stack.Screen name="Right Of Access" component={RightOfAccess} options={{ title: 'Allemansrätten' }} />
             <Stack.Screen name="Lost" component={LostScreen} options={{ title: 'Gå vilse' }} />
-            <Stack.Screen name="Scams" component={ScamsScreen} options={{ title: 'Bedrägerier' }} />
+            <Stack.Screen name="Scams" component={Scams} options={{ title: 'Bedrägerier' }} />
             <Stack.Screen name="Domestic Violence" component={DomesticViolenceScreen} options={{ title: 'Våld i nära relationer' }} />
-            <Stack.Screen name="Volunteering" component={VolunteeringScreen} options={{ title: 'Hitta din roll' }} />
+            <Stack.Screen name="Volunteering" component={Volunteering} options={{ title: 'Hitta din roll' }} />
             <Stack.Screen name="Sea Rescue" component={SeaRescueScreen} options={{ title: 'Sjöräddning' }} />
             <Stack.Screen name="Mountain Safety" component={MountainSafetyScreen} options={{ title: 'Fjällsäkerhet' }} />
             <Stack.Screen name="Trail Map" component={TrailMap} options={{ title: 'Fjällkarta' }} />

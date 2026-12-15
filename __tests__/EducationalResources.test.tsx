@@ -7,6 +7,12 @@ import { Linking } from 'react-native';
 import ReactTestRenderer from 'react-test-renderer';
 import EducationalResourcesScreen from '../src/screens/EducationalResourcesScreen';
 import { ARTICLES, readingMinutes } from '../src/data/articles';
+import { StaticEntitlement } from '../src/access/EntitlementContext';
+
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useNavigation: () => ({ navigate: jest.fn(), goBack: jest.fn(), canGoBack: () => true }),
+}));
 
 const navigation = { navigate: jest.fn(), setOptions: jest.fn() } as any;
 const route = { key: 'x', name: 'Educational Resources' } as any;
@@ -18,10 +24,14 @@ const byText = (r: ReactTestRenderer.ReactTestRenderer, label: string) =>
 const byLabel = (r: ReactTestRenderer.ReactTestRenderer, label: string) =>
   r.root.findAll((n) => n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
 
-async function render() {
+async function render(tier: 'free' | 'premium' = 'free') {
   let r!: ReactTestRenderer.ReactTestRenderer;
   await ReactTestRenderer.act(() => {
-    r = ReactTestRenderer.create(<EducationalResourcesScreen navigation={navigation} route={route} />);
+    r = ReactTestRenderer.create(
+      <StaticEntitlement tier={tier}>
+        <EducationalResourcesScreen navigation={navigation} route={route} />
+      </StaticEntitlement>,
+    );
   });
   return r;
 }
@@ -59,11 +69,19 @@ test('läsa en artikel och gå till ett verktyg i appen', async () => {
   await ReactTestRenderer.act(() => r.unmount());
 });
 
-test('videofliken öppnar trovärdiga källor', async () => {
+test('videofliken öppnar trovärdiga källor med Premium', async () => {
   const openSpy = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
-  const r = await render();
+  const r = await render('premium');
   await ReactTestRenderer.act(() => byText(r, '🎬 Videor').props.onPress());
   await ReactTestRenderer.act(() => byLabel(r, 'Öppna UR Play').props.onPress());
   expect(openSpy).toHaveBeenCalledWith('https://urplay.se');
+  await ReactTestRenderer.act(() => r.unmount());
+});
+
+test('videofliken kräver Premium (beslut 2026-12-15)', async () => {
+  const r = await render();
+  await ReactTestRenderer.act(() => byText(r, '🎬 Videor').props.onPress());
+  expect(texts(r)).toContain('Videorna ingår i Premium');
+  expect(byLabel(r, 'Öppna UR Play')).toBeUndefined();
   await ReactTestRenderer.act(() => r.unmount());
 });

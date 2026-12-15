@@ -15,6 +15,12 @@
 //   bara verktyget Förbered samtalet kräver Premium (beslut 2026-12-02).
 // - Självhjälp: andning och jordning är gratis (länkas från krisskärmarna), meditation
 //   och muskelavslappning kräver Premium.
+// Uppdelning Gratis/Premium (beslut 2026-12-15, gren tier-split): allt i ALWAYS_FREE förblir gratis, och
+// Känsloövningar (barn och unga) ligger i ALWAYS_FREE. Familjens krisplan, Hantera stress, Hitta din roll,
+// Totalförsvarsplikt, Källkritik, Allemansrätten och Bedrägerier kräver Premium. Länkar dit från gratisskärmar
+// visar LockedLinkHint (src/components/RequireTier.tsx), och skärmen visar UpgradePrompt – aldrig en död länk.
+// Lär dig mer är gratis att öppna: artiklarna som länkas från Psykisk ohälsa är gratis, övriga artiklar och
+// videorna kräver Premium (FEATURE_TIER.articles, src/data/freeArticles.ts).
 import type { RootStackParamList } from '../navigation/types';
 
 export type Tier = 'free' | 'premium' | 'enterprise';
@@ -28,9 +34,9 @@ export const TIER_LABEL: Record<Tier, string> = { free: 'Gratis', premium: 'Prem
 
 /** Vad nivån ger – visas i UpgradePrompt och på skärmen Upgrade. Skriv "stöd", aldrig "behandling". */
 export const TIER_PERKS: Record<Tier, string> = {
-  free: 'Krisstöd, stödlinjer, psykisk ohälsa, första hjälpen, HLR, hemberedskap, visselblåsning och mycket mer. Alltid gratis.',
+  free: 'Krisstöd, stödlinjer, psykisk ohälsa, stöd för barn och unga, första hjälpen, HLR, hemberedskap, bilen på vintern, visselblåsning och allt som behövs i en akut situation. Alltid gratis.',
   premium:
-    'Humördagbok, fler självhjälpsövningar, stöd vid ensamhet och konflikter, och Min trygga krets. Friluftsliv: fjällkarta, packlistor och råd i fjällen och på isen. För chefer och företagare: hållbart ledarskap, före och efter arbetet och stöd som chef i kris.',
+    'Humördagbok, fler självhjälpsövningar, fler artiklar och videor, stresshantering, stöd vid ensamhet och konflikter, och Min trygga krets. Beredskap: familjens krisplan, källkritik, bedrägerier, totalförsvarsplikt och hitta din roll. Friluftsliv: fjällkarta, allemansrätten, packlistor och råd i fjällen och på isen. För chefer och företagare: hållbart ledarskap, före och efter arbetet och stöd som chef i kris.',
   enterprise: 'Allt i Premium, anpassat för er organisation: larmcentral, egna kontaktvägar och egna moduler. Via avtal med REDO.',
 };
 
@@ -46,36 +52,31 @@ export const MODULE_TIER: Record<Route, Tier> = {
   'Self-Harm': 'free',
   'Mental Health': 'free',
   'Child Support': 'free',
+  // Känsloövningar hör till Barn och unga och ligger i ALWAYS_FREE (beslut 2026-12-15).
   'Emotion Exercises': 'free',
+  // Lär dig mer: delvis spärrad inne i skärmen (FEATURE_TIER.articles).
   'Educational Resources': 'free',
   'First Aid': 'free',
   CPR: 'free',
   'Home Preparedness': 'free',
   'Winter Car': 'free',
   'Substance Abuse': 'free',
-  'Stress Management': 'free',
   'Sea Rescue': 'free',
   'Walk Safe': 'free',
   'Help Someone': 'free',
   'ICE Card': 'free',
-  'Family Plan': 'free',
   'Parent Support': 'free',
   'Natural Hazards': 'free',
   'Road Safety': 'free',
-  Volunteering: 'free',
   Situation: 'free',
   'Safe Message': 'free',
   'Home Fire': 'free',
   'Warning Signals': 'free',
   Shelter: 'free',
-  'Total Defence': 'free',
-  'Source Criticism': 'free',
   'Report Deviation': 'free',
   // Isvett: Om du går igenom och Hjälpa någon är gratis, Isen och Utrustning kräver Premium (FEATURE_TIER.iceSafety).
   'Ice Safety': 'free',
-  'Right Of Access': 'free',
   Lost: 'free',
-  Scams: 'free',
   'Water Crisis': 'free',
   'Water Site': 'free',
   'Domestic Violence': 'free',
@@ -95,6 +96,14 @@ export const MODULE_TIER: Record<Route, Tier> = {
   Loneliness: 'premium',
   'Leadership Strategies': 'premium',
   'Work Safety': 'premium',
+  // Flyttade från gratis 2026-12-15 (gren tier-split).
+  'Family Plan': 'premium',
+  'Stress Management': 'premium',
+  Volunteering: 'premium',
+  'Total Defence': 'premium',
+  'Source Criticism': 'premium',
+  'Right Of Access': 'premium',
+  Scams: 'premium',
 
   'Alarm Center': 'enterprise',
   'Alarm Demo': 'enterprise',
@@ -108,6 +117,8 @@ export const ALWAYS_FREE: Route[] = [
   'Self-Harm',
   'Mental Health',
   'Child Support',
+  // Känsloövningar: stöd för barn och unga (beslut 2026-12-15).
+  'Emotion Exercises',
   'First Aid',
   'CPR',
   'Home Preparedness',
@@ -155,6 +166,9 @@ export const FEATURE_TIER = {
   winterCarEv: 'premium',
   parentPrep: 'premium',
   iceSafety: 'premium',
+  // Lär dig mer: artiklarna som länkas från Psykisk ohälsa är gratis (src/data/freeArticles.ts), övriga artiklar
+  // och videorna kräver Premium (beslut 2026-12-15).
+  articles: 'premium',
 } as const satisfies Record<string, Tier>;
 
 export const atLeast = (tier: Tier, need: Tier) => TIER_RANK[tier] >= TIER_RANK[need];

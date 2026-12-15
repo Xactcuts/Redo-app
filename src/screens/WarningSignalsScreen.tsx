@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
+import { LockedLinkHint } from '../components/RequireTier';
 import type { StackScreenProps } from '@react-navigation/stack';
 import { MOBILE_INFO, SIGNALS, TEST_INFO, type Signal } from '../data/vma';
 import type { RootStackParamList } from '../navigation/types';
@@ -95,6 +96,7 @@ export default function WarningSignalsScreen({ navigation }: Props) {
                 <>
                   <Pressable onPress={() => navigation.navigate('Total Defence')} style={({ pressed }) => [styles.link, pressed && styles.pressed]} accessibilityRole="button">
                     <Text style={styles.linkText}>Är jag krigsplacerad? ›</Text>
+                    <LockedLinkHint route="Total Defence" />
                   </Pressable>
                   <Pressable onPress={() => navigation.navigate('Home Preparedness', { tab: 'war' })} style={({ pressed }) => [styles.link, pressed && styles.pressed]} accessibilityRole="button">
                     <Text style={styles.linkText}>Om kriget kommer – hemberedskap ›</Text>
