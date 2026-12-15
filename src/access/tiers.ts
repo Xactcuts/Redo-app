@@ -19,8 +19,7 @@
 // Känsloövningar (barn och unga) ligger i ALWAYS_FREE. Familjens krisplan, Hantera stress, Hitta din roll,
 // Totalförsvarsplikt, Källkritik, Allemansrätten och Bedrägerier kräver Premium. Länkar dit från gratisskärmar
 // visar LockedLinkHint (src/components/RequireTier.tsx), och skärmen visar UpgradePrompt – aldrig en död länk.
-// Lär dig mer är gratis att öppna: artiklarna som länkas från Psykisk ohälsa samt terapi, söka hjälp och stötta
-// någon är gratis. Självkänsla och videorna kräver Premium (FEATURE_TIER.articles, src/data/freeArticles.ts).
+// Lär dig mer: alla artiklar är gratis, bara fliken Videor kräver Premium (FEATURE_TIER.videos).
 import type { RootStackParamList } from '../navigation/types';
 
 export type Tier = 'free' | 'premium' | 'enterprise';
@@ -36,7 +35,7 @@ export const TIER_LABEL: Record<Tier, string> = { free: 'Gratis', premium: 'Prem
 export const TIER_PERKS: Record<Tier, string> = {
   free: 'Krisstöd, stödlinjer, psykisk ohälsa, stöd för barn och unga, första hjälpen, HLR, hemberedskap, bilen på vintern, visselblåsning och allt som behövs i en akut situation. Alltid gratis.',
   premium:
-    'Humördagbok, fler självhjälpsövningar, fler artiklar och videor, stresshantering, stöd vid ensamhet och konflikter, och Min trygga krets. Beredskap: familjens krisplan, källkritik, bedrägerier, totalförsvarsplikt och hitta din roll. Friluftsliv: fjällkarta, allemansrätten, packlistor och råd i fjällen och på isen. För chefer och företagare: hållbart ledarskap, före och efter arbetet och stöd som chef i kris.',
+    'Humördagbok, fler självhjälpsövningar, videor, stresshantering, stöd vid ensamhet och konflikter, och Min trygga krets. Beredskap: familjens krisplan, källkritik, bedrägerier, totalförsvarsplikt och hitta din roll. Friluftsliv: fjällkarta, allemansrätten, packlistor och råd i fjällen och på isen. För chefer och företagare: hållbart ledarskap, före och efter arbetet och stöd som chef i kris.',
   enterprise: 'Allt i Premium, anpassat för er organisation: larmcentral, egna kontaktvägar och egna moduler. Via avtal med REDO.',
 };
 
@@ -54,7 +53,7 @@ export const MODULE_TIER: Record<Route, Tier> = {
   'Child Support': 'free',
   // Känsloövningar hör till Barn och unga och ligger i ALWAYS_FREE (beslut 2026-12-15).
   'Emotion Exercises': 'free',
-  // Lär dig mer: delvis spärrad inne i skärmen (FEATURE_TIER.articles).
+  // Lär dig mer: artiklarna är gratis, fliken Videor spärras inne i skärmen (FEATURE_TIER.videos).
   'Educational Resources': 'free',
   'First Aid': 'free',
   CPR: 'free',
@@ -166,9 +165,8 @@ export const FEATURE_TIER = {
   winterCarEv: 'premium',
   parentPrep: 'premium',
   iceSafety: 'premium',
-  // Lär dig mer: gratisartiklarna står i src/data/freeArticles.ts. Övriga artiklar (självkänsla) och videorna
-  // kräver Premium (beslut 2026-12-15).
-  articles: 'premium',
+  // Lär dig mer: alla artiklar är gratis, fliken Videor kräver Premium (beslut 2026-12-15).
+  videos: 'premium',
 } as const satisfies Record<string, Tier>;
 
 export const atLeast = (tier: Tier, need: Tier) => TIER_RANK[tier] >= TIER_RANK[need];

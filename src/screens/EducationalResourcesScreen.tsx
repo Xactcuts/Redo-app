@@ -2,10 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
 import { ARTICLES, CATEGORIES, VIDEO_SOURCES, readingMinutes, type Article, type Category } from '../data/articles';
-import { isFreeArticle } from '../data/freeArticles';
 import { FEATURE_TIER } from '../access/tiers';
-import { useEntitlement } from '../access/EntitlementContext';
-import RequireTier, { LockedLinkHint, TierBadge, UpgradePrompt } from '../components/RequireTier';
+import RequireTier, { LockedLinkHint } from '../components/RequireTier';
 import type { RootStackParamList } from '../navigation/types';
 import { type Colors, radius, spacing, fonts } from '../theme';
 import { useStyles } from '../ThemeContext';
@@ -15,9 +13,6 @@ type Tab = 'articles' | 'videos';
 
 export default function EducationalResourcesScreen({ navigation, route }: Props) {
   const styles = useStyles(makeStyles);
-  const { allows } = useEntitlement();
-  // Artiklarna som länkas från Psykisk ohälsa är gratis, övriga kräver Premium (FEATURE_TIER.articles).
-  const articleOpen = (a: Article) => isFreeArticle(a.id) || allows(FEATURE_TIER.articles);
   const [tab, setTab] = useState<Tab>('articles');
   const [category, setCategory] = useState<Category | null>(null);
   // Kan öppnas direkt på en artikel, t.ex. från avsnittet Psykisk ohälsa.
@@ -38,29 +33,21 @@ export default function EducationalResourcesScreen({ navigation, route }: Props)
         <Text style={styles.articleEmoji}>{article.emoji}</Text>
         <Text style={styles.articleTitle}>{article.title}</Text>
         <Text style={styles.meta}>{`${CATEGORIES.find((c) => c.key === article.category)?.label} · ${readingMinutes(article)} min läsning`}</Text>
-        {articleOpen(article) ? (
-          <>
-            {article.body.map((p) => (
-              <Text key={p} style={styles.paragraph}>{p}</Text>
-            ))}
-            {tool && (
-              <Pressable
-                onPress={() => (navigation.navigate as (r: string, p?: object) => void)(tool.route, tool.params)}
-                style={({ pressed }) => [styles.toolCard, pressed && styles.pressed]}
-                accessibilityRole="button"
-              >
-                <View style={styles.flex}>
-                  <Text style={styles.toolText}>{tool.label}</Text>
-                  <LockedLinkHint route={tool.route} />
-                </View>
-                <Text style={styles.chevron}>›</Text>
-              </Pressable>
-            )}
-          </>
-        ) : (
-          <View style={styles.locked}>
-            <UpgradePrompt tier={FEATURE_TIER.articles} feature="artikeln" />
-          </View>
+        {article.body.map((p) => (
+          <Text key={p} style={styles.paragraph}>{p}</Text>
+        ))}
+        {tool && (
+          <Pressable
+            onPress={() => (navigation.navigate as (r: string, p?: object) => void)(tool.route, tool.params)}
+            style={({ pressed }) => [styles.toolCard, pressed && styles.pressed]}
+            accessibilityRole="button"
+          >
+            <View style={styles.flex}>
+              <Text style={styles.toolText}>{tool.label}</Text>
+              <LockedLinkHint route={tool.route} />
+            </View>
+            <Text style={styles.chevron}>›</Text>
+          </Pressable>
         )}
         <Text style={styles.disclaimer}>
           Texterna är allmän information och ersätter inte vård. Läs mer på 1177.se eller kontakta din vårdcentral.
@@ -113,21 +100,20 @@ export default function EducationalResourcesScreen({ navigation, route }: Props)
               onPress={() => setArticle(a)}
               style={({ pressed }) => [styles.card, styles.row, pressed && styles.pressed]}
               accessibilityRole="button"
-              accessibilityLabel={articleOpen(a) ? a.title : `${a.title} – kräver Premium`}
+              accessibilityLabel={a.title}
             >
               <Text style={styles.emoji}>{a.emoji}</Text>
               <View style={styles.flex}>
                 <Text style={styles.cardTitle}>{a.title}</Text>
                 <Text style={styles.cardText}>{a.summary}</Text>
                 <Text style={styles.metaSmall}>{`${readingMinutes(a)} min`}</Text>
-                {!articleOpen(a) && <TierBadge tier={FEATURE_TIER.articles} />}
               </View>
               <Text style={styles.chevron}>›</Text>
             </Pressable>
           ))}
         </>
       ) : (
-        <RequireTier tier={FEATURE_TIER.articles} feature="videorna">
+        <RequireTier tier={FEATURE_TIER.videos} feature="videorna">
           <Text style={styles.intro}>
             Filmer och program från organisationer du kan lita på. Länkarna öppnas i webbläsaren.
           </Text>
@@ -188,7 +174,6 @@ const makeStyles = (colors: Colors) =>
   },
   toolText: { fontSize: 16, fontWeight: '700', color: colors.primary },
   disclaimer: { fontSize: 12, color: colors.muted, marginTop: spacing.lg, lineHeight: 18 },
-  locked: { marginTop: spacing.lg },
   back: { alignSelf: 'center', padding: spacing.sm, marginTop: spacing.md },
   backText: { color: colors.primary, fontWeight: '600', fontSize: 15 },
 });

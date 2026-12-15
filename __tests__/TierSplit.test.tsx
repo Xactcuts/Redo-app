@@ -5,13 +5,12 @@
 // Uppdelningen Gratis/Premium, beslut 2026-12-15 (gren tier-split). Se "Fördelning mellan nivåerna" i REDO_PLAN.md.
 import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
-import { ALWAYS_FREE, FEATURE_TIER, hasAccess, INNER_GATED, MODULE_TIER, TIERS, type Route } from '../src/access/tiers';
+import { ALWAYS_FREE, FEATURE_TIER, hasAccess, INNER_GATED, MODULE_TIER, TIER_PERKS, TIERS, type Route } from '../src/access/tiers';
 import { StaticEntitlement } from '../src/access/EntitlementContext';
 import { LockedLinkHint } from '../src/components/RequireTier';
 import { CRISIS_ROUTES } from '../src/data/searchExtras';
 import { TOPICS } from '../src/data/conditions';
 import { ARTICLES } from '../src/data/articles';
-import { isFreeArticle } from '../src/data/freeArticles';
 import { buildIndex, lockedTier } from '../src/search/searchIndex';
 import MentalHealthScreen from '../src/screens/MentalHealthScreen';
 import EducationalResourcesScreen from '../src/screens/EducationalResourcesScreen';
@@ -107,7 +106,7 @@ test('allt som är gratis ligger antingen i ALWAYS_FREE eller i den beslutade li
 test('delarna inne i skärmarna: Elbil är Premium, Larma i fjällen och Om du går igenom isen är gratis', () => {
   // Bara de här delarna är spärrade. Andning, jordning, fliken Larma och Om du går igenom/Hjälpa någon har ingen nyckel och är gratis.
   expect(Object.keys(FEATURE_TIER).sort()).toEqual(
-    ['articles', 'crisisManager', 'iceSafety', 'mountainAdvice', 'mountainPrep', 'parentPrep', 'selfHelpMeditation', 'selfHelpMuscle', 'winterCarEv'].sort(),
+    ['videos', 'crisisManager', 'iceSafety', 'mountainAdvice', 'mountainPrep', 'parentPrep', 'selfHelpMeditation', 'selfHelpMuscle', 'winterCarEv'].sort(),
   );
   expect(FEATURE_TIER.winterCarEv).toBe('premium');
 });
@@ -138,54 +137,31 @@ test('LockedLinkHint visar Premium-märkning och förklaring för gratis, och in
   await ReactTestRenderer.act(() => r.unmount());
 });
 
-test('artiklarna från Psykisk ohälsa, terapi, söka hjälp och stötta någon är gratis – bara självkänsla kräver Premium, även i sökningen', () => {
-  const linked = TOPICS.flatMap((t) => (t.articleId ? [t.articleId] : []));
-  expect(linked.length).toBeGreaterThan(0);
-  const free = [...linked, 'therapy', 'whenhelp', 'support'];
-  for (const id of free) {
-    expect(ARTICLES.some((a) => a.id === id)).toBe(true);
-    expect(isFreeArticle(id)).toBe(true);
-  }
-  const locked = ARTICLES.filter((a) => !free.includes(a.id));
-  expect(locked.map((a) => a.id)).toEqual(['selfesteem']);
-  for (const a of locked) expect(isFreeArticle(a.id)).toBe(false);
-
+test('alla artiklar i Lär dig mer är gratis, även i sökningen – bara videorna kräver Premium', () => {
+  expect(FEATURE_TIER.videos).toBe('premium');
+  expect(TIER_PERKS.premium).toContain('videor');
+  expect(TIER_PERKS.premium).not.toContain('artiklar');
   const index = buildIndex();
-  const entry = (id: string) => index.find((e) => e.id === `article:${id}`)!;
-  for (const id of free) expect(lockedTier(entry(id), 'free')).toBeNull();
-  for (const a of locked) {
-    expect(lockedTier(entry(a.id), 'free')).toBe('premium');
-    expect(lockedTier(entry(a.id), 'premium')).toBeNull();
+  for (const a of ARTICLES) {
+    const entry = index.find((e) => e.id === `article:${a.id}`)!;
+    expect(entry.feature).toBeUndefined();
+    expect(lockedTier(entry, 'free')).toBeNull();
   }
 });
 
-test('Lär dig mer: gratisartikeln visas, en låst artikel visar UpgradePrompt, och listan märker de låsta', async () => {
+test('Lär dig mer: varje artikel visas för gratis, och listan har ingen Premium-märkning', async () => {
   const navigation = { navigate: jest.fn(), setOptions: jest.fn() } as any;
-  const free = ARTICLES.find((a) => isFreeArticle(a.id))!;
-  const locked = ARTICLES.find((a) => !isFreeArticle(a.id))!;
   const routeFor = (articleId?: string) => ({ key: 'e', name: 'Educational Resources', params: articleId ? { articleId } : undefined }) as any;
 
-  let r = await render(<EducationalResourcesScreen navigation={navigation} route={routeFor(free.id)} />);
-  expect(texts(r)).toContain(free.body[0]);
-  await ReactTestRenderer.act(() => r.unmount());
+  for (const a of ARTICLES) {
+    const r = await render(<EducationalResourcesScreen navigation={navigation} route={routeFor(a.id)} />);
+    expect(texts(r)).toContain(a.body[0]);
+    expect(texts(r)).not.toContain('Artikeln ingår i Premium');
+    await ReactTestRenderer.act(() => r.unmount());
+  }
 
-  r = await render(<EducationalResourcesScreen navigation={navigation} route={routeFor(locked.id)} />);
-  expect(texts(r)).not.toContain(locked.body[0]);
-  expect(texts(r)).toContain('Artikeln ingår i Premium');
-  await ReactTestRenderer.act(() => r.unmount());
-
-  r = await render(
-    <StaticEntitlement tier="premium">
-      <EducationalResourcesScreen navigation={navigation} route={routeFor(locked.id)} />
-    </StaticEntitlement>,
-  );
-  expect(texts(r)).toContain(locked.body[0]);
-  await ReactTestRenderer.act(() => r.unmount());
-
-  r = await render(<EducationalResourcesScreen navigation={navigation} route={routeFor()} />);
-  const labels = r.root.findAll((n) => typeof n.props.accessibilityLabel === 'string').map((n) => n.props.accessibilityLabel as string);
-  expect(labels).toContain(`${locked.title} – kräver Premium`);
-  expect(labels).toContain(free.title);
+  const r = await render(<EducationalResourcesScreen navigation={navigation} route={routeFor()} />);
+  expect(texts(r)).not.toContain('🔒 Premium');
   await ReactTestRenderer.act(() => r.unmount());
 });
 
