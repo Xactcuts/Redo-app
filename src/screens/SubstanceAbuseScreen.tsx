@@ -12,21 +12,16 @@ import {
   View,
 } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
-import {
-  addDoc,
-  collection,
-  deleteDoc,
-  doc,
-  limit,
-  onSnapshot,
-  orderBy,
-  query,
-  serverTimestamp,
-} from 'firebase/firestore';
-import { db } from '../../firebaseConfig';
 import { useAuth } from '../auth/AuthContext';
 import HelplineList from '../components/HelplineList';
-import RequireAuth from '../components/RequireAuth';
+import {
+  SUBSTANCE_LOG_PRIVACY,
+  addEntry,
+  deleteEntry,
+  deleteLog,
+  loadLog,
+  type LogEntry,
+} from '../data/substanceLog';
 import {
   OCCASION_RISK_LIMIT,
   STANDARD_GLASS_INFO,
@@ -54,6 +49,16 @@ type Entry = {
   note: string | null;
   createdAt: Date | null;
 };
+
+const toEntry = (e: LogEntry): Entry => ({
+  id: e.id,
+  substance: e.substance,
+  amount: e.amount,
+  resisted: e.resisted,
+  intensity: e.intensity,
+  note: e.note,
+  createdAt: new Date(e.createdAtMs),
+});
 
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 
@@ -94,11 +99,7 @@ export default function SubstanceAbuseScreen({ route, navigation }: Props) {
           ))}
         </View>
 
-        {tab === 'track' ? (
-          <RequireAuth reason="logga och se din veckoöversikt">
-            <Tracking />
-          </RequireAuth>
-        ) :<Urge onBreathing={() => navigation.navigate('Self-Help Exercises', { exercise: 'breathing' })} />}
+        {tab === 'track' ? <Tracking /> : <Urge onBreathing={() => navigation.navigate('Self-Help Exercises', { exercise: 'breathing' })} />}
 
         <Text style={styles.sectionTitle}>Stöd och rådgivning</Text>
         <View style={styles.card}>
@@ -120,6 +121,7 @@ function Tracking() {
   const styles = useStyles(makeStyles);
   const { colors } = useTheme();
   const { user } = useAuth();
+  const uid = user?.uid ?? null;
   const [mode, setMode] = useState<Mode>('used');
   const [substance, setSubstance] = useState<SubstanceKey>('alcohol');
   const [amount, setAmount] = useState(1);
@@ -128,33 +130,15 @@ function Tracking() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [entries, setEntries] = useState<Entry[] | null>(null);
-  const [loadError, setLoadError] = useState(false);
+  const [logNote, setLogNote] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
-    if (!user) return;
-    const q = query(collection(db, 'users', user.uid, 'substanceLog'), orderBy('createdAt', 'desc'), limit(100));
-    return onSnapshot(
-      q,
-      (snap) => {
-        setLoadError(false);
-        setEntries(
-          snap.docs.map((d) => {
-            const data = d.data({ serverTimestamps: 'estimate' });
-            return {
-              id: d.id,
-              substance: data.substance,
-              amount: typeof data.amount === 'number' ? data.amount : 0,
-              resisted: !!data.resisted,
-              intensity: typeof data.intensity === 'number' ? data.intensity : null,
-              note: data.note ?? null,
-              createdAt: data.createdAt?.toDate?.() ?? null,
-            };
-          }),
-        );
-      },
-      () => setLoadError(true),
-    );
-  }, [user]);
+    let alive = true;
+    loadLog(uid).then((list) => alive && setEntries(list.map(toEntry)));
+    return () => {
+      alive = false;
+    };
+  }, [uid]);
 
   const week = useMemo(() => {
     const days = [];
@@ -185,18 +169,19 @@ function Tracking() {
   const unit = substanceFor(substance)!;
 
   async function save() {
-    if (!user || saving) return;
+    if (saving) return;
     setSaving(true);
     setMessage(null);
+    setLogNote(null);
     try {
-      await addDoc(collection(db, 'users', user.uid, 'substanceLog'), {
+      const next = await addEntry(uid, {
         substance,
         amount: mode === 'used' ? amount : 0,
         resisted: mode === 'resisted',
         intensity: mode === 'resisted' ? intensity : null,
         note: note.trim() || null,
-        createdAt: serverTimestamp(),
       });
+      setEntries(next.map(toEntry));
       setMessage({
         ok: true,
         text: mode === 'resisted' ? 'Du stod emot suget – det är starkt gjort. 💪' : 'Sparat. Bra att du håller koll.',
@@ -205,22 +190,46 @@ function Tracking() {
       setIntensity(null);
       setNote('');
     } catch {
-      setMessage({ ok: false, text: 'Det gick inte att spara just nu. Försök igen om en stund.' });
+      setMessage({ ok: false, text: 'Det gick inte att spara. Försök igen.' });
     } finally {
       setSaving(false);
     }
   }
 
   function confirmDelete(e: Entry) {
-    if (!user) return;
     Alert.alert('Ta bort?', 'Det går inte att ångra.', [
       { text: 'Avbryt', style: 'cancel' },
       {
         text: 'Ta bort',
         style: 'destructive',
-        onPress: () => deleteDoc(doc(db, 'users', user.uid, 'substanceLog', e.id)).catch(() =>
-          Alert.alert('Kunde inte ta bort', 'Försök igen om en stund.'),
-        ),
+        onPress: async () => {
+          try {
+            const next = await deleteEntry(uid, e.id);
+            setEntries(next.map(toEntry));
+            setLogNote(null);
+          } catch {
+            setLogNote({ ok: false, text: 'Det gick inte att ta bort raden. Försök igen.' });
+          }
+        },
+      },
+    ]);
+  }
+
+  function confirmDeleteAll() {
+    Alert.alert('Radera hela loggen?', 'Allt du har loggat tas bort från telefonen. Det går inte att ångra.', [
+      { text: 'Avbryt', style: 'cancel' },
+      {
+        text: 'Radera',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await deleteLog(uid);
+            setEntries([]);
+            setLogNote({ ok: true, text: 'Loggen är raderad.' });
+          } catch {
+            setLogNote({ ok: false, text: 'Det gick inte att radera loggen. Försök igen.' });
+          }
+        },
       },
     ]);
   }
@@ -367,9 +376,8 @@ function Tracking() {
 
       {/* Historik */}
       <Text style={styles.sectionTitle}>Historik</Text>
-      {loadError ? (
-        <Text style={styles.muted}>Kunde inte hämta historiken just nu.</Text>
-      ) : entries === null ? (
+      {logNote && <Text style={[styles.notice, styles.noticeTop, logNote.ok ? styles.noticeOk : styles.noticeError]}>{logNote.text}</Text>}
+      {entries === null ? (
         <ActivityIndicator color={colors.primary} style={styles.loading} />
       ) : entries.length === 0 ? (
         <Text style={styles.muted}>Inget loggat än.</Text>
@@ -399,6 +407,17 @@ function Tracking() {
             </Pressable>
           );
         })
+      )}
+      <Text style={styles.privacy}>{SUBSTANCE_LOG_PRIVACY}</Text>
+      {entries !== null && entries.length > 0 && (
+        <Pressable
+          onPress={confirmDeleteAll}
+          style={({ pressed }) => [styles.erase, pressed && styles.pressed]}
+          accessibilityRole="button"
+          accessibilityLabel="Radera hela loggen"
+        >
+          <Text style={styles.eraseText}>Radera hela loggen</Text>
+        </Pressable>
       )}
     </>
   );
@@ -499,6 +518,10 @@ const makeStyles = (colors: Colors) =>
   notice: { fontSize: 14, borderRadius: radius.sm, padding: 12, marginTop: spacing.md, lineHeight: 20 },
   noticeOk: { color: colors.success, backgroundColor: colors.successSoft },
   noticeError: { color: colors.dangerText, backgroundColor: colors.dangerSoft },
+  noticeTop: { marginTop: 0, marginBottom: spacing.md },
+  privacy: { fontSize: 14, color: colors.text, marginTop: spacing.md, lineHeight: 20, fontWeight: '600' },
+  erase: { alignSelf: 'center', paddingVertical: spacing.md, marginTop: spacing.sm },
+  eraseText: { color: colors.primary, fontWeight: '700', fontSize: 15 },
   button: { backgroundColor: colors.primary, borderRadius: radius.md, paddingVertical: 15, alignItems: 'center', marginTop: spacing.lg },
   buttonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '700' },
   pressed: { opacity: 0.7 },

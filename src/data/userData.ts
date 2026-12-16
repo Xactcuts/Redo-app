@@ -9,7 +9,7 @@ import { PRIVACY_VERSION } from './privacyPolicy';
 export const USER_COLLECTIONS = ['moods', 'substanceLog'] as const;
 export const SAFETY_DOCS = ['main', 'child'] as const;
 // Nycklar som appen sparar lokalt på telefonen (inte Firebase egna inloggningsnycklar).
-export const LOCAL_PREFIXES = ['safetyPlan:', 'childPlan:', 'firstAidChecklist:', 'cprTest:', 'whistleNotes:', 'homePrep:', 'winterCar:', 'mountain:', 'alarmDemo:', 'jobBrief:', 'jobDebrief:', 'devTier:', 'iceCard:', 'familyPlan:', 'evacBag:', 'parentPrep:', 'readiness:', 'volunteerSkills:', 'safeMessage:', 'homeFire:', 'iceSafety:', 'safeCircle:', 'dvPlan:', 'waterCrisis:', 'devPosition:', 'droneLog:', 'reminders:'];
+export const LOCAL_PREFIXES = ['safetyPlan:', 'childPlan:', 'firstAidChecklist:', 'cprTest:', 'whistleNotes:', 'homePrep:', 'winterCar:', 'mountain:', 'alarmDemo:', 'jobBrief:', 'jobDebrief:', 'devTier:', 'iceCard:', 'familyPlan:', 'evacBag:', 'parentPrep:', 'readiness:', 'volunteerSkills:', 'safeMessage:', 'homeFire:', 'iceSafety:', 'safeCircle:', 'dvPlan:', 'waterCrisis:', 'devPosition:', 'droneLog:', 'reminders:', 'substanceLog:'];
 
 const profileRef = (uid: string) => doc(db, 'users', uid);
 
@@ -66,6 +66,20 @@ export async function exportUserData(user: User) {
     moods: collections.moods,
     substanceLog: collections.substanceLog,
     safetyPlans,
+    savedOnThisPhone: Object.fromEntries(Object.entries(local).map(([k, v]) => [k, parse(v)])),
+  };
+}
+
+/**
+ * Rätten till dataportabilitet (art. 20) utan konto: allt appen har sparat på telefonen, som JSON.
+ * Använder inte Firebase. Gäller när appen saknar konton (ACCOUNTS_ENABLED = false).
+ */
+export async function exportLocalData() {
+  const keys = await localKeys();
+  const local = keys.length ? await AsyncStorage.getMany(keys) : {};
+  return {
+    exportedAt: new Date().toISOString(),
+    privacyPolicyVersion: PRIVACY_VERSION,
     savedOnThisPhone: Object.fromEntries(Object.entries(local).map(([k, v]) => [k, parse(v)])),
   };
 }

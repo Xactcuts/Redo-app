@@ -46,20 +46,20 @@ type Props = {
 export default function CrisisContent({ onOpenPlan, onBreathing, onSelfHarm, onHelpOthers, onHelpSomeone }: Props) {
   const styles = useStyles(makeStyles);
   const { user } = useAuth();
+  const uid = user?.uid ?? null;
   const [open, setOpen] = useState(false);
   const [contacts, setContacts] = useState<Contact[]>([]);
 
-  // Kontakter från säkerhetsplanen – läses från telefonen så att det fungerar utan internet.
+  // Kontakter från säkerhetsplanen – läses från telefonen, även utan konto och utan internet.
   useEffect(() => {
-    if (!user) return;
     let alive = true;
-    loadLocal(user.uid).then((plan) => {
-      if (alive && plan) setContacts(plan.contacts.filter((c) => dialable(c.phone)).slice(0, 3));
+    loadLocal(uid).then((plan) => {
+      if (alive) setContacts(plan ? plan.contacts.filter((c) => dialable(c.phone)).slice(0, 3) : []);
     });
     return () => {
       alive = false;
     };
-  }, [user]);
+  }, [uid]);
 
   return (
     <>

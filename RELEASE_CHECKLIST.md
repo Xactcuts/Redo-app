@@ -6,11 +6,13 @@ Allt här ska vara klart innan appen laddas upp till Google Play (och App Store)
 
 Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Detaljerna står under rubriken inom parentes. Bocka av i avsnittet där punkten står, inte här.
 
+> **Beslut 2026-12-16: första versionen har inga konton och sparar allt bara på telefonen.** Firebase kommer senare. Inloggningen är dold i alla byggen (`ACCOUNTS_ENABLED = false` i `src/auth/accounts.ts`). Punkterna om Firebase (5) gäller därför inte första versionen. **Integritetspolicyn måste skrivas om** för en app utan konton innan publicering (3), och datasäkerheten i Play Console blir enklare (7). Kontrollera före varje publicering att `ACCOUNTS_ENABLED` fortfarande är `false` så länge Firebase inte är inkopplat.
+
 **Ägaren (Xactcuts AB)**
 - Bestäm om larmdemon ska följa med (1. Testbygget stängs av)
 - Gör en konsekvensbedömning (DPIA) (3. Integritetspolicy och dataskydd)
 - Skicka ett provmejl till kontakt@getredo.app och bestäm vem som svarar och raderar (4. Kontakt, 7. Google Play)
-- Firebase-konsolen: skapa projektet i `eur3`, publicera `firestore.rules` och aktivera e-postinloggning (5. Firebase)
+- ~~Firebase-konsolen: skapa projektet i `eur3`, publicera `firestore.rules` och aktivera e-postinloggning (5. Firebase)~~ Väntar till efter första versionen (beslut 2026-12-16).
 - Play Console: Play App Signing, hälsodeklarationen, datasäkerheten, motiveringen av behörigheter, länk till policyn, åldersgräns och målgrupp, butikstext, skärmbilder och ikon (7. Google Play)
 - Prova app-release.aab i intern testning (7. Google Play)
 - Varumärket hos PRV och EUIPO (8. Varumärke och iOS)
@@ -25,7 +27,8 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 - Myndigheter och organisationer: tabellen i avsnitt 6 och punkterna märkta GRANSKA i CLAUDE.md, Nästa steg (8, 10–12, 22, 25, 27, 29–31, 37, 39, 40, 53, 55–60)
 
 **Claude Code**
-- Fyll i `firebaseConfig.js` lokalt när projektet finns (5. Firebase)
+- ~~Fyll i `firebaseConfig.js` lokalt när projektet finns (5. Firebase)~~ Väntar till efter första versionen (beslut 2026-12-16).
+- Skriv om integritetspolicyn för en app utan konton (3. Integritetspolicy och dataskydd) – väntar på ägarens ok.
 - Ta reda på villkor och serverplats för Overpass, OpenFreeMap och Mapzen/AWS, och hur länge Google sparar säkerhetskopior. Fyll i policyn, kontrollera att inga hakparenteser är kvar och höj `PRIVACY_VERSION` (3. Integritetspolicy och dataskydd)
 - ~~Kontrollera alla stödlinjenummer mot 1177~~ Klart 2026-12-13: alla nummer stämmer, Jourhavande medmänniska och BRIS öppettider rättade. Ägaren kontrollerar i webbläsare: Säkerhetspolisen 010-568 70 00, Giftinformation 010-456 67 00 och 113 13 (gick inte att kontrollera automatiskt).
 - Kontrollera med grep att inget KONTROLLERA eller GRANSKA är kvar, eller att det som är kvar är daterat (6. KONTROLLERA och GRANSKA)
@@ -37,7 +40,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 - Prova sms till flera mottagare på en riktig iPhone (8. Varumärke och iOS)
 
 **Allra sist, i den här ordningen**
-1. Sätt `ALLOW_TIER_OVERRIDE = false` i `src/access/testBuild.ts` (1. Testbygget stängs av)
+1. Kontrollera att `ALLOW_TIER_OVERRIDE = false` i `src/access/testBuild.ts` (1. Testbygget stängs av, satt 2026-12-15) och att `ACCOUNTS_ENABLED = false` i `src/auth/accounts.ts` (så länge Firebase inte är inkopplat)
 2. Höj versionsnumret i `src/appVersion.ts` och `build.gradle` (2. Version)
 3. Kör `npx tsc --noEmit`, `npx eslint .` och `npm test` (9. Sista kontrollen)
 4. Klicka igenom releasebygget på en riktig telefon i ljust och mörkt tema, och kontrollera att Testa nivåer, Demoposition och "utvecklingsversion" inte syns (1. Testbygget stängs av, 9. Sista kontrollen)
@@ -56,6 +59,8 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 - [ ] Höj `versionName` och `versionCode` i `android/app/build.gradle` till samma värden. `versionCode` måste öka för varje uppladdning till Google Play. Testet i `__tests__/Feedback.test.tsx` kontrollerar att de två ställena stämmer.
 
 ## 3. Integritetspolicy och dataskydd
+
+- [ ] **Skriv om policyn för första versionen utan konton** (beslut 2026-12-16). Avsnitten om konto, Firestore, `eur3`, USA-överföringen, säkerhetskopior och 24 månader tas bort eller skrivs om. Barn och unga får ingen åldersgräns för konto. Positionen och Tipsa oss är oförändrade. Höj `PRIVACY_VERSION` efteråt. Det som gäller konton sparas till när Firebase kopplas in.
 
 - [ ] Fyll i alla `[hakparenteser]` i `src/data/privacyPolicy.ts` (delvis klart 2026-12-11, tre står kvar med `// KONTROLLERA`):
   - [x] `CONTROLLER`: Xactcuts AB, org.nr, kontakt@getredo.app och postadress. Ifyllt 2026-12-11.
@@ -76,6 +81,8 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 - [ ] Kontrollera att någon läser och svarar på adressen, och att mejlen raderas när ärendet är klart (det står i integritetspolicyn).
 
 ## 5. Firebase
+
+**Gäller inte första versionen** (beslut 2026-12-16: allt sparas lokalt, Firebase kommer senare). Gör punkterna nedan innan `ACCOUNTS_ENABLED` slås på.
 
 - [ ] Skapa Firebase-projektet, välj Firestore-regionen `eur3` och fyll i `firebaseConfig.js` (Nästa steg 1).
 - [ ] Publicera `firestore.rules` och aktivera e-post- och lösenordsinloggning.
@@ -136,7 +143,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
   - [x] Nyckelfilen säkerhetskopieras på ett säkert ställe **utanför datorn** (USB-minne, 2026-12-11). **Tappas den kan appen inte uppdateras.**
   - [ ] Använd Play App Signing (Google håller appens signeringsnyckel, du laddar upp med en uppladdningsnyckel).
 - [ ] **Hälsodeklarationen** (Appinnehåll → Hälsoappar): REDO har psykisk hälsa, humörlogg, substanslogg och första hjälpen. Ange att appen inte ställer diagnos och inte ersätter vård.
-- [ ] **Datasäkerhet** (Appinnehåll → Datasäkerhet): lokal data på telefonen, konto och hälsodata i Firestore efter samtycke, ungefärlig position till Overpass (hjärtstartare), kartområde till OpenFreeMap och AWS, och e-post när någon tipsar oss. Ingen analys, reklam eller spårning.
+- [ ] **Datasäkerhet** (Appinnehåll → Datasäkerhet): i första versionen bara lokal data på telefonen (inga konton och ingen Firestore, beslut 2026-12-16), ungefärlig position till Overpass (hjärtstartare), kartområde till OpenFreeMap och AWS, och e-post när någon tipsar oss. Ingen analys, reklam eller spårning.
   - [ ] **Öppen fråga för ägaren:** Kartorna (Fjällkartan, Vatten i kris, drönarrapportens flygväg) hämtar kartrutor från OpenFreeMap för området som visas. Avgör om det ska deklareras som ungefärlig plats som delas med tredje part.
 - [ ] **Behörigheter:** motivera position, vibration, notiser och – om larmdemon följer med – fullskärmslarm (`USE_FULL_SCREEN_INTENT` tillåts bara för väckarklockor och samtalsappar, se Nästa steg 44).
   - `POST_NOTIFICATIONS` används nu också för säsongspåminnelserna (frågas först när en påminnelse slås på).

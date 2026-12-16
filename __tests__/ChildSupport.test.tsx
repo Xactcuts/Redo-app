@@ -6,11 +6,13 @@ import React from 'react';
 import { Alert, Linking } from 'react-native';
 import ReactTestRenderer from 'react-test-renderer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { setDoc } from 'firebase/firestore';
+import { getDoc, setDoc } from 'firebase/firestore';
 import ChildSupportScreen from '../src/screens/ChildSupportScreen';
+import { CHILD_PLAN_PRIVACY } from '../src/data/safetyPlan';
 
+// Första versionen har inga konton (beslut 2026-12-16): användaren är alltid gäst.
 jest.mock('../src/auth/AuthContext', () => {
-  const auth = { user: { uid: 'kid-uid' }, initializing: false, refreshUser: jest.fn() };
+  const auth = { user: null, initializing: false, refreshUser: jest.fn() };
   return { useAuth: () => auth };
 });
 
@@ -76,15 +78,60 @@ test('trygghetsplanen: skapa, spara och ringa en vuxen', async () => {
   await ReactTestRenderer.act(async () => {
     await byText(r, 'Spara min plan').props.onPress();
   });
-  expect(setDoc).toHaveBeenCalledWith(undefined, expect.objectContaining({ feelBetter: ['Rita'], adults: [{ name: 'Mormor', phone: '070 111 22 33' }] }));
-  expect(JSON.parse((await AsyncStorage.getItem('childPlan:kid-uid'))!).feelBetter).toEqual(['Rita']);
-  expect(texts(r)).toEqual(expect.arrayContaining(['Din plan är sparad. Bra jobbat! ⭐', '• Rita', 'Mormor']));
+  // Bara på telefonen – aldrig i molnet.
+  expect(setDoc).not.toHaveBeenCalled();
+  expect(getDoc).not.toHaveBeenCalled();
+  const stored = JSON.parse((await AsyncStorage.getItem('childPlan:guest'))!);
+  expect(stored.feelBetter).toEqual(['Rita']);
+  expect(stored.adults).toEqual([{ name: 'Mormor', phone: '070 111 22 33' }]);
+  expect(texts(r)).toEqual(expect.arrayContaining(['Din plan är sparad. Bra jobbat! ⭐', '• Rita', 'Mormor', CHILD_PLAN_PRIVACY]));
 
   const alertSpy = jest.spyOn(Alert, 'alert');
   const openSpy = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
   await ReactTestRenderer.act(() => byLabel(r, 'Ring Mormor').props.onPress());
   alertSpy.mock.calls[0][2]!.find((b) => b.text === 'Ring')!.onPress!();
   expect(openSpy).toHaveBeenCalledWith('tel:0701112233');
+  await ReactTestRenderer.act(() => r.unmount());
+});
+
+test('trygghetsplanen finns kvar på telefonen utan konto', async () => {
+  await AsyncStorage.setItem('childPlan:guest', JSON.stringify({ safePlaces: ['Mormors hus'], updatedAtMs: 1 }));
+  const r = await render('plan');
+  expect(texts(r)).toContain('• Mormors hus');
+  expect(texts(r).some((t) => t.startsWith('Logga in'))).toBe(false);
+  await ReactTestRenderer.act(() => r.unmount());
+});
+
+test('radera planen: frågar först, raderar från telefonen och visar beskedet', async () => {
+  await AsyncStorage.setItem('childPlan:guest', JSON.stringify({ safePlaces: ['Mormors hus'], updatedAtMs: 1 }));
+  const alertSpy = jest.spyOn(Alert, 'alert');
+  const r = await render('plan');
+
+  await ReactTestRenderer.act(() => byLabel(r, 'Radera min plan').props.onPress());
+  expect(await AsyncStorage.getItem('childPlan:guest')).not.toBeNull(); // inget raderat före svaret
+  await ReactTestRenderer.act(async () => {
+    await alertSpy.mock.calls[0][2]!.find((b) => b.text === 'Radera')!.onPress!();
+  });
+
+  expect(await AsyncStorage.getItem('childPlan:guest')).toBeNull();
+  expect(texts(r)).toEqual(expect.arrayContaining(['Planen är raderad.', 'Gör min plan']));
+  await ReactTestRenderer.act(() => r.unmount());
+});
+
+test('radera planen: om raderingen misslyckas visas ett fel och planen finns kvar', async () => {
+  await AsyncStorage.setItem('childPlan:guest', JSON.stringify({ safePlaces: ['Mormors hus'], updatedAtMs: 1 }));
+  const alertSpy = jest.spyOn(Alert, 'alert');
+  const removeSpy = jest.spyOn(AsyncStorage, 'removeItem').mockRejectedValueOnce(new Error('disk'));
+  const r = await render('plan');
+
+  await ReactTestRenderer.act(() => byLabel(r, 'Radera min plan').props.onPress());
+  await ReactTestRenderer.act(async () => {
+    await alertSpy.mock.calls[0][2]!.find((b) => b.text === 'Radera')!.onPress!();
+  });
+
+  expect(texts(r)).toEqual(expect.arrayContaining(['Det gick inte att radera planen. Försök igen.', '• Mormors hus']));
+  expect(texts(r)).not.toContain('Planen är raderad.');
+  removeSpy.mockRestore();
   await ReactTestRenderer.act(() => r.unmount());
 });
 

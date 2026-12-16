@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { auth } from '../../firebaseConfig';
+import { ACCOUNTS_ENABLED } from './accounts';
 
 type AuthState = {
   user: User | null;
@@ -17,9 +18,11 @@ const AuthContext = createContext<AuthState>({
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [initializing, setInitializing] = useState(true);
+  const [initializing, setInitializing] = useState(ACCOUNTS_ENABLED);
 
   useEffect(() => {
+    // Utan konton (ACCOUNTS_ENABLED = false) lyssnar appen inte på Firebase: användaren är alltid gäst.
+    if (!ACCOUNTS_ENABLED) return;
     const unsubscribe = onAuthStateChanged(auth, (u) => {
       setUser(u);
       setInitializing(false);
@@ -28,6 +31,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const refreshUser = useCallback(async () => {
+    if (!ACCOUNTS_ENABLED) return;
     const current = auth.currentUser;
     if (!current) return;
     await current.reload();

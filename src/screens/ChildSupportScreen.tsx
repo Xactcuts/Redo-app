@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
 import HelplineList, { callHelpline } from '../components/HelplineList';
-import RequireAuth from '../components/RequireAuth';
 import { useAuth } from '../auth/AuthContext';
 import { NET_BULLYING, NET_TIPS, NET_WARNING } from '../data/childSupportGuides';
 import { CHILD_CALL_LINES, CHILD_CHAT_LINES } from '../data/support';
 import {
+  CHILD_PLAN_PRIVACY,
+  deleteChildPlan,
   dialable,
+  emptyChildPlan,
   isChildPlanEmpty,
   loadChildPlan,
   saveChildPlan,
@@ -67,11 +69,7 @@ export default function ChildSupportScreen({ navigation, route }: Props) {
         {tab === 'call' && <Call />}
         {tab === 'chat' && <Chat />}
         {tab === 'net' && <Net />}
-        {tab === 'plan' && (
-          <RequireAuth reason="spara din trygghetsplan">
-            <ChildPlanView />
-          </RequireAuth>
-        )}
+        {tab === 'plan' && <ChildPlanView />}
 
         <Pressable
           onPress={() => navigation.navigate('Parent Support')}
@@ -203,34 +201,54 @@ function ChildPlanView() {
   const styles = useStyles(makeStyles);
   const { colors } = useTheme();
   const { user } = useAuth();
+  const uid = user?.uid ?? null;
   const [plan, setPlan] = useState<ChildPlan | null>(null);
   const [draft, setDraft] = useState<ChildPlan | null>(null);
   const [saving, setSaving] = useState(false);
-  const [note, setNote] = useState<string | null>(null);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
-    if (!user) return;
     let alive = true;
-    loadChildPlan(user.uid, (p) => alive && setPlan(p));
+    loadChildPlan(uid).then((p) => alive && setPlan(p));
     return () => {
       alive = false;
     };
-  }, [user]);
+  }, [uid]);
 
   async function save() {
-    if (!user || !draft) return;
+    if (!draft) return;
     setSaving(true);
     try {
-      const { synced } = await saveChildPlan(user.uid, draft);
+      await saveChildPlan(uid, draft);
       setPlan(draft);
       setDraft(null);
-      setNote(synced ? 'Din plan är sparad. Bra jobbat! ⭐' : 'Din plan är sparad på telefonen. ⭐');
+      setNote({ ok: true, text: 'Din plan är sparad. Bra jobbat! ⭐' });
     } catch {
-      setNote('Det gick inte att spara. Försök igen.');
+      setNote({ ok: false, text: 'Det gick inte att spara. Försök igen.' });
     } finally {
       setSaving(false);
     }
   }
+
+  const erase = () =>
+    Alert.alert('Radera din plan?', 'Allt du har skrivit i planen tas bort från telefonen.', [
+      { text: 'Avbryt', style: 'cancel' },
+      {
+        text: 'Radera',
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            await deleteChildPlan(uid);
+            setPlan(emptyChildPlan());
+            setNote({ ok: true, text: 'Planen är raderad.' });
+          } catch {
+            setNote({ ok: false, text: 'Det gick inte att radera planen. Försök igen.' });
+          }
+        },
+      },
+    ]);
+
+  const privacy = <Text style={styles.privacy}>{CHILD_PLAN_PRIVACY}</Text>;
 
   if (!plan) return <ActivityIndicator color={colors.primary} style={styles.loading} />;
 
@@ -238,6 +256,7 @@ function ChildPlanView() {
     return (
       <>
         <Text style={styles.intro}>Skriv det du vill. Du kan ändra när du vill, och du kan göra planen tillsammans med en vuxen du litar på.</Text>
+        <View style={styles.card}>{privacy}</View>
         {LIST_SECTIONS.slice(0, 2).map((s) => (
           <View key={s.key} style={styles.card}>
             <Text style={styles.cardTitle}>{`${s.emoji} ${s.title}`}</Text>
@@ -274,17 +293,18 @@ function ChildPlanView() {
           En plan för när det känns jobbigt: vad som hjälper dig, vilka vuxna du kan prata med och var du kan vara
           trygg. Gör den när du mår okej, så finns den här när du behöver den.
         </Text>
+        {privacy}
         <Pressable onPress={() => setDraft(plan)} style={({ pressed }) => [styles.button, pressed && styles.pressed]} accessibilityRole="button">
           <Text style={styles.buttonText}>Gör min plan</Text>
         </Pressable>
-        {note && <Text style={styles.note}>{note}</Text>}
+        {note && <Text style={[styles.note, !note.ok && styles.noteError]}>{note.text}</Text>}
       </View>
     );
   }
 
   return (
     <>
-      {note && <Text style={[styles.note, styles.noteTop]}>{note}</Text>}
+      {note && <Text style={[styles.note, styles.noteTop, !note.ok && styles.noteError]}>{note.text}</Text>}
       {LIST_SECTIONS.slice(0, 2).map((s) =>
         plan[s.key].length ? (
           <View key={s.key} style={styles.card}>
@@ -329,6 +349,15 @@ function ChildPlanView() {
       <Pressable onPress={() => setDraft(plan)} style={({ pressed }) => [styles.button, styles.buttonSoft, pressed && styles.pressed]} accessibilityRole="button">
         <Text style={styles.buttonSoftText}>Ändra min plan</Text>
       </Pressable>
+      {privacy}
+      <Pressable
+        onPress={erase}
+        style={({ pressed }) => [styles.erase, pressed && styles.pressed]}
+        accessibilityRole="button"
+        accessibilityLabel="Radera min plan"
+      >
+        <Text style={styles.eraseText}>Radera min plan</Text>
+      </Pressable>
     </>
   );
 }
@@ -366,6 +395,10 @@ const makeStyles = (colors: Colors) =>
   gap: { width: spacing.sm },
   note: { fontSize: 16, color: colors.success, backgroundColor: colors.successSoft, borderRadius: radius.sm, padding: 12, marginTop: spacing.md, textAlign: 'center', fontWeight: '600' },
   noteTop: { marginTop: 0, marginBottom: spacing.md },
+  noteError: { color: colors.dangerText, backgroundColor: colors.dangerSoft },
+  privacy: { fontSize: 15, color: colors.text, marginTop: spacing.md, lineHeight: 22, fontWeight: '600' },
+  erase: { alignSelf: 'center', paddingVertical: spacing.md, marginTop: spacing.sm },
+  eraseText: { color: colors.primary, fontWeight: '800', fontSize: 16 },
   item: { fontSize: 17, color: colors.text, marginTop: spacing.sm, lineHeight: 24 },
   contactRow: { flexDirection: 'row', alignItems: 'center', marginTop: spacing.md },
   contactName: { fontSize: 17, fontWeight: '700', color: colors.text },

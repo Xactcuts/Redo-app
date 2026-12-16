@@ -10,6 +10,17 @@ import App from '../App';
 // fortsätter att köra efter att testet är klart.
 jest.useFakeTimers();
 
+// Appen har inga konton i första versionen (beslut 2026-12-16). Testet av inloggningen slår på flaggan.
+let mockAccounts = false;
+jest.mock('../src/auth/accounts', () => ({
+  get ACCOUNTS_ENABLED() {
+    return mockAccounts;
+  },
+}));
+beforeEach(() => {
+  mockAccounts = false;
+});
+
 const texts = (r: ReactTestRenderer.ReactTestRenderer) =>
   r.root.findAll((node) => typeof node.props.children === 'string').map((node) => node.props.children as string);
 const byText = (r: ReactTestRenderer.ReactTestRenderer, label: string) =>
@@ -23,13 +34,17 @@ test('appen startar på startsidan utan inloggning – med SOS och verktyg öppn
   const t = texts(renderer);
   expect(t).toContain('SOS');
   expect(t).toContain('⚙️'); // inställningar
-  expect(t).toContain('Logga in för att checka in och följa ditt mående');
   expect(t).toEqual(expect.arrayContaining(['Första hjälpen', 'HLR', 'Stöd för barn och unga']));
+  // Första versionen: ingen inloggning och ingen humörincheckning på startsidan.
+  expect(t.some((x) => x.startsWith('Logga in'))).toBe(false);
+  expect(t).not.toContain('Hur mår du just nu?');
+  expect(byText(renderer, 'Logga in eller skapa konto')).toBeUndefined();
 
   await ReactTestRenderer.act(() => renderer.unmount());
 });
 
-test('"Logga in eller skapa konto" öppnar inloggningen, som går att stänga utan konto', async () => {
+test('med konton: "Logga in eller skapa konto" öppnar inloggningen, som går att stänga utan konto', async () => {
+  mockAccounts = true;
   let renderer!: ReactTestRenderer.ReactTestRenderer;
   await ReactTestRenderer.act(() => {
     renderer = ReactTestRenderer.create(<App />);

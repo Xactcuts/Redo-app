@@ -1,8 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
-import { db } from '../../firebaseConfig';
 
 // Säkerhetsplan enligt Stanley & Browns modell (används i svensk psykiatri).
+// Beslut 2026-12-16: säkerhetsplanen och barnets plan sparas bara på telefonen, aldrig i molnet –
+// inte heller när konton kommer (dataskyddsprincip 2). Nycklar: `safetyPlan:{uid|guest}` och `childPlan:{uid|guest}`.
 export type Contact = { name: string; phone: string };
 
 export type SafetyPlan = {
@@ -74,8 +74,18 @@ export const SECTIONS: (
 export const isEmpty = (p: SafetyPlan) =>
   SECTIONS.every((s) => (p[s.key] as unknown[]).length === 0);
 
-const localKey = (uid: string) => `safetyPlan:${uid}`;
-const remoteRef = (uid: string) => doc(db, 'users', uid, 'safetyPlan', 'main');
+export const PLAN_PREFIX = 'safetyPlan:';
+export const CHILD_PLAN_PREFIX = 'childPlan:';
+export const planKey = (uid?: string | null) => `${PLAN_PREFIX}${uid ?? 'guest'}`;
+export const childPlanKey = (uid?: string | null) => `${CHILD_PLAN_PREFIX}${uid ?? 'guest'}`;
+
+/** Visas vid säkerhetsplanen i Krisstöd. */
+export const SAFETY_PLAN_PRIVACY =
+  'Planen sparas bara på den här telefonen – aldrig i molnet. Den följer med om du laddar ner din data i Inställningar. Du kan radera den när du vill.';
+
+/** Visas vid barnets trygghetsplan. */
+export const CHILD_PLAN_PRIVACY =
+  'Planen finns bara i din telefon. Ingen annan kan läsa den om de inte har din telefon. Du kan radera den när du vill.';
 
 function normalize(data: Partial<SafetyPlan> | null | undefined): SafetyPlan {
   const base = emptyPlan();
@@ -88,36 +98,26 @@ function normalize(data: Partial<SafetyPlan> | null | undefined): SafetyPlan {
   return base;
 }
 
-/** Läser planen från telefonen (fungerar utan internet). */
-export async function loadLocal(uid: string): Promise<SafetyPlan | null> {
+/** Läser planen från telefonen. Returnerar null om ingen plan finns. */
+export async function loadLocal(uid?: string | null): Promise<SafetyPlan | null> {
   try {
-    const raw = await AsyncStorage.getItem(localKey(uid));
+    const raw = await AsyncStorage.getItem(planKey(uid));
     return raw ? normalize(JSON.parse(raw)) : null;
   } catch {
     return null;
   }
 }
 
-/** Läser planen från Firestore. Returnerar null om den saknas eller om det inte går att nå servern. */
-export async function loadRemote(uid: string): Promise<SafetyPlan | null> {
-  try {
-    const snap = await getDoc(remoteRef(uid));
-    return snap.exists() ? normalize(snap.data() as Partial<SafetyPlan>) : null;
-  } catch {
-    return null;
-  }
+/** Sparar planen bara på telefonen. */
+export async function savePlan(uid: string | null | undefined, plan: SafetyPlan): Promise<SafetyPlan> {
+  const stamped = { ...plan, updatedAtMs: Date.now() };
+  await AsyncStorage.setItem(planKey(uid), JSON.stringify(stamped));
+  return stamped;
 }
 
-/** Sparar först på telefonen, sedan i Firestore. Returnerar om synken till Firestore lyckades. */
-export async function savePlan(uid: string, plan: SafetyPlan): Promise<{ synced: boolean }> {
-  const stamped = { ...plan, updatedAtMs: Date.now() };
-  await AsyncStorage.setItem(localKey(uid), JSON.stringify(stamped));
-  try {
-    await setDoc(remoteRef(uid), stamped);
-    return { synced: true };
-  } catch {
-    return { synced: false };
-  }
+/** Raderar planen från telefonen. */
+export async function deletePlan(uid?: string | null) {
+  await AsyncStorage.removeItem(planKey(uid));
 }
 
 // ---- Trygghetsplan för barn och unga (enklare version) ----------------------
@@ -133,9 +133,6 @@ export const emptyChildPlan = (): ChildPlan => ({ worries: [], feelBetter: [], a
 export const isChildPlanEmpty = (p: ChildPlan) =>
   p.worries.length + p.feelBetter.length + p.adults.length + p.safePlaces.length === 0;
 
-const childLocalKey = (uid: string) => `childPlan:${uid}`;
-const childRemoteRef = (uid: string) => doc(db, 'users', uid, 'safetyPlan', 'child');
-
 function normalizeChild(data: Partial<ChildPlan> | null | undefined): ChildPlan {
   const base = emptyChildPlan();
   if (!data) return base;
@@ -146,32 +143,26 @@ function normalizeChild(data: Partial<ChildPlan> | null | undefined): ChildPlan 
   return base;
 }
 
-/** Läser först från telefonen, sedan från kontot om den versionen är nyare. */
-export async function loadChildPlan(uid: string, onUpdate: (p: ChildPlan) => void) {
-  let local: ChildPlan | null = null;
+/** Läser barnets plan från telefonen. Returnerar en tom plan om ingen finns. */
+export async function loadChildPlan(uid?: string | null): Promise<ChildPlan> {
   try {
-    const raw = await AsyncStorage.getItem(childLocalKey(uid));
-    local = raw ? normalizeChild(JSON.parse(raw)) : null;
-  } catch {}
-  onUpdate(local ?? emptyChildPlan());
-  try {
-    const snap = await getDoc(childRemoteRef(uid));
-    if (snap.exists()) {
-      const remote = normalizeChild(snap.data() as Partial<ChildPlan>);
-      if (remote.updatedAtMs > (local?.updatedAtMs ?? 0)) onUpdate(remote);
-    }
-  } catch {}
+    const raw = await AsyncStorage.getItem(childPlanKey(uid));
+    return raw ? normalizeChild(JSON.parse(raw)) : emptyChildPlan();
+  } catch {
+    return emptyChildPlan();
+  }
 }
 
-export async function saveChildPlan(uid: string, plan: ChildPlan): Promise<{ synced: boolean }> {
+/** Sparar barnets plan bara på telefonen. */
+export async function saveChildPlan(uid: string | null | undefined, plan: ChildPlan): Promise<ChildPlan> {
   const stamped = { ...plan, updatedAtMs: Date.now() };
-  await AsyncStorage.setItem(childLocalKey(uid), JSON.stringify(stamped));
-  try {
-    await setDoc(childRemoteRef(uid), stamped);
-    return { synced: true };
-  } catch {
-    return { synced: false };
-  }
+  await AsyncStorage.setItem(childPlanKey(uid), JSON.stringify(stamped));
+  return stamped;
+}
+
+/** Raderar barnets plan från telefonen. */
+export async function deleteChildPlan(uid?: string | null) {
+  await AsyncStorage.removeItem(childPlanKey(uid));
 }
 
 /** Gör om ett telefonnummer till något som går att ringa (siffror och +). */

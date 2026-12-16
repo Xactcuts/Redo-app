@@ -12,7 +12,7 @@ import {
   reauthenticateWithCredential,
 } from 'firebase/auth';
 import { doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore';
-import { clearLocalData, deleteAccount, deleteUserData, exportUserData } from '../src/data/userData';
+import { clearLocalData, deleteAccount, deleteUserData, exportLocalData, exportUserData } from '../src/data/userData';
 import { PRIVACY_VERSION } from '../src/data/privacyPolicy';
 import LoginScreen from '../src/screens/LoginScreen';
 import SettingsScreen from '../src/screens/SettingsScreen';
@@ -20,6 +20,13 @@ import SettingsScreen from '../src/screens/SettingsScreen';
 let mockUser: any = null;
 jest.mock('../src/auth/AuthContext', () => ({
   useAuth: () => ({ user: mockUser, initializing: false, refreshUser: jest.fn() }),
+}));
+// Appen har inga konton i första versionen (beslut 2026-12-16). Testerna med konto slår på flaggan.
+let mockAccounts = false;
+jest.mock('../src/auth/accounts', () => ({
+  get ACCOUNTS_ENABLED() {
+    return mockAccounts;
+  },
 }));
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
@@ -43,6 +50,7 @@ beforeEach(async () => {
   await AsyncStorage.clear();
   jest.clearAllMocks();
   mockUser = null;
+  mockAccounts = false;
 });
 
 describe('userData', () => {
@@ -100,6 +108,21 @@ describe('userData', () => {
     expect(deleteUser).toHaveBeenCalledWith(user);
   });
 
+  test('export utan konto: allt på telefonen, utan Firebase', async () => {
+    await AsyncStorage.setItem('safetyPlan:guest', JSON.stringify({ reasons: ['Katten'] }));
+    await AsyncStorage.setItem('substanceLog:guest', JSON.stringify([{ id: '1', substance: 'alcohol' }]));
+    await AsyncStorage.setItem('firebase:authUser:x', 'inte med');
+
+    const data = await exportLocalData();
+    expect(data.privacyPolicyVersion).toBe(PRIVACY_VERSION);
+    expect(data.savedOnThisPhone).toEqual({
+      'safetyPlan:guest': { reasons: ['Katten'] },
+      'substanceLog:guest': [{ id: '1', substance: 'alcohol' }],
+    });
+    expect(getDoc).not.toHaveBeenCalled();
+    expect(getDocs).not.toHaveBeenCalled();
+  });
+
   test('rensa telefonen tar bara appens egna nycklar', async () => {
     await AsyncStorage.setItem('firstAidChecklist:prepare:u1', '[1]');
     await AsyncStorage.setItem('childPlan:u2', '{}');
@@ -149,18 +172,48 @@ describe('Inställningar', () => {
   const navigation = { navigate: jest.fn(), popToTop: jest.fn() } as any;
   const route = { key: 's', name: 'Settings' } as any;
 
-  test('utan konto: uppmaning att logga in, men integritetspolicy och rensning finns', async () => {
+  test('utan konton (första versionen): ingen inloggning, men ladda ner, rensa och integritetspolicy finns', async () => {
+    await AsyncStorage.setItem('safetyPlan:guest', JSON.stringify({ reasons: ['Katten'] }));
+    const shareSpy = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' } as any);
     let r!: ReactTestRenderer.ReactTestRenderer;
-    await ReactTestRenderer.act(() => {
+    await ReactTestRenderer.act(async () => {
       r = ReactTestRenderer.create(<SettingsScreen navigation={navigation} route={route} />);
     });
-    expect(texts(r)).toContain('Logga in för att hantera ditt konto och din sparade data');
+    const t = texts(r);
+    expect(t.some((x) => x.startsWith('Logga in'))).toBe(false);
+    expect(t).not.toContain('Konto');
+    expect(t).not.toContain('Samtycke');
+    expect(t).toContain('Dina data');
+    // "Rensa" finns en gång, under Dina data.
+    expect(r.root.findAll((n) => n.props.accessibilityLabel === 'Rensa data på den här telefonen' && typeof n.props.onPress === 'function')).toHaveLength(1);
+
+    await ReactTestRenderer.act(async () => {
+      await byLabel(r, 'Ladda ner mina data').props.onPress();
+    });
+    const shared = JSON.parse((shareSpy.mock.calls[0][0] as any).message);
+    expect(shared.savedOnThisPhone['safetyPlan:guest']).toEqual({ reasons: ['Katten'] });
+    expect(getDocs).not.toHaveBeenCalled();
+
     await ReactTestRenderer.act(() => byLabel(r, 'Integritetspolicy').props.onPress());
     expect(navigation.navigate).toHaveBeenCalledWith('Privacy Policy');
     await ReactTestRenderer.act(() => r.unmount());
   });
 
-  test('inloggad: ladda ner data delas som JSON, och radera konto kräver lösenord', async () => {
+  test('med konton men utloggad: uppmaning att logga in, men integritetspolicy och rensning finns', async () => {
+    mockAccounts = true;
+    let r!: ReactTestRenderer.ReactTestRenderer;
+    await ReactTestRenderer.act(() => {
+      r = ReactTestRenderer.create(<SettingsScreen navigation={navigation} route={route} />);
+    });
+    expect(texts(r)).toContain('Logga in för att hantera ditt konto och din sparade data');
+    expect(byLabel(r, 'Rensa data på den här telefonen')).toBeDefined();
+    await ReactTestRenderer.act(() => byLabel(r, 'Integritetspolicy').props.onPress());
+    expect(navigation.navigate).toHaveBeenCalledWith('Privacy Policy');
+    await ReactTestRenderer.act(() => r.unmount());
+  });
+
+  test('med konton och inloggad: ladda ner data delas som JSON, och radera konto kräver lösenord', async () => {
+    mockAccounts = true;
     mockUser = user;
     const shareSpy = jest.spyOn(Share, 'share').mockResolvedValue({ action: 'sharedAction' } as any);
     let r!: ReactTestRenderer.ReactTestRenderer;

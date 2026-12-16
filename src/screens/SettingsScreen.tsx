@@ -16,6 +16,7 @@ import type { StackScreenProps } from '@react-navigation/stack';
 import { sendPasswordResetEmail, signOut, updateProfile } from 'firebase/auth';
 import { auth } from '../../firebaseConfig';
 import { useAuth } from '../auth/AuthContext';
+import { ACCOUNTS_ENABLED } from '../auth/accounts';
 import AppearancePicker from '../components/AppearancePicker';
 import DvHiddenSwitch from '../components/DvHiddenSwitch';
 import ReminderSettings from '../components/ReminderSettings';
@@ -28,7 +29,7 @@ import { canOverrideTier } from '../access/override';
 import { TIER_LABEL } from '../access/tiers';
 import { LoginPrompt } from '../components/RequireAuth';
 import { PRIVACY_VERSION } from '../data/privacyPolicy';
-import { clearLocalData, deleteAccount, deleteUserData, exportUserData, loadConsent } from '../data/userData';
+import { clearLocalData, deleteAccount, deleteUserData, exportLocalData, exportUserData, loadConsent } from '../data/userData';
 import type { RootStackParamList } from '../navigation/types';
 import { type Colors, radius, spacing } from '../theme';
 import { useStyles, useTheme } from '../ThemeContext';
@@ -102,6 +103,14 @@ export default function SettingsScreen({ navigation }: Props) {
       return { ok: true, text: 'Din data är exporterad. Spara den på ett säkert ställe – den innehåller känsliga uppgifter.' };
     });
 
+  // Utan konton: allt som finns sparat på telefonen.
+  const downloadLocal = () =>
+    run('export', async () => {
+      const data = await exportLocalData();
+      await Share.share({ title: 'Mina data', message: JSON.stringify(data, null, 2) });
+      return { ok: true, text: 'Din data är exporterad. Spara den på ett säkert ställe – den kan innehålla känsliga uppgifter.' };
+    });
+
   const confirmDeleteData = () =>
     Alert.alert(
       'Radera all din data?',
@@ -133,7 +142,7 @@ export default function SettingsScreen({ navigation }: Props) {
     });
 
   const clearPhone = () =>
-    Alert.alert('Rensa data på telefonen?', 'Checklistor, testresultat och lokala kopior av planer tas bort från den här telefonen.', [
+    Alert.alert('Rensa data på telefonen?', 'Planer, loggar, checklistor och testresultat tas bort från den här telefonen. Det går inte att ångra.', [
       { text: 'Avbryt', style: 'cancel' },
       {
         text: 'Rensa',
@@ -151,7 +160,19 @@ export default function SettingsScreen({ navigation }: Props) {
       <ScrollView style={styles.screen} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         {msg && <Text style={[styles.notice, msg.ok ? styles.ok : styles.err]} accessibilityLiveRegion="polite">{msg.text}</Text>}
 
-        {!user ? (
+        {!ACCOUNTS_ENABLED ? (
+          <>
+            <Text style={styles.section}>Dina data</Text>
+            <View style={styles.card}>
+              <Text style={styles.cardText}>
+                Allt du sparar i appen finns bara på den här telefonen – aldrig i molnet. Du kan när som helst få ut det,
+                eller radera det.
+              </Text>
+              <Row label="Ladda ner mina data" sub="Allt som är sparat på telefonen, som en fil (JSON)" onPress={downloadLocal} busy={busy === 'export'} />
+              <Row label="Rensa data på den här telefonen" sub="Planer, loggar, checklistor och testresultat" onPress={clearPhone} busy={busy === 'clear'} danger />
+            </View>
+          </>
+        ) : !user ? (
           <LoginPrompt reason="hantera ditt konto och din sparade data" />
         ) : (
           <>
@@ -264,7 +285,9 @@ export default function SettingsScreen({ navigation }: Props) {
         <Text style={styles.section}>Integritet</Text>
         <View style={styles.card}>
           <Row label="Integritetspolicy" sub="Hur vi hanterar dina uppgifter" onPress={() => navigation.navigate('Privacy Policy')} />
-          <Row label="Rensa data på den här telefonen" sub="Checklistor, testresultat och lokala kopior" onPress={clearPhone} busy={busy === 'clear'} />
+          {ACCOUNTS_ENABLED && (
+            <Row label="Rensa data på den här telefonen" sub="Planer, loggar, checklistor och testresultat" onPress={clearPhone} busy={busy === 'clear'} />
+          )}
         </View>
 
         <Text style={styles.section}>Om appen</Text>

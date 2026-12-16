@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useAuth } from '../auth/AuthContext';
+import { ACCOUNTS_ENABLED } from '../auth/accounts';
 import type { RootStackParamList } from '../navigation/types';
 import { type Colors, radius, spacing } from '../theme';
 import { useStyles } from '../ThemeContext';
@@ -27,7 +28,7 @@ export function withAuth<P extends object>(Screen: React.ComponentType<P>, reaso
     if (user) return <Screen {...props} />;
     return (
       <ScrollView style={styles.screen} contentContainerStyle={styles.scroll}>
-        <LoginPrompt reason={reason} />
+        {ACCOUNTS_ENABLED ? <LoginPrompt reason={reason} /> : <ComingLater />}
       </ScrollView>
     );
   }
@@ -35,7 +36,25 @@ export function withAuth<P extends object>(Screen: React.ComponentType<P>, reaso
   return Gated;
 }
 
+/** Visas i stället för inloggningen när appen saknar konton (ACCOUNTS_ENABLED = false). */
+function ComingLater() {
+  const styles = useStyles(makeStyles);
+  return (
+    <View style={styles.card}>
+      <Text style={styles.emoji}>🌱</Text>
+      <Text style={styles.title}>Kommer i en senare version</Text>
+      <Text style={styles.text}>Den här delen behöver kunna spara din historik och finns inte med än. Allt annat i appen fungerar som vanligt.</Text>
+    </View>
+  );
+}
+
+/** Uppmaning att logga in. Ritar ingenting när appen saknar konton (ACCOUNTS_ENABLED = false). */
 export function LoginPrompt({ reason }: { reason: string }) {
+  if (!ACCOUNTS_ENABLED) return null;
+  return <LoginPromptCard reason={reason} />;
+}
+
+function LoginPromptCard({ reason }: { reason: string }) {
   const styles = useStyles(makeStyles);
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   return (
