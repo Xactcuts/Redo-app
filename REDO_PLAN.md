@@ -364,7 +364,7 @@ orgs/{orgId}/pulse/{weekId}  { counts: {...} }       // bara sammanställt, se n
 
 ---
 
-## Fas 4 – Nya moduler efter lansering av gratisversionen (förslag 2026-12-15)
+## Fas 6 – Nya modulförslag (2026-12-15)
 
 > **Status:** förslag, inte beslutat. Inget byggs förrän gratisversionen är publicerad på Google Play.
 > Nivån för varje modul är ett förslag; Ronnie beslutar när modulen byggs. Krisinnehåll följer regeln att det som behövs i en akut situation alltid är gratis (`ALWAYS_FREE`).
@@ -374,39 +374,31 @@ orgs/{orgId}/pulse/{weekId}  { counts: {...} }       // bara sammanställt, se n
 
 | # | Modul | Var | Nivå (förslag) | Innehåll | Källa | Prio |
 |---|---|---|---|---|---|---|
-| 57 | Offline-läge | Hela appen | Gratis | Allt krisinnehåll (texter, checklistor, stödlinjer, Nödkort) fungerar utan nät. Visa tydligt när appen är offline och när innehållet senast uppdaterades. | – | 1 |
-| 58 | Strömavbrott steg för steg | Ny flik i Home Preparedness | Gratis | Första timmen, första dygnet, första veckan. Mat i kyl och frys, värme, ljus, kommunikation, vatten. | MCF, Livsmedelsverket. `// GRANSKA` | 2 |
-| 59 | Radio vid kris | Ny sektion i VMA | Gratis | Lyssna på P4 vid kris. P4-frekvens per region. Batteri- och vevradio. | Sveriges Radio, MCF. `// GRANSKA` | 2 |
-| 60 | Pågående dödligt våld | Ny skärm | Gratis (`ALWAYS_FREE`) | Myndigheternas råd: fly, sätt dig i säkerhet, larma 112. Ingen detalj om gärningsmän eller metoder. | Polisen. `// GRANSKA` | 2 |
-| 61 | Hjärtstartare i närheten | Ny sektion i CPR | Gratis (`ALWAYS_FREE`) | Länk till Hjärtstartarregistret / karta över närmaste hjärtstartare. | Hjärtstartarregistret | 2 |
-| 62 | Husdjur i kris | Ny flik i Home Preparedness | Gratis | Förråd för djur, evakuering med djur, djur vid strömavbrott och kyla. | Jordbruksverket, MCF. `// GRANSKA` | 3 |
-| 63 | Fler språk och lättläst svenska | Hela appen (krisinnehåll först) | Gratis | Engelska, arabiska, ukrainska, somaliska m.fl. samt lättläst svenska. Börja med `ALWAYS_FREE`-skärmarna. | MCF:s broschyr finns på flera språk | 1 |
-
-Redan planerat sedan tidigare (oförändrat): nödvattenkarta per kommun, rapportera misstänkt aktivitet (Försvarsmakten, Kustbevakningen m.fl.), varningstecken på värvningsförsök på arbetsplatser, förslag från användare i appen, #47 Cybersäkerhet hemma.
+| 58 | Radio vid kris | Ny sektion i VMA | Gratis | Lyssna på P4 vid kris. P4-frekvens per region. Batteri- och vevradio. | Sveriges Radio, MCF. `// GRANSKA` | 2 |
+| 59 | Pågående dödligt våld | Ny skärm | Gratis (`ALWAYS_FREE`) | Myndigheternas råd: fly, sätt dig i säkerhet, larma 112. Ingen detalj om gärningsmän eller metoder. | Polisen. `// GRANSKA` | 2 |
 
 ### Premium – verktyg och bekvämlighet
 
 | # | Modul | Var | Nivå (förslag) | Innehåll | Prio |
 |---|---|---|---|---|---|
-| 64 | Påminnelser | Ny skärm + notiser | Premium | Byt vatten, kolla batterier, testa brandvarnaren, provlarm (första helgfria måndagen i mars, juni, september och december kl. 15). Användaren väljer vilka. Sparas lokalt. | 1 |
-| 65 | Hemförrådet | Ny skärm | Premium | Lista över förrådet med bäst före-datum och kalkylator: "en vecka för X vuxna och Y barn = …". Sparas lokalt. | 2 |
-| 66 | Evakueringsväska | Ny skärm | Premium | Personlig checklista per familjemedlem. | 2 |
-| 67 | Beredskap på 52 veckor | Ny skärm | Premium | Ett litet steg i veckan, med framsteg. Ger återkommande användning. | 3 |
-| 68 | Dela krisplanen | Family Plan | Premium | Dela familjens krisplan, mötesplatser och kontaktkort med familjemedlemmar. Kräver beslut om lagring och integritet först. | 3 |
+| 60 | Utökade påminnelser | Ny skärm + notiser | Premium | Bygger på #38 Säsongspåminnelser (gratis, beslut 2026-12-13). Premium ger egna påminnelser och påminnelser om bäst före-datum från #61 Hemförrådet. | 1 |
+| 61 | Hemförrådet | Ny skärm | Premium | Lista över förrådet med bäst före-datum och kalkylator: "en vecka för X vuxna och Y barn = …". Sparas lokalt. | 2 |
+| 62 | Beredskap på 52 veckor | Ny skärm | Premium | Ett litet steg i veckan, med framsteg. Ger återkommande användning. | 3 |
+| 63 | Dela krisplanen | Family Plan | Premium | Dela familjens krisplan, mötesplatser och kontaktkort med familjemedlemmar. Kräver beslut om lagring och integritet först. | 3 |
 
 ### Enterprise
 
 | # | Modul | Nivå | Innehåll | Prio |
 |---|---|---|---|---|
-| 69 | Övningsläge | Enterprise | Testa larm utan att det blir ett riktigt larm. Visa svarstider efteråt. | 2 |
-| 70 | Kvittens på rutiner | Enterprise | Personalen bekräftar att de läst krisplan eller utrymningsrutin. | 3 |
-| 71 | Krisledningsstöd | Enterprise | Checklistor för den som leder arbetet när något händer. | 3 |
+| 64 | Övningsläge | Enterprise | Testa larm utan att det blir ett riktigt larm. Visa svarstider efteråt. | 2 |
+| 65 | Kvittens på rutiner | Enterprise | Personalen bekräftar att de läst krisplan eller utrymningsrutin. | 3 |
+| 66 | Krisledningsstöd | Enterprise | Checklistor för den som leder arbetet när något händer. | 3 |
 
 ### Under utredning – partnerlänkar till butiker
 
 | # | Modul | Nivå | Innehåll | Prio |
 |---|---|---|---|---|
-| 72 | Köp det du saknar | Gratis att se | Länkar från checklistor (hemförråd, vinterkit, evakueringsväska) till butiker som säljer produkterna, via affiliate-avtal med provision på förmedlad försäljning. | 3 |
+| 67 | Köp det du saknar | Gratis att se | Länkar från checklistor (hemförråd, vinterkit, evakueringsväska) till butiker som säljer produkterna, via affiliate-avtal med provision på förmedlad försäljning. | 3 |
 
 Villkor om modulen byggs (beslutas innan):
 - **Aldrig i krisinnehåll.** Inga butikslänkar i `ALWAYS_FREE`-skärmar, VMA, Krisresurser, Självskada, Våld i nära relationer, Nödkort eller andra akuta lägen. Bara i planerande checklistor.
