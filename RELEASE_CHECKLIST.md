@@ -28,7 +28,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 
 **Claude Code**
 - ~~Fyll i `firebaseConfig.js` lokalt när projektet finns (5. Firebase)~~ Väntar till efter första versionen (beslut 2026-12-16).
-- Skriv om integritetspolicyn för en app utan konton (3. Integritetspolicy och dataskydd) – väntar på ägarens ok.
+- ~~Skriv om integritetspolicyn för en app utan konton (3. Integritetspolicy och dataskydd)~~ Klart 2026-12-16 (`PRIVACY_VERSION = '2026-12-16'`).
 - Ta reda på villkor och serverplats för Overpass, OpenFreeMap och Mapzen/AWS, och hur länge Google sparar säkerhetskopior. Fyll i policyn, kontrollera att inga hakparenteser är kvar och höj `PRIVACY_VERSION` (3. Integritetspolicy och dataskydd)
 - ~~Kontrollera alla stödlinjenummer mot 1177~~ Klart 2026-12-13: alla nummer stämmer, Jourhavande medmänniska och BRIS öppettider rättade. Ägaren kontrollerar i webbläsare: Säkerhetspolisen 010-568 70 00, Giftinformation 010-456 67 00 och 113 13 (gick inte att kontrollera automatiskt).
 - Kontrollera med grep att inget KONTROLLERA eller GRANSKA är kvar, eller att det som är kvar är daterat (6. KONTROLLERA och GRANSKA)
@@ -60,7 +60,8 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 
 ## 3. Integritetspolicy och dataskydd
 
-- [ ] **Skriv om policyn för första versionen utan konton** (beslut 2026-12-16). Avsnitten om konto, Firestore, `eur3`, USA-överföringen, säkerhetskopior och 24 månader tas bort eller skrivs om. Barn och unga får ingen åldersgräns för konto. Positionen och Tipsa oss är oförändrade. Höj `PRIVACY_VERSION` efteråt. Det som gäller konton sparas till när Firebase kopplas in.
+- [x] **Skriv om policyn för första versionen utan konton** (beslut 2026-12-16). Klart 2026-12-16, läst av ägaren i appen, `PRIVACY_VERSION` höjd till `2026-12-16`. Kontoavsnitten ligger ordagrant i `ACCOUNT_SECTIONS` (visas inte) och ska tillbaka när Firebase kopplas in.
+- [ ] Rättslig grund för mejlen i Tipsa oss: fyll i `[Ange rättslig grund]` – `// KONTROLLERA: jurist` i `src/data/privacyPolicy.ts`.
 
 - [ ] Fyll i alla `[hakparenteser]` i `src/data/privacyPolicy.ts` (delvis klart 2026-12-11, tre står kvar med `// KONTROLLERA`):
   - [x] `CONTROLLER`: Xactcuts AB, org.nr, kontakt@getredo.app och postadress. Ifyllt 2026-12-11.

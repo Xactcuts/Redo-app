@@ -13,9 +13,11 @@ import {
 } from 'firebase/auth';
 import { doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore';
 import { clearLocalData, deleteAccount, deleteUserData, exportLocalData, exportUserData } from '../src/data/userData';
-import { PRIVACY_VERSION } from '../src/data/privacyPolicy';
+import { ACCOUNT_SECTIONS, POLICY, PRIVACY_VERSION } from '../src/data/privacyPolicy';
 import LoginScreen from '../src/screens/LoginScreen';
 import SettingsScreen from '../src/screens/SettingsScreen';
+
+const fs = require('fs') as { readFileSync: (file: string, enc: string) => string };
 
 let mockUser: any = null;
 jest.mock('../src/auth/AuthContext', () => ({
@@ -129,6 +131,42 @@ describe('userData', () => {
     await AsyncStorage.setItem('firebase:authUser:x', 'behålls');
     expect(await clearLocalData()).toBe(2);
     expect(await AsyncStorage.getItem('firebase:authUser:x')).toBe('behålls');
+  });
+});
+
+describe('Integritetspolicyn för första versionen utan konton (beslut 2026-12-16)', () => {
+  const shown = JSON.stringify(POLICY);
+
+  test('policyn som visas nämner inte konton, Firebase eller Firestore', () => {
+    expect(shown).not.toMatch(/Firebase|Firestore|eur3|skapa ett konto|ditt konto|samtycke/i);
+    expect(POLICY.map((s) => s.title)).toEqual(
+      expect.arrayContaining(['Det du sparar finns bara på din telefon', 'Din position', 'Om du tipsar oss', 'Dina rättigheter']),
+    );
+    expect(shown).toContain('Appen har inga konton.');
+    expect(shown).toContain('Jag är i säkerhet:');
+    expect(shown).toContain('Sms:et skickas från din egen telefon till de kontakter du själv väljer, och aldrig till oss.');
+    expect(shown).toContain('Vatten i kris:');
+  });
+
+  test('kontoavsnitten finns kvar i ACCOUNT_SECTIONS och visas inte', () => {
+    const saved = JSON.stringify(ACCOUNT_SECTIONS);
+    expect(saved).toContain('Vilka uppgifter sparar vi om du skapar ett konto?');
+    expect(saved).toContain('eur3');
+    expect(saved).toContain('Säkerhetskopior hos leverantören rensas inom [ange tid');
+    for (const s of ACCOUNT_SECTIONS.slice(0, 4)) {
+      expect(POLICY.map((p) => p.title)).not.toContain(s.title);
+    }
+  });
+
+  test('platshållarna finns kvar och är märkta KONTROLLERA', () => {
+    const src = fs.readFileSync('src/data/privacyPolicy.ts', 'utf8');
+    expect(src).toMatch(/KONTROLLERA: Overpass/);
+    expect(src).toMatch(/KONTROLLERA: OpenFreeMaps och AWS/);
+    expect(src).toMatch(/KONTROLLERA: hur länge Google sparar raderad Firestore-data i säkerhetskopior/);
+    expect(src).toMatch(/KONTROLLERA: jurist/);
+    expect(shown).toContain('[Ange rättslig grund]');
+    expect(shown).toContain('[Kontrollera tjänstens villkor och var servrarna finns.]');
+    expect(shown).toContain('[Kontrollera tjänsternas villkor och var servrarna finns.]');
   });
 });
 
