@@ -92,7 +92,6 @@ const StressManagement = gated('Stress Management', StressManagementScreen, 'han
 const Volunteering = gated('Volunteering', VolunteeringScreen, 'hitta din roll');
 const TotalDefence = gated('Total Defence', TotalDefenceScreen, 'totalförsvarsplikt');
 const SourceCriticism = gated('Source Criticism', SourceCriticismScreen, 'källkritik');
-const RightOfAccess = gated('Right Of Access', RightOfAccessScreen, 'allemansrätten');
 const Scams = gated('Scams', ScamsScreen, 'råden om bedrägerier');
 const MoodTracking = gated('Mood Tracking', MoodTrackingScreen);
 const ConflictResolution = gated('Conflict Resolution', ConflictResolutionScreen);
@@ -204,7 +203,7 @@ function RootNavigator() {
             <Stack.Screen name="Source Criticism" component={SourceCriticism} options={{ title: 'Källkritik' }} />
             <Stack.Screen name="Report Deviation" component={ReportDeviationScreen} options={{ title: 'Rapportera det som avviker' }} />
             <Stack.Screen name="Ice Safety" component={IceSafetyScreen} options={{ title: 'Isvett' }} />
-            <Stack.Screen name="Right Of Access" component={RightOfAccess} options={{ title: 'Allemansrätten' }} />
+            <Stack.Screen name="Right Of Access" component={RightOfAccessScreen} options={{ title: 'Allemansrätten' }} />
             <Stack.Screen name="Lost" component={LostScreen} options={{ title: 'Gå vilse' }} />
             <Stack.Screen name="Scams" component={Scams} options={{ title: 'Bedrägerier' }} />
             <Stack.Screen name="Domestic Violence" component={DomesticViolenceScreen} options={{ title: 'Våld i nära relationer' }} />

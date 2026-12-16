@@ -17,8 +17,10 @@
 //   och muskelavslappning kräver Premium.
 // Uppdelning Gratis/Premium (beslut 2026-12-15, gren tier-split): allt i ALWAYS_FREE förblir gratis, och
 // Känsloövningar (barn och unga) ligger i ALWAYS_FREE. Familjens krisplan, Hantera stress, Hitta din roll,
-// Totalförsvarsplikt, Källkritik, Allemansrätten och Bedrägerier kräver Premium. Länkar dit från gratisskärmar
+// Totalförsvarsplikt, Källkritik och Bedrägerier kräver Premium. Länkar dit från gratisskärmar
 // visar LockedLinkHint (src/components/RequireTier.tsx), och skärmen visar UpgradePrompt – aldrig en död länk.
+// - Allemansrätten är gratis igen (beslut 2026-12-16). Före turen, Råd i fjällen, Isen/Utrustning och
+//   fjällkartan i Friluftsliv kräver fortfarande Premium.
 // Lär dig mer: alla artiklar är gratis, bara fliken Videor kräver Premium (FEATURE_TIER.videos).
 import type { RootStackParamList } from '../navigation/types';
 
@@ -35,7 +37,7 @@ export const TIER_LABEL: Record<Tier, string> = { free: 'Gratis', premium: 'Prem
 export const TIER_PERKS: Record<Tier, string> = {
   free: 'Krisstöd, stödlinjer, psykisk ohälsa, stöd för barn och unga, första hjälpen, HLR, hemberedskap, bilen på vintern, visselblåsning och allt som behövs i en akut situation. Alltid gratis.',
   premium:
-    'Humördagbok, fler självhjälpsövningar, videor i Lär dig mer, stresshantering, stöd vid ensamhet och konflikter, och Min trygga krets. Beredskap: familjens krisplan, källkritik, bedrägerier, totalförsvarsplikt och hitta din roll. Friluftsliv: fjällkarta, allemansrätten, packlistor och råd i fjällen och på isen. För chefer och företagare: hållbart ledarskap, före och efter arbetet och stöd som chef i kris.',
+    'Humördagbok, fler självhjälpsövningar, videor i Lär dig mer, stresshantering, stöd vid ensamhet och konflikter, och Min trygga krets. Beredskap: familjens krisplan, källkritik, bedrägerier, totalförsvarsplikt och hitta din roll. Friluftsliv: fjällkarta, packlistor och råd i fjällen och på isen. För chefer och företagare: hållbart ledarskap, före och efter arbetet och stöd som chef i kris.',
   enterprise: 'Allt i Premium, anpassat för er organisation: larmcentral, egna kontaktvägar och egna moduler. Via avtal med REDO.',
 };
 
@@ -79,6 +81,8 @@ export const MODULE_TIER: Record<Route, Tier> = {
   'Water Crisis': 'free',
   'Water Site': 'free',
   'Domestic Violence': 'free',
+  // Allemansrätten: gratis igen (beslut 2026-12-16).
+  'Right Of Access': 'free',
   // Delvis spärrade inne i skärmen (se FEATURE_TIER):
   'Self-Help Exercises': 'free',
   'Mountain Safety': 'free',
@@ -101,7 +105,6 @@ export const MODULE_TIER: Record<Route, Tier> = {
   Volunteering: 'premium',
   'Total Defence': 'premium',
   'Source Criticism': 'premium',
-  'Right Of Access': 'premium',
   Scams: 'premium',
 
   'Alarm Center': 'enterprise',

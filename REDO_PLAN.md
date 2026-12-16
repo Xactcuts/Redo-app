@@ -54,10 +54,10 @@ Gäller före tabellerna längre ner i planen. Källan för de byggda skärmarna
 | Nivå | Skärmar |
 |---|---|
 | **Gratis, får aldrig låsas** (`ALWAYS_FREE`) | Crisis Resources, Vulnerability, Self-Harm, Mental Health, Child Support, Parent Support, Emotion Exercises (beslut 2026-12-15), Shelter, Help Someone, Domestic Violence, First Aid, CPR (även röstguide och hjärtstartare), ICE Card, Home Preparedness, Winter Car, Substance Abuse, Sea Rescue, Walk Safe, Natural Hazards, Road Safety, Situation, Safe Message, Home Fire, Warning Signals, Lost, Water Crisis, Water Site, Whistleblower, Report Deviation |
-| **Gratis** | Login, Home, Settings, Privacy Policy, Upgrade |
+| **Gratis** | Login, Home, Settings, Privacy Policy, Upgrade, Right Of Access (gratis igen, beslut 2026-12-16) |
 | **Gratis att öppna, delar kräver Premium** (`FEATURE_TIER`) | Self-Help Exercises (andning och jordning gratis, meditation och muskelavslappning Premium), Mountain Safety (Larma gratis, Före turen och Råd i fjällen Premium), Ice Safety (Om du går igenom och Hjälpa någon gratis, Isen och Utrustning Premium), Winter Car (fliken Elbil Premium), Parent Support (Förbered samtalet Premium), Crisis Management (kollega och medmänniska gratis, chef Premium), Educational Resources (alla artiklar gratis, fliken Videor Premium – `FEATURE_TIER.videos`, beslut 2026-12-15) |
 | **Premium** | Mood Tracking, Trail Map, Safe Circle, Conflict Resolution, Loneliness (stödlinjerna syns alltid, `INNER_GATED`), Leadership Strategies, Work Safety |
-| **Premium, flyttade från Gratis 2026-12-15** | Family Plan, Stress Management, Volunteering, Total Defence, Source Criticism, Right Of Access, Scams |
+| **Premium, flyttade från Gratis 2026-12-15** | Family Plan, Stress Management, Volunteering, Total Defence, Source Criticism, Scams. Right Of Access flyttades hit 2026-12-15 men är gratis igen (beslut 2026-12-16) |
 | **Enterprise** | Alarm Center, Alarm Demo, Alarm Building |
 
 ### Moduler som inte är byggda

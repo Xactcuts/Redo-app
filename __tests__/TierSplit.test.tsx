@@ -59,7 +59,6 @@ const MOVED_TO_PREMIUM: Route[] = [
   'Volunteering',
   'Total Defence',
   'Source Criticism',
-  'Right Of Access',
   'Scams',
 ];
 
@@ -75,6 +74,8 @@ const FREE_OUTSIDE_ALWAYS_FREE: Route[] = [
   'Mountain Safety',
   'Ice Safety',
   'Crisis Management',
+  // Allemansrätten: gratis igen (beslut 2026-12-16).
+  'Right Of Access',
 ];
 
 test('de beslutade gratismodulerna är öppna på alla nivåer', () => {
@@ -88,14 +89,24 @@ test('Känsloövningar ligger i ALWAYS_FREE', () => {
   expect(ALWAYS_FREE).toContain('Emotion Exercises');
 });
 
-test('de sju flyttade skärmarna kräver Premium och ligger inte i ALWAYS_FREE', () => {
-  expect(MOVED_TO_PREMIUM).toHaveLength(7);
+test('de sex flyttade skärmarna kräver Premium och ligger inte i ALWAYS_FREE', () => {
+  expect(MOVED_TO_PREMIUM).toHaveLength(6);
   for (const r of MOVED_TO_PREMIUM) {
     expect(MODULE_TIER[r]).toBe('premium');
     expect(ALWAYS_FREE).not.toContain(r);
     expect(INNER_GATED).not.toContain(r);
     expect(TIERS.map((t) => hasAccess(t, r))).toEqual([false, true, true]);
   }
+});
+
+test('Friluftsliv: Allemansrätten är gratis, men Före turen, Råd i fjällen, Isen/Utrustning och fjällkartan kräver Premium', () => {
+  expect(MODULE_TIER['Right Of Access']).toBe('free');
+  expect(ALWAYS_FREE).not.toContain('Right Of Access');
+  expect(FEATURE_TIER.mountainPrep).toBe('premium');
+  expect(FEATURE_TIER.mountainAdvice).toBe('premium');
+  expect(FEATURE_TIER.iceSafety).toBe('premium');
+  expect(MODULE_TIER['Trail Map']).toBe('premium');
+  expect(TIER_PERKS.premium).toContain('Friluftsliv: fjällkarta, packlistor och råd i fjällen och på isen.');
 });
 
 test('allt som är gratis ligger antingen i ALWAYS_FREE eller i den beslutade listan', () => {

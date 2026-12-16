@@ -7,7 +7,7 @@ import { Linking } from 'react-native';
 import ReactTestRenderer from 'react-test-renderer';
 import RightOfAccessScreen from '../src/screens/RightOfAccessScreen';
 import { ACCESS_LINKS, ACCESS_SECTIONS, FIRE_RULES } from '../src/data/rightOfAccess';
-import { MODULE_TIER } from '../src/access/tiers';
+import { hasAccess, MODULE_TIER, TIER_PERKS, TIERS } from '../src/access/tiers';
 import { TOOL_GROUPS } from '../src/screens/HomeScreen';
 
 jest.useFakeTimers();
@@ -15,8 +15,10 @@ jest.useFakeTimers();
 const texts = (r: ReactTestRenderer.ReactTestRenderer) =>
   r.root.findAll((n) => typeof n.type === 'string' && typeof n.props.children === 'string').map((n) => n.props.children as string);
 
-test('Premium (beslut 2026-12-15), i Friluftsliv tillsammans med Isvett, och alla länkar går till https', () => {
-  expect(MODULE_TIER['Right Of Access']).toBe('premium');
+test('gratis (beslut 2026-12-16), i Friluftsliv tillsammans med Isvett, och alla länkar går till https', () => {
+  expect(MODULE_TIER['Right Of Access']).toBe('free');
+  for (const t of TIERS) expect(hasAccess(t, 'Right Of Access')).toBe(true);
+  expect(TIER_PERKS.premium).not.toMatch(/allemansrätt/i);
   const outdoor = TOOL_GROUPS.find((g) => g.title === 'Friluftsliv')!;
   expect(outdoor.tools.map((t) => t.route)).toEqual(expect.arrayContaining(['Ice Safety', 'Right Of Access']));
   for (const l of ACCESS_LINKS) expect(l.url.startsWith('https://')).toBe(true);

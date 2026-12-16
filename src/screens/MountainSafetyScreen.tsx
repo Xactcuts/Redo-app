@@ -140,7 +140,6 @@ export default function MountainSafetyScreen({ navigation, route }: Props) {
       >
         <Text style={styles.volunteerText}>Allemansrätten och eldning ›</Text>
         <Text style={styles.volunteerSub}>Tälta, elda och ha hund med dig i naturen</Text>
-        <LockedLinkHint route="Right Of Access" />
       </Pressable>
       <Pressable
         onPress={() => navigation.navigate('Volunteering', { category: 'search' })}
