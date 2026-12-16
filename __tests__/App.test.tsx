@@ -16,6 +16,8 @@ jest.mock('../src/auth/accounts', () => ({
   get ACCOUNTS_ENABLED() {
     return mockAccounts;
   },
+  ACCOUNT_ONLY_ROUTES: ['Mood Tracking'],
+  isRouteShown: (route: string) => mockAccounts || route !== 'Mood Tracking',
 }));
 beforeEach(() => {
   mockAccounts = false;

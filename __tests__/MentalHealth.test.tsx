@@ -57,8 +57,8 @@ test('ett område visar tecken, leder till verktyg och öppnar rätt artikel', a
   expect(navigation.setOptions).toHaveBeenLastCalledWith({ title: 'Nedstämdhet och depression' });
   expect(texts(r)).toContain('• Ingen lust till sådant du brukade tycka om');
 
-  await ReactTestRenderer.act(() => byText(r, 'Följ ditt mående i humördagboken').props.onPress());
-  expect(navigation.navigate).toHaveBeenCalledWith('Mood Tracking', undefined);
+  await ReactTestRenderer.act(() => byText(r, 'Guidad meditation').props.onPress());
+  expect(navigation.navigate).toHaveBeenCalledWith('Self-Help Exercises', { exercise: 'meditation' });
 
   await ReactTestRenderer.act(() => byText(r, '📖 Läs: Nedstämdhet och depression').props.onPress());
   expect(navigation.navigate).toHaveBeenCalledWith('Educational Resources', { articleId: 'depression' });

@@ -5,7 +5,7 @@ const index = buildIndex();
 const byId = (id: string) => index.find((e) => e.id === id)!;
 
 test('på gratisnivån är Premium-innehåll märkt', () => {
-  expect(lockedTier(byId('screen:Mood Tracking'), 'free')).toBe('premium');
+  expect(lockedTier(byId('screen:Family Plan'), 'free')).toBe('premium');
   expect(lockedTier(byId('screen:Trail Map'), 'free')).toBe('premium');
   // En flik med egen spärr i en öppen skärm.
   expect(lockedTier(byId('section:Self-Help Exercises:{"exercise":"meditation"}'), 'free')).toBe('premium');
@@ -26,5 +26,5 @@ test('krisinnehåll, stödlinjer och ALWAYS_FREE är aldrig låsta', () => {
 });
 
 test('låst innehåll visas ändå bland träffarna', () => {
-  expect(search('humördagbok', { index }).hits[0].id).toBe('screen:Mood Tracking');
+  expect(search('familjens krisplan', { index }).hits[0].id).toBe('screen:Family Plan');
 });

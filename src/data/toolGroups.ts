@@ -2,6 +2,7 @@
 // då kommer de också med i sökningen (src/search/searchIndex.ts) utan fler ändringar.
 // Alla skärmar i Akut hjälp ligger i ALWAYS_FREE och får aldrig låsas.
 import type { Route } from '../access/tiers';
+import { isRouteShown } from '../auth/accounts';
 
 export type Tool = {
   emoji: string;
@@ -24,7 +25,7 @@ export type ToolGroup = {
   tools: Tool[];
 };
 
-export const TOOL_GROUPS: ToolGroup[] = [
+const ALL_TOOL_GROUPS: ToolGroup[] = [
   {
     title: 'Akut hjälp',
     subtitle: 'När det gäller – här och nu',
@@ -129,3 +130,9 @@ export const TOOL_GROUPS: ToolGroup[] = [
     ],
   },
 ];
+
+/**
+ * Grupperna som visas. Skärmar som kräver konto (ACCOUNT_ONLY_ROUTES, t.ex. Humördagboken) tas bort så länge
+ * ACCOUNTS_ENABLED är false – på startsidan och i sökningen, som båda läser härifrån.
+ */
+export const TOOL_GROUPS: ToolGroup[] = ALL_TOOL_GROUPS.map((g) => ({ ...g, tools: g.tools.filter((t) => isRouteShown(t.route)) }));

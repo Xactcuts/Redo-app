@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
+import { isRouteShown } from '../auth/accounts';
 import HelplineList, { callHelpline } from '../components/HelplineList';
 import { LockedLinkHint } from '../components/RequireTier';
 import { ARTICLES, type ToolLink } from '../data/articles';
@@ -132,6 +133,9 @@ function UrgentBar({ onPress }: { onPress: () => void }) {
 function TopicView({ topic, onTool, onArticle, onBack }: { topic: Topic; onTool: (l: ToolLink) => void; onArticle: (id: string) => void; onBack: () => void }) {
   const styles = useStyles(makeStyles);
   const article = topic.articleId ? ARTICLES.find((a) => a.id === topic.articleId) : undefined;
+  // Verktyg som kräver konto (t.ex. Humördagboken) döljs så länge konton saknas (src/auth/accounts.ts).
+  const tools = topic.tools.filter((t) => isRouteShown(t.route));
+  const hasToolSection = tools.length > 0 || !!article || (topic.extraLinks?.length ?? 0) > 0;
   return (
     <>
       <View style={[styles.card, topic.urgent ? styles.heroUrgent : styles.hero]}>
@@ -163,8 +167,9 @@ function TopicView({ topic, onTool, onArticle, onBack }: { topic: Topic; onTool:
         </Section>
       )}
 
+      {hasToolSection && (
       <Section title="Det här kan du göra nu">
-        {topic.tools.map((t) => (
+        {tools.map((t) => (
           <Pressable key={t.label} onPress={() => onTool(t)} style={({ pressed }) => [styles.tool, pressed && styles.pressed]} accessibilityRole="button">
             <View style={styles.flex}>
               <Text style={styles.toolText}>{t.label}</Text>
@@ -189,6 +194,7 @@ function TopicView({ topic, onTool, onArticle, onBack }: { topic: Topic; onTool:
           </Pressable>
         ))}
       </Section>
+      )}
 
       {topic.sections?.map((sec) => (
         <Section key={sec.title} title={sec.title}>

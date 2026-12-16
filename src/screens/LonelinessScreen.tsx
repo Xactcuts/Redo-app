@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
+import { isRouteShown } from '../auth/accounts';
 import HelplineList from '../components/HelplineList';
 import { COMMUNITY, LONELINESS_LINES } from '../data/support';
 import type { RootStackParamList } from '../navigation/types';
@@ -39,6 +40,7 @@ export default function LonelinessScreen({ navigation }: Props) {
   const styles = useStyles(makeStyles);
   const [done, setDone] = useState<string[]>([]);
   const toggle = (s: string) => setDone((d) => (d.includes(s) ? d.filter((x) => x !== s) : [...d, s]));
+  const moodShown = isRouteShown('Mood Tracking');
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.scroll}>
@@ -68,7 +70,8 @@ export default function LonelinessScreen({ navigation }: Props) {
       </View>
 
       {/* Stödlinjerna ovan är alltid gratis. Verktygen nedan kräver Premium. */}
-      <RequireTier route="Loneliness" feature="små steg, tankar som hjälper och humördagboken">
+      {/* Humördagboken kräver konto och döljs så länge konton saknas (src/auth/accounts.ts). */}
+      <RequireTier route="Loneliness" feature={moodShown ? 'små steg, tankar som hjälper och humördagboken' : 'små steg och tankar som hjälper'}>
       <Text style={styles.sectionTitle}>Små steg idag</Text>
       <View style={styles.card}>
         <Text style={styles.cardText}>Välj ett eller två – det räcker. Bocka av när du har gjort dem.</Text>
@@ -102,6 +105,7 @@ export default function LonelinessScreen({ navigation }: Props) {
         </View>
       ))}
 
+      {moodShown && (
       <Pressable
         onPress={() => navigation.navigate('Mood Tracking')}
         style={({ pressed }) => [styles.card, styles.link, pressed && styles.pressed]}
@@ -114,6 +118,7 @@ export default function LonelinessScreen({ navigation }: Props) {
         </View>
         <Text style={styles.chevron}>›</Text>
       </Pressable>
+      )}
       </RequireTier>
 
       <Text style={styles.footer}>

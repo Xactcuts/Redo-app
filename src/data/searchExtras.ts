@@ -3,6 +3,7 @@
 // stödlinjer kommer med automatiskt. Här står flikar, skärmar som inte finns på startsidan, extra sökord
 // och krisorden. En ny flik eller ett nytt sökord är en rad.
 import type { FEATURE_TIER, Route } from '../access/tiers';
+import { ACCOUNT_ONLY_ROUTES, ACCOUNTS_ENABLED } from '../auth/accounts';
 import type { LINES } from './support';
 
 export type FeatureKey = keyof typeof FEATURE_TIER;
@@ -25,6 +26,8 @@ export const SEARCH_EXCLUDED: Route[] = [
   'Upgrade',
   // Vattenplatserna hittas via kommunväljaren i Vatten i kris.
   'Water Site',
+  // Skärmar som kräver konto (t.ex. Humördagboken) döljs så länge konton saknas (src/auth/accounts.ts).
+  ...(ACCOUNTS_ENABLED ? [] : ACCOUNT_ONLY_ROUTES),
 ];
 
 /** Krisinnehåll: får ett tillägg vid krisord och visas aldrig som låst. */

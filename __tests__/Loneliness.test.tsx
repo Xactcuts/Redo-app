@@ -50,10 +50,8 @@ test('visar anonyma samtal, gemenskap och små steg som går att bocka av', asyn
   await ReactTestRenderer.act(() => steps[1].props.onPress());
   expect(texts(r)).toContain('2 steg gjorda – det är värt att vara stolt över.');
 
-  // Länk till humördagboken
-  const mood = r.root.find((n) => typeof n.props.onPress === 'function' && n.findAll((c) => c.props.children === 'Följ hur du mår').length > 0);
-  await ReactTestRenderer.act(() => mood.props.onPress());
-  expect(navigation.navigate).toHaveBeenCalledWith('Mood Tracking');
+  // Humördagboken kräver konto och döljs i första versionen (ACCOUNTS_ENABLED = false).
+  expect(texts(r)).not.toContain('Följ hur du mår');
 
   await ReactTestRenderer.act(() => r.unmount());
 });
@@ -65,7 +63,7 @@ test('gratis: stödlinjerna syns, verktygen kräver Premium', async () => {
     r = ReactTestRenderer.create(<LonelinessScreen navigation={navigation} route={route} />);
   });
   expect(texts(r)).toEqual(expect.arrayContaining(['Jourhavande medmänniska', 'Äldrelinjen', 'Röda Korset']));
-  expect(texts(r)).toContain('Små steg, tankar som hjälper och humördagboken ingår i Premium');
+  expect(texts(r)).toContain('Små steg och tankar som hjälper ingår i Premium');
   expect(texts(r)).not.toContain('Små steg idag');
   await ReactTestRenderer.act(() => r.unmount());
 });

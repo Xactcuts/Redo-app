@@ -141,15 +141,15 @@ test('en stödlinje i träffarna ringer via ringfrågan, med öppettider', async
 
 test('Premium-innehåll är märkt på gratisnivån men inte med Premium', async () => {
   let r = await render();
-  await type(r, 'humördagbok');
-  expect(labels(r)).toContain('Humördagbok, Skärm, Må bättre · Taggar, anteckningar och veckoöversikt – kräver Premium');
+  await type(r, 'familjens krisplan');
+  expect(labels(r)).toContain('Familjens krisplan, Skärm, Hem och beredskap · Mötesplats, telefonnummer och vem som hämtar barnen – kräver Premium');
   expect(texts(r)).toContain('🔒 Premium');
   await ReactTestRenderer.act(async () => r.unmount());
 
   mockTier = 'premium';
   r = await render();
-  await type(r, 'humördagbok');
-  expect(labels(r)).toContain('Humördagbok, Skärm, Må bättre · Taggar, anteckningar och veckoöversikt');
+  await type(r, 'familjens krisplan');
+  expect(labels(r)).toContain('Familjens krisplan, Skärm, Hem och beredskap · Mötesplats, telefonnummer och vem som hämtar barnen');
   expect(texts(r)).not.toContain('🔒 Premium');
   await ReactTestRenderer.act(async () => r.unmount());
 });

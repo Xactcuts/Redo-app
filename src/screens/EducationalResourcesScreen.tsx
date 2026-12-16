@@ -3,6 +3,7 @@ import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-na
 import type { StackScreenProps } from '@react-navigation/stack';
 import { ARTICLES, CATEGORIES, VIDEO_SOURCES, readingMinutes, type Article, type Category } from '../data/articles';
 import { FEATURE_TIER } from '../access/tiers';
+import { isRouteShown } from '../auth/accounts';
 import RequireTier, { LockedLinkHint } from '../components/RequireTier';
 import type { RootStackParamList } from '../navigation/types';
 import { type Colors, radius, spacing, fonts } from '../theme';
@@ -26,7 +27,8 @@ export default function EducationalResourcesScreen({ navigation, route }: Props)
   const list = category ? ARTICLES.filter((a) => a.category === category) : ARTICLES;
 
   if (article) {
-    const tool = article.tool;
+    // Verktyg som kräver konto (t.ex. Humördagboken) döljs så länge konton saknas (src/auth/accounts.ts).
+    const tool = article.tool && isRouteShown(article.tool.route) ? article.tool : undefined;
     return (
       // Ny key per artikel → vyn börjar alltid längst upp.
       <ScrollView key={article.id} style={styles.screen} contentContainerStyle={styles.scroll}>
