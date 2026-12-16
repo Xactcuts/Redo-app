@@ -50,9 +50,9 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 
 - [x] Sätt `ALLOW_TIER_OVERRIDE = false` i `src/access/testBuild.ts`. Annars kan alla låsa upp alla nivåer. **Klart 2026-12-15** – kontrollera före varje publicering att den fortfarande är `false`.
   - Då försvinner också Testa nivåer och Demoposition i Inställningar, och versionsraden visar bara versionen, utan "· utvecklingsversion" (`canOverrideTier()`, testat i `__tests__/SettingsVersion.test.tsx`).
-- [ ] Bygg release (`cd android && gradlew assembleRelease`) och kontrollera i Inställningar att Testa nivåer, Demoposition och "utvecklingsversion" inte syns.
+- [x] Bygg release (`cd android && gradlew assembleRelease`) och kontrollera i Inställningar att Testa nivåer, Demoposition och "utvecklingsversion" inte syns. **Klart 2026-12-16, provat på telefon.**
 - [x] Larmmodulen (DEMO): ta ställning till om den ska finnas med i den publicerade appen. **Beslut 2026-12-16: nej** – larmet blir ett separat erbjudande till företag. Skärmarna, den dolda vägen, `src/alarm`, Kotlin-modulen och behörigheterna `USE_FULL_SCREEN_INTENT`, `ACCESS_NOTIFICATION_POLICY` och `WAKE_LOCK` är borttagna från `main`, och koden finns på grenen `enterprise-larm`. Nivån Företag visas inte på skärmen Nivåer (`SHOW_ENTERPRISE_TIER = false`).
-- [ ] Efter nästa release-bygge: kontrollera i det sammanslagna manifestet (`android/app/build/intermediates/merged_manifests/release/`) att `USE_FULL_SCREEN_INTENT`, `ACCESS_NOTIFICATION_POLICY` och `WAKE_LOCK` inte har kommit tillbaka från något bibliotek.
+- [x] Efter nästa release-bygge: kontrollera i det sammanslagna manifestet (`android/app/build/intermediates/merged_manifests/release/`) att `USE_FULL_SCREEN_INTENT`, `ACCESS_NOTIFICATION_POLICY` och `WAKE_LOCK` inte har kommit tillbaka från något bibliotek. **Klart 2026-12-16:** de tre behörigheterna saknas. Kvar finns `INTERNET`, platsbehörigheterna, `VIBRATE`, `POST_NOTIFICATIONS` och `RECEIVE_BOOT_COMPLETED`, samt `ACCESS_NETWORK_STATE` och `ACCESS_WIFI_STATE` från bibliotek.
 
 ## 2. Version
 
