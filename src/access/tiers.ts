@@ -35,7 +35,7 @@ export const TIER_LABEL: Record<Tier, string> = { free: 'Gratis', premium: 'Prem
 export const TIER_PERKS: Record<Tier, string> = {
   free: 'Krisstöd, stödlinjer, psykisk ohälsa, stöd för barn och unga, första hjälpen, HLR, hemberedskap, bilen på vintern, visselblåsning och allt som behövs i en akut situation. Alltid gratis.',
   premium:
-    'Humördagbok, fler självhjälpsövningar, videor, stresshantering, stöd vid ensamhet och konflikter, och Min trygga krets. Beredskap: familjens krisplan, källkritik, bedrägerier, totalförsvarsplikt och hitta din roll. Friluftsliv: fjällkarta, allemansrätten, packlistor och råd i fjällen och på isen. För chefer och företagare: hållbart ledarskap, före och efter arbetet och stöd som chef i kris.',
+    'Humördagbok, fler självhjälpsövningar, videor i Lär dig mer, stresshantering, stöd vid ensamhet och konflikter, och Min trygga krets. Beredskap: familjens krisplan, källkritik, bedrägerier, totalförsvarsplikt och hitta din roll. Friluftsliv: fjällkarta, allemansrätten, packlistor och råd i fjällen och på isen. För chefer och företagare: hållbart ledarskap, före och efter arbetet och stöd som chef i kris.',
   enterprise: 'Allt i Premium, anpassat för er organisation: larmcentral, egna kontaktvägar och egna moduler. Via avtal med REDO.',
 };
 
