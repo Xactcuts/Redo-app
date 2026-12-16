@@ -133,9 +133,11 @@ test('Visselblåsning är gratis och ligger i ALWAYS_FREE', () => {
 });
 
 test('Premium beskriver innehållet och skriver "stöd", aldrig "behandling"', () => {
-  for (const word of ['Humördagbok', 'självhjälpsövningar', 'Min trygga krets', 'fjällkarta', 'Friluftsliv', 'ledarskap', 'före och efter arbetet']) {
+  for (const word of ['självhjälpsövningar', 'Min trygga krets', 'fjällkarta', 'Friluftsliv', 'ledarskap', 'före och efter arbetet']) {
     expect(TIER_PERKS.premium).toContain(word);
   }
+  // Humördagboken finns inte i första versionen (inga konton, beslut 2026-12-16).
+  expect(TIER_PERKS.premium).not.toMatch(/humördagbok/i);
   for (const text of Object.values(TIER_PERKS)) expect(text.toLowerCase()).not.toContain('behandling');
   expect(TIER_PERKS.premium).toContain('stöd');
   expect(TIER_PERKS.premium).not.toContain('Plus');
