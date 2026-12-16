@@ -9,7 +9,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 > **Beslut 2026-12-16: första versionen har inga konton och sparar allt bara på telefonen.** Firebase kommer senare. Inloggningen är dold i alla byggen (`ACCOUNTS_ENABLED = false` i `src/auth/accounts.ts`). Punkterna om Firebase (5) gäller därför inte första versionen. **Integritetspolicyn måste skrivas om** för en app utan konton innan publicering (3), och datasäkerheten i Play Console blir enklare (7). Kontrollera före varje publicering att `ACCOUNTS_ENABLED` fortfarande är `false` så länge Firebase inte är inkopplat.
 
 **Ägaren (Xactcuts AB)**
-- Bestäm om larmdemon ska följa med (1. Testbygget stängs av)
+- ~~Bestäm om larmdemon ska följa med (1. Testbygget stängs av)~~ Beslut 2026-12-16: nej, borttagen från `main` (grenen `enterprise-larm`).
 - Gör en konsekvensbedömning (DPIA) (3. Integritetspolicy och dataskydd)
 - Skicka ett provmejl till kontakt@getredo.app och bestäm vem som svarar och raderar (4. Kontakt, 7. Google Play)
 - ~~Firebase-konsolen: skapa projektet i `eur3`, publicera `firestore.rules` och aktivera e-postinloggning (5. Firebase)~~ Väntar till efter första versionen (beslut 2026-12-16).
@@ -51,7 +51,8 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 - [ ] Sätt `ALLOW_TIER_OVERRIDE = false` i `src/access/testBuild.ts`. Annars kan alla låsa upp alla nivåer.
   - Då försvinner också Testa nivåer och Demoposition i Inställningar, och versionsraden visar bara versionen, utan "· utvecklingsversion" (`canOverrideTier()`, testat i `__tests__/SettingsVersion.test.tsx`).
 - [ ] Bygg release (`cd android && gradlew assembleRelease`) och kontrollera i Inställningar att Testa nivåer, Demoposition och "utvecklingsversion" inte syns.
-- [ ] Larmmodulen (DEMO): ta ställning till om den ska finnas med i den publicerade appen. Den nås via en dold väg och kräver nivån Företag.
+- [x] Larmmodulen (DEMO): ta ställning till om den ska finnas med i den publicerade appen. **Beslut 2026-12-16: nej** – larmet blir ett separat erbjudande till företag. Skärmarna, den dolda vägen, `src/alarm`, Kotlin-modulen och behörigheterna `USE_FULL_SCREEN_INTENT`, `ACCESS_NOTIFICATION_POLICY` och `WAKE_LOCK` är borttagna från `main`, och koden finns på grenen `enterprise-larm`. Nivån Företag visas inte på skärmen Nivåer (`SHOW_ENTERPRISE_TIER = false`).
+- [ ] Efter nästa release-bygge: kontrollera i det sammanslagna manifestet (`android/app/build/intermediates/merged_manifests/release/`) att `USE_FULL_SCREEN_INTENT`, `ACCESS_NOTIFICATION_POLICY` och `WAKE_LOCK` inte har kommit tillbaka från något bibliotek.
 
 ## 2. Version
 
@@ -146,7 +147,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 - [ ] **Hälsodeklarationen** (Appinnehåll → Hälsoappar): REDO har psykisk hälsa, humörlogg, substanslogg och första hjälpen. Ange att appen inte ställer diagnos och inte ersätter vård.
 - [ ] **Datasäkerhet** (Appinnehåll → Datasäkerhet): i första versionen bara lokal data på telefonen (inga konton och ingen Firestore, beslut 2026-12-16), ungefärlig position till Overpass (hjärtstartare), kartområde till OpenFreeMap och AWS, och e-post när någon tipsar oss. Ingen analys, reklam eller spårning.
   - [ ] **Öppen fråga för ägaren:** Kartorna (Fjällkartan, Vatten i kris, drönarrapportens flygväg) hämtar kartrutor från OpenFreeMap för området som visas. Avgör om det ska deklareras som ungefärlig plats som delas med tredje part.
-- [ ] **Behörigheter:** motivera position, vibration, notiser och – om larmdemon följer med – fullskärmslarm (`USE_FULL_SCREEN_INTENT` tillåts bara för väckarklockor och samtalsappar, se Nästa steg 44).
+- [ ] **Behörigheter:** motivera position, vibration och notiser. Fullskärmslarm (`USE_FULL_SCREEN_INTENT`) behövs inte – larmdemon följer inte med (beslut 2026-12-16).
   - `POST_NOTIFICATIONS` används nu också för säsongspåminnelserna (frågas först när en påminnelse slås på).
   - `RECEIVE_BOOT_COMPLETED`: lägger in säsongspåminnelserna igen efter omstart.
 - [ ] Länk till integritetspolicyn (en webbsida), åldersgräns 13 år och målgrupp.

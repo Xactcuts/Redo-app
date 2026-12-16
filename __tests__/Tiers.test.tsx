@@ -12,6 +12,7 @@ import {
   hasAccess,
   INNER_GATED,
   MODULE_TIER,
+  SHOW_ENTERPRISE_TIER,
   TIER_LABEL,
   TIER_PERKS,
   TIER_RANK,
@@ -21,6 +22,10 @@ import {
 import { DEV_TIER_KEY, EntitlementProvider, parseStoredTier, StaticEntitlement, useEntitlement } from '../src/access/EntitlementContext';
 import RequireTier, { withTier } from '../src/components/RequireTier';
 import { LOCAL_PREFIXES } from '../src/data/userData';
+import UpgradeScreen from '../src/screens/UpgradeScreen';
+
+// Jest körs från projektmappen. Projektet har inga typer för Node, därav require.
+const fs = require('fs') as { readFileSync: (file: string, enc: string) => string; existsSync: (p: string) => boolean };
 
 jest.useFakeTimers();
 
@@ -49,8 +54,6 @@ beforeEach(async () => {
 });
 
 test('alla skärmar som registreras i App.tsx har en nivå', () => {
-  // Jest körs från projektmappen. Projektet har inga typer för Node, därav require.
-  const fs = require('fs') as { readFileSync: (file: string, enc: string) => string };
   const src = fs.readFileSync('App.tsx', 'utf8');
   const names = [...src.matchAll(/<Stack\.Screen name="([^"]+)"/g)].map((m) => m[1]);
   expect(names.length).toBeGreaterThan(20);
@@ -81,11 +84,46 @@ test('hasAccess följer rangordningen free < premium < enterprise – nivån Plu
     ['Trail Map', [false, true, true]],
     ['Safe Circle', [false, true, true]],
     ['Work Safety', [false, true, true]],
-    ['Alarm Center', [false, false, true]],
     ['Home', [true, true, true]],
   ];
   for (const [route, expected] of cases) expect(TIERS.map((t) => hasAccess(t, route))).toEqual(expected);
   expect(FEATURE_TIER.crisisManager).toBe('premium');
+});
+
+describe('Larmet följer inte med gratisversionen (beslut 2026-12-16, grenen enterprise-larm)', () => {
+  test('inga larmskärmar finns i nivåerna, och ingen skärm kräver Företag', () => {
+    const routes = Object.keys(MODULE_TIER);
+    expect(routes.filter((r) => /alarm/i.test(r))).toEqual([]);
+    expect(Object.values(MODULE_TIER)).not.toContain('enterprise');
+    expect(TIER_PERKS.enterprise).not.toMatch(/larm/i);
+  });
+
+  test('larmkoden och larmbehörigheterna är borta, men notiser för påminnelserna finns kvar', () => {
+    expect(fs.existsSync('src/alarm')).toBe(false);
+    expect(fs.existsSync('android/app/src/main/java/app/getredo/alarmdemo')).toBe(false);
+    const manifest = fs.readFileSync('android/app/src/main/AndroidManifest.xml', 'utf8');
+    for (const p of ['USE_FULL_SCREEN_INTENT', 'ACCESS_NOTIFICATION_POLICY', 'WAKE_LOCK']) {
+      expect(manifest).not.toContain(`<uses-permission android:name="android.permission.${p}"`);
+    }
+    expect(manifest).toContain('<uses-permission android:name="android.permission.POST_NOTIFICATIONS"');
+    expect(manifest).toContain('<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"');
+    expect(fs.readFileSync('App.tsx', 'utf8')).not.toMatch(/Alarm (Center|Demo|Building)" component/);
+  });
+
+  test('skärmen Nivåer visar Gratis och Premium men inte Företag', async () => {
+    expect(SHOW_ENTERPRISE_TIER).toBe(false);
+    const r = await render(
+      <StaticEntitlement tier="free">
+        <UpgradeScreen navigation={{ navigate: jest.fn() } as any} route={{ key: 'u', name: 'Upgrade' } as any} />
+      </StaticEntitlement>,
+    );
+    const t = texts(r);
+    expect(t).toEqual(expect.arrayContaining(['Gratis', 'Premium']));
+    expect(t).not.toContain('Företag');
+    expect(t).not.toContain(TIER_PERKS.enterprise);
+    expect(t.some((x) => x.startsWith('REDO finns i två nivåer.'))).toBe(true);
+    await ReactTestRenderer.act(() => r.unmount());
+  });
 });
 
 test('Visselblåsning är gratis och ligger i ALWAYS_FREE', () => {

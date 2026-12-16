@@ -67,12 +67,6 @@ import UpgradeScreen from './src/screens/UpgradeScreen';
 import { EntitlementProvider } from './src/access/EntitlementContext';
 import { INNER_GATED, MODULE_TIER, type Route } from './src/access/tiers';
 import { withTier } from './src/components/RequireTier';
-import AlarmCenterScreen from './src/alarm/screens/AlarmCenterScreen';
-import AlarmScreen from './src/alarm/screens/AlarmScreen';
-import AlarmBuildingScreen from './src/alarm/screens/AlarmBuildingScreen';
-import HiddenEntryTitle from './src/alarm/HiddenEntry';
-import { DemoHeaderBadge } from './src/alarm/DemoBadge';
-import { useAlarmLinking } from './src/alarm/linking';
 import { useReminders } from './src/reminders/linking';
 import type { RootStackParamList } from './src/navigation/types';
 import { fonts, type Colors } from './src/theme';
@@ -99,9 +93,8 @@ const LeadershipStrategies = gated('Leadership Strategies', LeadershipStrategies
 const TrailMap = gated('Trail Map', TrailMapScreen);
 const WorkSafety = gated('Work Safety', WorkSafetyScreen);
 const SafeCircle = gated('Safe Circle', SafeCircleScreen);
-const AlarmCenter = gated('Alarm Center', AlarmCenterScreen);
-const AlarmBuilding = gated('Alarm Building', AlarmBuildingScreen);
-const AlarmDemo = gated('Alarm Demo', AlarmScreen);
+// Larmmodulen (Alarm Center, Alarm Building, Alarm Demo) följer inte med gratisversionen (beslut 2026-12-16).
+// Koden finns på grenen enterprise-larm.
 export const navigationRef = createNavigationContainerRef<RootStackParamList>();
 
 // Rubrikraden följer skärmens stil (src/screenTone.ts, REDO_TEMA.md avsnitt 5):
@@ -141,16 +134,9 @@ const navigationTheme = (colors: Colors): Theme => {
   };
 };
 
-// Dold väg till larmmodulens demo: håll inne rubriken i Inställningar i 2 sekunder.
-function SettingsTitle() {
-  return <HiddenEntryTitle title="Inställningar" onOpen={() => navigationRef.navigate('Alarm Center')} />;
-}
-
 function RootNavigator() {
   const { initializing } = useAuth();
   const { colors } = useTheme();
-  // Larmmodulen (DEMO): ett tryck på larmnotisen öppnar larmskärmen.
-  useAlarmLinking(navigationRef, !initializing);
   useReminders(navigationRef, !initializing);
 
   // Vänta tills Firebase har läst in en eventuell sparad inloggning.
@@ -219,14 +205,11 @@ function RootNavigator() {
             <Stack.Screen name="Crisis Management" component={CrisisManagementScreen} options={{ title: 'Krishantering' }} />
             <Stack.Screen name="Work Safety" component={WorkSafety} options={{ title: 'Före och efter arbetet' }} />
             <Stack.Screen name="Whistleblower" component={WhistleblowerScreen} options={{ title: 'Visselblåsning' }} />
-            <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: 'Inställningar', headerTitle: SettingsTitle }} />
-            <Stack.Screen name="Alarm Center" component={AlarmCenter} options={{ title: 'Bevakningscentral', headerRight: DemoHeaderBadge }} />
-            <Stack.Screen name="Alarm Building" component={AlarmBuilding} options={{ title: 'Lägesbild', headerRight: DemoHeaderBadge }} />
+            <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: 'Inställningar' }} />
             <Stack.Screen name="Privacy Policy" component={PrivacyPolicyScreen} options={{ title: 'Integritetspolicy' }} />
             <Stack.Screen name="Upgrade" component={UpgradeScreen} options={{ title: 'Nivåer' }} />
       </Stack.Group>
       <Stack.Screen name="Login" component={LoginScreen} options={{ presentation: 'modal' }} />
-      <Stack.Screen name="Alarm Demo" component={AlarmDemo} options={{ gestureEnabled: false }} />
     </Stack.Navigator>
   );
 }

@@ -38,8 +38,14 @@ export const TIER_PERKS: Record<Tier, string> = {
   free: 'Krisstöd, stödlinjer, psykisk ohälsa, stöd för barn och unga, första hjälpen, HLR, hemberedskap, bilen på vintern, visselblåsning och allt som behövs i en akut situation. Alltid gratis.',
   premium:
     'Humördagbok, fler självhjälpsövningar, videor i Lär dig mer, stresshantering, stöd vid ensamhet och konflikter, och Min trygga krets. Beredskap: familjens krisplan, källkritik, bedrägerier, totalförsvarsplikt och hitta din roll. Friluftsliv: fjällkarta, packlistor och råd i fjällen och på isen. För chefer och företagare: hållbart ledarskap, före och efter arbetet och stöd som chef i kris.',
-  enterprise: 'Allt i Premium, anpassat för er organisation: larmcentral, egna kontaktvägar och egna moduler. Via avtal med REDO.',
+  enterprise: 'Allt i Premium, anpassat för er organisation: egna kontaktvägar och egna moduler. Via avtal med REDO.',
 };
+
+/**
+ * Nivån Företag visas inte på skärmen Nivåer i gratisversionen (beslut 2026-12-16): larmet blir ett separat
+ * erbjudande till företag (grenen enterprise-larm). Nivån finns kvar i koden. Sätt till true när den ska visas.
+ */
+export const SHOW_ENTERPRISE_TIER = false;
 
 /** Vilken nivå varje skärm kräver. Måste ha en nyckel per skärm i RootStackParamList. */
 export const MODULE_TIER: Record<Route, Tier> = {
@@ -106,10 +112,8 @@ export const MODULE_TIER: Record<Route, Tier> = {
   'Total Defence': 'premium',
   'Source Criticism': 'premium',
   Scams: 'premium',
-
-  'Alarm Center': 'enterprise',
-  'Alarm Demo': 'enterprise',
-  'Alarm Building': 'enterprise',
+  // Larmmodulen (Alarm Center, Alarm Building, Alarm Demo, Enterprise) följer inte med gratisversionen
+  // (beslut 2026-12-16). Koden finns på grenen enterprise-larm.
 };
 
 /** Får aldrig låsas eller döljas – varken av nivå, betalvägg eller företagsinställning. */

@@ -297,6 +297,8 @@ Ny skärm `Report Deviation` i gruppen Totalförsvaret. Nivå **Gratis** (ALWAYS
 
 ## Fas 4 – Enterprise (skräddarsydd app för företag)
 
+> **Beslut 2026-12-16:** larmet (Alarm Center, Alarm Building, Alarm Demo) följer inte med gratisversionen på Google Play utan blir ett separat erbjudande till företag. Koden finns på grenen `enterprise-larm`; på `main` är larmet och behörigheterna `USE_FULL_SCREEN_INTENT`, `ACCESS_NOTIFICATION_POLICY` och `WAKE_LOCK` borttagna.
+
 **Idé:** en och samma app i butikerna. När användaren går med i en organisation laddas organisationens **konfiguration** och appen anpassas utan ett eget bygge per kund. Egna byggen per kund (white label) görs först senare, och bara för stora kunder.
 
 **Datamodell i Firestore** (EU-region)

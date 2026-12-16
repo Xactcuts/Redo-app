@@ -16,8 +16,6 @@ class MainApplication : Application(), ReactApplication {
         PackageList(this).packages.apply {
           // Egen modul: spelar in räkneorden till HLR-röstguiden med telefonens talmotor.
           add(CountVoicePackage())
-          // DEMO av larmmodulen: lokal notis, ljusstyrka och ljudlöst (inget skickas över nätet).
-          add(app.getredo.alarmdemo.AlarmDemoPackage())
           // Säsongspåminnelser: lokala notiser som schemaläggs på telefonen.
           add(app.getredo.reminders.ReminderPackage())
           add(app.getredo.reportshare.ReportSharePackage())

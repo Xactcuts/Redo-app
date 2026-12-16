@@ -22,7 +22,6 @@ import {
 import { APPEARANCE_KEY, ThemeProvider, useTheme } from '../src/ThemeContext';
 import AppearancePicker from '../src/components/AppearancePicker';
 import { FEELINGS } from '../src/data/feelings';
-import { ALARM_SPECS } from '../src/alarm/alarmTexts';
 
 jest.useFakeTimers();
 
@@ -85,12 +84,6 @@ test('känslokorten går att läsa i båda teman', () => {
       expect(contrast(c.muted, bg)).toBeGreaterThanOrEqual(4.5);
     }
   }
-});
-
-test('larmskärmen för inrymning är alltid mörk, oavsett tema', () => {
-  expect(ALARM_SPECS.shelter.background).toBe('#000000');
-  expect(ALARM_SPECS.shelter.dim).toBe(true);
-  expect(contrast(ALARM_SPECS.shelter.text, ALARM_SPECS.shelter.background)).toBeGreaterThanOrEqual(4.5);
 });
 
 // ---- Byte medan appen är öppen -----------------------------------------------------------------------

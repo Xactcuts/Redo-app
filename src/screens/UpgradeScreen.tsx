@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
 import { useEntitlement } from '../access/EntitlementContext';
-import { TIER_LABEL, TIER_PERKS, TIERS } from '../access/tiers';
+import { SHOW_ENTERPRISE_TIER, TIER_LABEL, TIER_PERKS, TIERS } from '../access/tiers';
 import type { RootStackParamList } from '../navigation/types';
 import { type Colors, radius, spacing } from '../theme';
 import { useStyles } from '../ThemeContext';
@@ -20,12 +20,15 @@ export default function UpgradeScreen({ navigation, route }: Props) {
   const styles = useStyles(makeStyles);
   const { tier: current, canOverride } = useEntitlement();
   const wanted = route.params?.tier;
+  // Företag visas inte i gratisversionen (SHOW_ENTERPRISE_TIER, beslut 2026-12-16) – utom när den
+  // redan är vald i utvecklarbyggets nivåväljare.
+  const shown = TIERS.filter((t) => t !== 'enterprise' || SHOW_ENTERPRISE_TIER || current === 'enterprise');
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.scroll}>
-      <Text style={styles.lead}>REDO finns i tre nivåer. Krisstöd, stödlinjer och SOS är alltid gratis och kräver aldrig konto.</Text>
+      <Text style={styles.lead}>{`REDO finns i ${shown.length === 2 ? 'två' : 'tre'} nivåer. Krisstöd, stödlinjer och SOS är alltid gratis och kräver aldrig konto.`}</Text>
 
-      {TIERS.map((t) => {
+      {shown.map((t) => {
         const isCurrent = t === current;
         return (
           <View key={t} style={[styles.card, t === wanted && styles.cardWanted]}>

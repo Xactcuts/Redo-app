@@ -4,11 +4,10 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- DEMO av larmmodulen: lokala notiser och "Sätt telefonen på ljudlöst". -->
+    <!-- Säsongspåminnelser: lokala notiser. Larmmodulens behörigheter (USE_FULL_SCREEN_INTENT,
+         ACCESS_NOTIFICATION_POLICY, WAKE_LOCK) följer inte med gratisversionen (beslut 2026-12-16,
+         grenen enterprise-larm). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
-    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Säsongspåminnelser: lägg in påminnelserna igen när telefonen har startats om. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 

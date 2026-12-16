@@ -25,10 +25,6 @@ export const SEARCH_EXCLUDED: Route[] = [
   'Upgrade',
   // Vattenplatserna hittas via kommunväljaren i Vatten i kris.
   'Water Site',
-  // Larmdemon nås med flit bara via en dold väg i Inställningar.
-  'Alarm Center',
-  'Alarm Demo',
-  'Alarm Building',
 ];
 
 /** Krisinnehåll: får ett tillägg vid krisord och visas aldrig som låst. */

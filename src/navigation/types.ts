@@ -1,4 +1,3 @@
-import type { AlarmType } from '../alarm/types';
 import type { Tier } from '../access/tiers';
 import type { OrgCategory } from '../data/volunteering';
 
@@ -49,10 +48,6 @@ export type RootStackParamList = {
   CPR: undefined;
   'Sea Rescue': undefined;
   'Trail Map': undefined;
-  // Larmmodulen – DEMO (nås genom att hålla inne rubriken i Inställningar).
-  'Alarm Center': undefined;
-  'Alarm Demo': { id: string; type: AlarmType; message?: string; building?: string; place?: string };
-  'Alarm Building': { buildingId: string };
   'Mountain Safety': { tab?: 'alarm' | 'prep' | 'advice' } | undefined;
   'Walk Safe': undefined;
   'Winter Car': { tab?: 'kit' | 'event' | 'before' | 'ev' } | undefined;
