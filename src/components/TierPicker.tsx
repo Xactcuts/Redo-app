@@ -29,7 +29,7 @@ export default function TierPicker() {
           </Pressable>
         );
       })}
-      <Text style={styles.now}>{source === 'dev' ? `Vald för test: ${TIER_LABEL[tier]}` : 'Standard: Gratis'}</Text>
+      <Text style={styles.now}>{source === 'dev' ? `Vald för test: ${TIER_LABEL[tier]}` : source === 'play' ? 'Från köpet i Google Play: Premium' : 'Standard: Gratis'}</Text>
     </View>
   );
 }

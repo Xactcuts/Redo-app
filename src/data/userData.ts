@@ -11,7 +11,7 @@ export const SAFETY_DOCS = ['main', 'child'] as const;
 // Nycklar som appen sparar lokalt på telefonen (inte Firebase egna inloggningsnycklar).
 // `alarmDemo:` står kvar med flit fast larmmodulen inte följer med gratisversionen (beslut 2026-12-16), så att
 // "Rensa data" tar bort gammal demodata på testtelefoner.
-export const LOCAL_PREFIXES = ['safetyPlan:', 'childPlan:', 'firstAidChecklist:', 'cprTest:', 'whistleNotes:', 'homePrep:', 'winterCar:', 'mountain:', 'alarmDemo:', 'jobBrief:', 'jobDebrief:', 'devTier:', 'iceCard:', 'familyPlan:', 'evacBag:', 'parentPrep:', 'readiness:', 'volunteerSkills:', 'safeMessage:', 'homeFire:', 'iceSafety:', 'safeCircle:', 'dvPlan:', 'waterCrisis:', 'devPosition:', 'droneLog:', 'reminders:', 'substanceLog:'];
+export const LOCAL_PREFIXES = ['safetyPlan:', 'childPlan:', 'firstAidChecklist:', 'cprTest:', 'whistleNotes:', 'homePrep:', 'winterCar:', 'mountain:', 'alarmDemo:', 'jobBrief:', 'jobDebrief:', 'devTier:', 'iceCard:', 'familyPlan:', 'evacBag:', 'parentPrep:', 'readiness:', 'volunteerSkills:', 'safeMessage:', 'homeFire:', 'iceSafety:', 'safeCircle:', 'dvPlan:', 'waterCrisis:', 'devPosition:', 'droneLog:', 'reminders:', 'substanceLog:', 'premium:'];
 
 const profileRef = (uid: string) => doc(db, 'users', uid);
 
