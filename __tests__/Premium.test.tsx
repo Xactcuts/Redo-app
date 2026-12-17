@@ -10,7 +10,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as iap from 'react-native-iap';
 import { DEV_TIER_KEY, EntitlementProvider, useEntitlement } from '../src/access/EntitlementContext';
 import { ALWAYS_FREE } from '../src/access/tiers';
-import { checkPremium, isRecordValid, loadRecord, PREMIUM_KEY, PREMIUM_PRODUCT_ID, statusFor } from '../src/billing/premium';
+import { checkPremium, hasStarted, isCheckDue, isRecordValid, loadRecord, PREMIUM_KEY, PREMIUM_PRODUCT_ID, STARTED_KEY, statusFor } from '../src/billing/premium';
 import { STORE_TIMEOUT_MS, withStore, type StorePurchase } from '../src/billing/store';
 import { clearLocalData, LOCAL_PREFIXES } from '../src/data/userData';
 
@@ -144,7 +144,7 @@ describe('när appen ansluter till Google Play (beslut 2026-12-17)', () => {
     await stop(r);
   });
 
-  test('den som har sparat Premium kontrolleras vid start och när appen kommer tillbaka', async () => {
+  test('den som har sparat Premium kontrolleras vid start och återkomst, högst en gång per dygn', async () => {
     await save(3);
     read.mockResolvedValue([bought()]);
     const r = await start();
@@ -154,10 +154,62 @@ describe('när appen ansluter till Google Play (beslut 2026-12-17)', () => {
     onAppState('background');
     await settle();
     expect(init).toHaveBeenCalledTimes(1);
+    jest.setSystemTime(NOW + DAY - 1000);
+    onAppState('active');
+    await settle();
+    expect(init).toHaveBeenCalledTimes(1);
+    expect(entitlement.tier).toBe('premium');
+    jest.setSystemTime(NOW + DAY);
     onAppState('active');
     await settle();
     expect(init).toHaveBeenCalledTimes(2);
+    // Nivåer och Återställ köp kontrollerar alltid.
+    expect(await refresh()).toBe('active');
+    expect(init).toHaveBeenCalledTimes(3);
     await stop(r);
+  });
+
+  test('en misslyckad kontroll räknas inte, och en tid framåt kontrolleras direkt', () => {
+    const due = (checkedAt: number) => isCheckDue({ productId: PREMIUM_PRODUCT_ID, checkedAt }, NOW);
+    expect(due(NOW)).toBe(false);
+    expect(due(NOW - DAY + 1)).toBe(false);
+    expect(due(NOW - DAY)).toBe(true);
+    expect(due(NOW + 1000)).toBe(true);
+  });
+
+  test('ett påbörjat köp kontrolleras varje gång i högst 3 dagar, sedan tas markeringen bort', async () => {
+    await AsyncStorage.setItem(STARTED_KEY, JSON.stringify({ startedAt: NOW }));
+    const r = await start();
+    expect(init).toHaveBeenCalledTimes(1);
+    // Ett tomt svar räcker inte för att sluta: köpet kan vara på väg.
+    jest.setSystemTime(NOW + 3 * DAY);
+    onAppState('active');
+    await settle();
+    expect(init).toHaveBeenCalledTimes(2);
+    jest.setSystemTime(NOW + 3 * DAY + 1);
+    onAppState('active');
+    await settle();
+    expect(init).toHaveBeenCalledTimes(2);
+    expect(await AsyncStorage.getItem(STARTED_KEY)).toBeNull();
+    await stop(r);
+  });
+
+  test('ett köp som blev klart medan appen var stängd bekräftas vid nästa start', async () => {
+    await AsyncStorage.setItem(STARTED_KEY, JSON.stringify({ startedAt: NOW - DAY }));
+    read.mockResolvedValue([bought({ isAcknowledgedAndroid: false })]);
+    const r = await start();
+    expect(entitlement.tier).toBe('premium');
+    expect(finish).toHaveBeenCalledTimes(1);
+    expect(await AsyncStorage.getItem(STARTED_KEY)).toBeNull();
+    await stop(r);
+  });
+
+  test('en trasig markering tas bort och ansluter inte', async () => {
+    for (const v of ['{trasig', 'null', '{"startedAt":"igår"}']) {
+      await AsyncStorage.setItem(STARTED_KEY, v);
+      expect(await hasStarted(NOW)).toBe(false);
+      expect(await AsyncStorage.getItem(STARTED_KEY)).toBeNull();
+    }
   });
 
   test('anslutningen stängs efter kontrollen, men inte medan någon annan använder den', async () => {

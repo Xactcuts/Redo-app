@@ -7,9 +7,9 @@ Underlaget är kontrollerat 2026-12-17 mot repot, npm-paketet och Googles sidor.
 - **B. Utan nät.** Premium gäller högst 30 dagar efter senaste lyckade kontroll mot Google Play. Appen ska fungera i kris.
 - **C. RevenueCat.** Den här planen ersätter RevenueCat, eftersom RevenueCat skickar köpdata till en tredje parts server. `REDO_PLAN.md` fas 2 uppdateras i steg 4.
 - **D. När appen ansluter.** Appen kontaktar Google Play bara när användaren öppnar Nivåer, trycker på Återställ köp eller redan har sparat Premium. Play Billing skickar tekniska loggar till Google (`datatransport`), och så slipper gratisanvändare det. Nackdel: den som installerar om appen eller rensar sina data måste själv öppna Nivåer eller trycka på Återställ köp.
-
-## Öppen fråga före steg 3
-- **Köp som inte hinner bekräftas.** Med beslut D ansluter appen inte av sig själv om den stängs mitt i köpet, eller om betalningen godkänns senare, eftersom Premium då inte är sparat än. Google återbetalar köpet efter 3 dagar om det inte bekräftas. **Förslag:** spara "köp påbörjat" när användaren trycker på köpknappen, och låt appen ansluta vid start tills köpet är klart eller avbrutet.
+- **E. Påbörjade köp.** När användaren trycker på köpknappen sparas bara att ett köp är påbörjat och när (`premium:started`), inga köpuppgifter. Appen ansluter då vid start och återkomst tills köpet är bekräftat eller avbrutet, längst 3 dagar. Sedan tas markeringen bort. Anledning: Google återbetalar ett köp som inte bekräftas inom 3 dagar. Två följder: ett tomt svar från Google Play tar inte bort markeringen, eftersom köpet kan vara på väg, och om bekräftelsen av ett köp misslyckas sätts samma markering, så att nästa start försöker igen.
+- **F. Högst en kontroll per dygn.** När Premium är sparat kontrolleras köpet mot Google Play högst en gång per dygn vid start eller återkomst. Det räknas från senaste lyckade kontroll. Nivåer, Återställ köp och köp kontrollerar alltid, och ett påbörjat köp går före gränsen.
+- **G. Betalningen väntar.** Texten ber användaren öppna Nivåer igen när betalningen är klar, eftersom en betalning kan godkännas efter de 3 dagarna i beslut E.
 
 ## 1. Bibliotek
 - **Play Billing 7 räcker inte längre.** Sista dagen för nya appar och uppdateringar var 2026-08-31 (med förlängning 2026-11-01). Version 8 eller 9 behövs.
@@ -21,13 +21,13 @@ Underlaget är kontrollerat 2026-12-17 mot repot, npm-paketet och Googles sidor.
 ## 2. Behörigheten (`EntitlementContext`)
 - Ny `src/billing/store.ts` är enda filen som importerar biblioteket. Ny `src/billing/premium.ts` har reglerna, utan React. `tiers.ts` behåller nivåer och spärrar.
 - Ordning: vald testnivå (bara när den är tillåten), sedan aktivt köp = `premium`, annars `free`. `TierSource` får värdet `play`.
-- Köpen läses när Nivåer öppnas, vid "Återställ köp" och efter ett köp. Vid start och när appen kommer tillbaka från bakgrunden läses de **bara om Premium redan är sparat** (beslut D). Biblioteket laddas först då, och anslutningen stängs när den inte används.
+- Köpen läses när Nivåer öppnas, vid "Återställ köp" och efter ett köp. Vid start och när appen kommer tillbaka från bakgrunden läses de **bara om Premium redan är sparat eller ett köp är påbörjat** (beslut D–F). Biblioteket laddas först då, och anslutningen stängs när den inte används.
 - Premium ges bara för produkt-id `redo_premium` med status `purchased`, oavsett baspaket. `pending` ger "Betalningen väntar", inte Premium. Pausade och spärrade köp ger inte Premium.
 - **Uppsagd** prenumeration gäller perioden ut, och Googles betalningsfrist ger fortfarande Premium. **Utgången** ska saknas i svaret, och då blir nivån Gratis. Sparade planer raderas aldrig.
 - **Offline:** bara `{ productId, checkedAt }` sparas, under `premium:device`, och bara när köpet är aktivt. Ett lyckat tomt svar tar bort det och ger Gratis direkt. Ett fel behåller sparat läge i högst 30 dagar. Ligger tiden mer än ett dygn framåt (klockan är omställd) krävs en ny kontroll.
 - Telefonen får inget slutdatum från Google Play, så appen visar inget datum utan länkar dit.
 - `premium:` läggs i `LOCAL_PREFIXES`. Efter "Rensa data" hämtas köpet igen via Nivåer eller Återställ köp. Detsamma gäller den som förlorat Premium för att betalningen misslyckats och sedan ordnat den.
-- **Acknowledge:** `finishTransaction` med `isConsumable: false` direkt efter köpet, annars återbetalar Google inom 3 dagar. Varje kontroll bekräftar även köp som inte är bekräftade (se den öppna frågan). Misslyckas det behålls Premium och appen försöker igen.
+- **Acknowledge:** `finishTransaction` med `isConsumable: false` direkt efter köpet, annars återbetalar Google inom 3 dagar. Varje kontroll bekräftar även köp som inte är bekräftade (se beslut E). Misslyckas det behålls Premium och appen försöker igen.
 
 ## 3. Köpknappar
 - **Nivåer (`UpgradeScreen`):** rutan "Köp kommer snart" ersätts av Månad (`monthly`) och År (`yearly`). Priset kommer alltid från Google Play, aldrig från koden.
@@ -66,7 +66,7 @@ Underlaget är kontrollerat 2026-12-17 mot repot, npm-paketet och Googles sidor.
 ## 8. Risker och Play Console
 - **Klart först (ägaren):** betalningsprofil kopplad till utvecklarkontot samt uppgifter om bank, skatt och moms. Därefter bygge 2, prenumerationen `redo_premium`, baspaketen och sist erbjudandena.
 - **Utan server** kan en manipulerad telefon låsa upp Premium, och en återbetalning märks först vid nästa kontroll. Google rekommenderar server. Förslaget är att acceptera risken, eftersom inget känsligt låses upp.
-- **Jurist:** köpvillkor, ångerrätt och köp gjorda av barn. Villkoren behöver en webbsida.
+- **Jurist:** köpvillkor, ångerrätt och köp gjorda av barn. Villkoren behöver en webbsida. Tills den finns visas ingen länk till villkor (`TERMS_URL` i `src/billing/premium.ts`).
 - iOS får paketet i bygget men inga köp än. Det måste provas i Xcode senare.
 
 ## Arbetsordning

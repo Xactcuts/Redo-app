@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { StackScreenProps } from '@react-navigation/stack';
 import { useEntitlement } from '../access/EntitlementContext';
 import { SHOW_ENTERPRISE_TIER, TIER_LABEL, TIER_PERKS, TIERS } from '../access/tiers';
+import PremiumPurchase from '../components/PremiumPurchase';
 import type { RootStackParamList } from '../navigation/types';
 import { type Colors, radius, spacing } from '../theme';
 import { useStyles } from '../ThemeContext';
@@ -15,7 +16,7 @@ const HOW: Record<(typeof TIERS)[number], string> = {
   enterprise: 'Avtal med REDO. Du går med via en kod eller ditt företagskonto.',
 };
 
-/** Fas 1: information om nivåerna. Riktiga köp kommer i fas 2. */
+/** Nivåerna och vad de ger, och köp av Premium via Google Play (PremiumPurchase). */
 export default function UpgradeScreen({ navigation, route }: Props) {
   const styles = useStyles(makeStyles);
   const { tier: current, canOverride } = useEntitlement();
@@ -46,15 +47,12 @@ export default function UpgradeScreen({ navigation, route }: Props) {
         );
       })}
 
-      <View style={styles.note}>
-        <Text style={styles.noteTitle}>Köp kommer snart</Text>
-        <Text style={styles.noteText}>Det går ännu inte att köpa Premium i appen.</Text>
-        {canOverride && (
-          <Pressable onPress={() => navigation.navigate('Settings')} style={styles.link} accessibilityRole="button">
-            <Text style={styles.linkText}>Testbygge: välj nivå under Inställningar →</Text>
-          </Pressable>
-        )}
-      </View>
+      <PremiumPurchase onPrivacy={() => navigation.navigate('Privacy Policy')} />
+      {canOverride && (
+        <Pressable onPress={() => navigation.navigate('Settings')} style={styles.link} accessibilityRole="button">
+          <Text style={styles.linkText}>Testbygge: välj nivå under Inställningar →</Text>
+        </Pressable>
+      )}
     </ScrollView>
   );
 }
@@ -72,9 +70,6 @@ const makeStyles = (colors: Colors) =>
   how: { fontSize: 13, color: colors.muted, marginTop: spacing.sm, lineHeight: 19 },
   current: { backgroundColor: colors.successBg, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
   currentText: { color: colors.onSuccess, fontSize: 12, fontWeight: '800' },
-  note: { backgroundColor: colors.infoSoft, borderRadius: radius.lg, padding: spacing.lg },
-  noteTitle: { fontSize: 16, fontWeight: '700', color: colors.text },
-  noteText: { fontSize: 14, color: colors.text, marginTop: 4, lineHeight: 20 },
-  link: { marginTop: spacing.sm, paddingVertical: 6 },
+  link: { paddingVertical: 6 },
   linkText: { color: colors.info, fontWeight: '700' },
 });

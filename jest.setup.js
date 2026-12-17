@@ -12,12 +12,16 @@ jest.mock('react-native-safe-area-context', () =>
 
 jest.mock('./firebaseConfig', () => ({ auth: {}, db: {} }));
 
-// Google Play: inget köp finns. Testerna i Premium.test.tsx styr svaren. Nitro laddas aldrig.
+// Google Play: inget köp finns och inget är till salu. Testerna i Premium.test.tsx och Billing.test.tsx styr
+// svaren. Nitro laddas aldrig.
 jest.mock('react-native-iap', () => ({
   initConnection: jest.fn(() => Promise.resolve(true)),
   endConnection: jest.fn(() => Promise.resolve(true)),
   getAvailablePurchases: jest.fn(() => Promise.resolve([])),
   finishTransaction: jest.fn(() => Promise.resolve()),
+  fetchProducts: jest.fn(() => Promise.resolve([])),
+  requestPurchase: jest.fn(() => Promise.resolve([])),
+  purchaseErrorListener: jest.fn(() => ({ remove: jest.fn() })),
 }));
 
 // Urklipp (Tipsa oss → Kopiera adressen): paketets egen mock.

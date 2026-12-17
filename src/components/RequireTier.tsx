@@ -3,6 +3,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { useEntitlement } from '../access/EntitlementContext';
 import { requiredTier, TIER_LABEL, TIER_PERKS, type Route, type Tier } from '../access/tiers';
+import { billingSupported } from '../billing/store';
+import { useRestorePurchase } from '../billing/useRestorePurchase';
 import type { RootStackParamList } from '../navigation/types';
 import { type Colors, radius, spacing } from '../theme';
 import { useStyles } from '../ThemeContext';
@@ -40,6 +42,8 @@ export function withTier<P extends object>(Screen: React.ComponentType<P>, route
 export function UpgradePrompt({ tier, feature, showBack }: { tier: Tier; feature?: string; showBack?: boolean }) {
   const styles = useStyles(makeStyles);
   const navigation = useNavigation<NavigationProp<RootStackParamList>>();
+  // Inget köp startar här. Google Play kontaktas bara om användaren trycker på Återställ köp.
+  const { restoring, restore } = useRestorePurchase();
   const label = TIER_LABEL[tier];
   const back = () => (navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Home'));
   return (
@@ -54,6 +58,11 @@ export function UpgradePrompt({ tier, feature, showBack }: { tier: Tier; feature
       >
         <Text style={styles.buttonText}>{`Se ${label}`}</Text>
       </Pressable>
+      {tier === 'premium' && billingSupported() && (
+        <Pressable onPress={restore} disabled={restoring} style={styles.back} accessibilityRole="button">
+          <Text style={styles.backText}>{restoring ? 'Söker efter köp …' : 'Återställ köp'}</Text>
+        </Pressable>
+      )}
       {showBack && (
         <Pressable onPress={back} style={styles.back} accessibilityRole="button">
           <Text style={styles.backText}>Tillbaka</Text>

@@ -1,11 +1,11 @@
 // REDO – kontakten med Google Play (docs/PLAN_PREMIUM_BILLING.md).
 //
 // Enda filen som använder react-native-iap. Biblioteket laddas först när det behövs, och appen ansluter
-// bara när användaren öppnar Nivåer, trycker på Återställ köp eller redan har sparat Premium
-// (beslut 2026-12-17). Anledning: Play Billing skickar tekniska loggar till Google när det används.
+// bara när användaren öppnar Nivåer, trycker på Återställ köp, har påbörjat ett köp eller redan har sparat
+// Premium (beslut 2026-12-17). Anledning: Play Billing skickar tekniska loggar till Google när det används.
 // Anslutningen stängs när ingen använder den längre.
 import { Platform } from 'react-native';
-import type { Purchase } from 'react-native-iap';
+import type { ProductSubscription, Purchase, SubscriptionOffer } from 'react-native-iap';
 
 const iap = () => require('react-native-iap') as typeof import('react-native-iap');
 
@@ -66,6 +66,52 @@ export async function readPurchases(): Promise<StorePurchase[]> {
     suspended: 'isSuspendedAndroid' in p && p.isSuspendedAndroid === true,
     raw: p,
   }));
+}
+
+/** Baspaketen och erbjudandena som Google Play ger just den här användaren. Tom lista: produkten finns inte. */
+export async function readOffers(productId: string): Promise<SubscriptionOffer[]> {
+  const list = (await withTimeout(iap().fetchProducts({ skus: [productId], type: 'subs' }))) as ProductSubscription[] | null;
+  return list?.find((p) => p.id === productId)?.subscriptionOffers ?? [];
+}
+
+/** Så länge väntar vi på ett avbrott som kommer strax efter att köprutan stängts. */
+export const CANCEL_WAIT_MS = 500;
+
+/**
+ * Öppnar Google Plays köpruta och väntar tills den stängs (ingen tidsgräns, användaren betalar där).
+ * Svaret säger bara om användaren avbröt. Om köpet gick igenom läses alltid med readPurchases.
+ */
+export async function openPurchase(productId: string, offerToken: string): Promise<{ cancelled: boolean }> {
+  let code: string | undefined;
+  let onError = () => {};
+  const failed = new Promise<void>((resolve) => {
+    onError = resolve;
+  });
+  // Biblioteket rapporterar ett avbrutet köp här, inte som ett kastat fel.
+  const sub = iap().purchaseErrorListener((e) => {
+    code = String(e.code);
+    onError();
+  });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const bought = await iap().requestPurchase({
+      type: 'subs',
+      request: { google: { skus: [productId], subscriptionOffers: [{ sku: productId, offerToken }] } },
+    });
+    const empty = !bought || (Array.isArray(bought) && bought.length === 0);
+    if (empty && !code) {
+      await Promise.race([
+        failed,
+        new Promise<void>((resolve) => {
+          timer = setTimeout(resolve, CANCEL_WAIT_MS);
+        }),
+      ]);
+    }
+  } finally {
+    clearTimeout(timer);
+    sub.remove();
+  }
+  return { cancelled: code === 'user-cancelled' };
 }
 
 /** Bekräftar köpet. Utan bekräftelse återbetalar Google köpet inom 3 dagar. */

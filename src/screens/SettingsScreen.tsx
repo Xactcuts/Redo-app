@@ -27,6 +27,8 @@ import { APP_VERSION_LABEL } from '../appVersion';
 import { useEntitlement } from '../access/EntitlementContext';
 import { canOverrideTier } from '../access/override';
 import { TIER_LABEL } from '../access/tiers';
+import { billingSupported } from '../billing/store';
+import { openManage } from '../billing/useRestorePurchase';
 import { LoginPrompt } from '../components/RequireAuth';
 import { PRIVACY_VERSION } from '../data/privacyPolicy';
 import { clearLocalData, deleteAccount, deleteUserData, exportLocalData, exportUserData, loadConsent } from '../data/userData';
@@ -265,7 +267,8 @@ export default function SettingsScreen({ navigation }: Props) {
 
         <Text style={styles.section}>Nivå</Text>
         <View style={styles.card}>
-          <Row label={`Din nivå: ${TIER_LABEL[tier]}`} sub="Se vad som ingår i Premium och Företag" onPress={() => navigation.navigate('Upgrade')} />
+          <Row label={`Din nivå: ${TIER_LABEL[tier]}`} sub="Se vad som ingår i Premium" onPress={() => navigation.navigate('Upgrade')} />
+          {billingSupported() && <Row label="Hantera prenumeration" sub="Säg upp eller ändra Premium i Google Play" onPress={openManage} />}
         </View>
         {canOverride && (
           <>
