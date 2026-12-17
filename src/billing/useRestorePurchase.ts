@@ -14,7 +14,7 @@ export const RESTORE_ANSWER: Record<PremiumStatus, [title: string, text: string]
   pending: [PENDING_TITLE, PENDING_TEXT],
   none: [
     'Inget köp hittades',
-    'Google Play har inget aktivt köp av Premium på den här telefonen. Kontrollera att du använder samma Google-konto som du köpte med. Om en betalning har misslyckats kan du ordna den i Google Play, under Hantera prenumeration.',
+    'Google Play har inget aktivt köp av Premium på den här telefonen. Kontrollera att du använder samma Google-konto som du köpte med. Om en betalning har misslyckats kan du ordna den i Google Play: tryck på din profilbild och välj Betalningar och prenumerationer.',
   ],
   error: ['Ingen kontakt med Google Play', 'Kontrollera att du har nät och försök igen. Allt som är gratis fungerar som vanligt.'],
   unavailable: ['Köp finns inte här än', 'Det går ännu inte att köpa eller återställa Premium på den här telefonen.'],

@@ -35,6 +35,7 @@ Underlaget är kontrollerat 2026-12-17 mot repot, npm-paketet och Googles sidor.
 - Under knapparna: **Återställ köp**, Hantera prenumeration (Google Play), villkor och integritetspolicy. Återställ svarar alltid tydligt: hittat, inget hittat eller ingen kontakt.
 - Den som har Premium ser ingen köpknapp. Byte mellan månad och år görs under Hantera prenumeration om Google Play erbjuder det. Ett byte inne i appen kan komma senare.
 - **`UpgradePrompt`:** behåller "Se Premium", som leder till Nivåer, och får "Återställ köp". Inget köp startar där. `ALWAYS_FREE` ändras inte.
+- **Hantera prenumeration** visas bara när nivån kommer från ett köp (beslut 2026-12-17), både i Nivåer och i Inställningar.
 - **Inställningar → Nivå:** Hantera prenumeration läggs till, och "och Företag" tas bort ur undertexten.
 - Saknas Google Play, eller på iPhone, visas en förklaring i stället för knappar.
 
@@ -43,7 +44,7 @@ Underlaget är kontrollerat 2026-12-17 mot repot, npm-paketet och Googles sidor.
 - I utvecklarbygget går vald testnivå före köpet. "Ingen vald" visar det riktiga köpet.
 
 ## 5. Manifest, integritet och vad som lämnar telefonen
-- `com.android.vending.BILLING` följer med biblioteket, men skrivs även i vårt manifest. Det sammanslagna manifestet kontrolleras igen, särskilt att `WAKE_LOCK` inte har kommit tillbaka.
+- `com.android.vending.BILLING` följer med biblioteket och skrivs inte i vårt eget manifest. Det sammanslagna manifestet kontrolleras igen, särskilt att `WAKE_LOCK` inte har kommit tillbaka.
 - **Play Billing skickar tekniska loggar till Google** (telefonmodell, Android-version, appversion, språk, land, nätverkstyp, operatör och resultat av anropen). Det ska stå i policyn, och "ingen analys" behöver ett förbehåll.
 - Datasäkerhet, förslag: Diagnostik samlas in och delas, syfte Analys, krypterad, troligen valfri. Betalningsuppgifter: nej. Köphistorik: troligen nej, men fråga Play-supporten.
 - REDO skickar inget till en egen server. Google Play hanterar konto, betalning och köpstatus. Bibliotekets tjänst för köpkontroll (IAPKit) används inte.
@@ -58,7 +59,7 @@ Underlaget är kontrollerat 2026-12-17 mot repot, npm-paketet och Googles sidor.
 - Uppdateras: `App.test.tsx` (väntar sig "Köp kommer snart"), `Tiers`, `Feedback` (policyversionen) och `Privacy`. Sedan tsc, eslint och hela `npm test`.
 
 ## 7. Version och internt test
-- `versionCode 2` och `APP_BUILD = 2` höjs samtidigt (testet jämför dem). `versionName` förblir 1.0. Varje ny uppladdning kräver nästa nummer.
+- `versionCode 2` och `APP_BUILD = 2` höjs samtidigt (testet jämför dem). `versionName` höjs till 1.1 (beslut 2026-12-17). Varje ny uppladdning kräver nästa nummer.
 - Ordning: ladda upp bygge 2 till internt test, skapa och aktivera prenumerationen och baspaketen, lägg till testkonton som **både** interna testare och licenstestare, och installera via testlänken.
 - För licenstestare är provperioden 3 minuter, en månad 5 minuter och ett år 30 minuter, med högst sex förnyelser. Obekräftade köp återbetalas efter några minuter.
 - Prova: godkänt, nekat och långsamt testkort, uppsägning, utgång, flygplansläge, ominstallation följd av Återställ köp, och att appen stängs mitt i köpet. Prova även ett konto som inte är licenstestare.

@@ -142,12 +142,32 @@ describe('Integritetspolicyn för första versionen utan konton (beslut 2026-12-
   test('policyn som visas nämner inte konton, Firebase eller Firestore', () => {
     expect(shown).not.toMatch(/Firebase|Firestore|eur3|skapa ett konto|ditt konto|samtycke/i);
     expect(POLICY.map((s) => s.title)).toEqual(
-      expect.arrayContaining(['Det du sparar finns bara på din telefon', 'Din position', 'Om du tipsar oss', 'Dina rättigheter']),
+      expect.arrayContaining(['Det du sparar finns på din telefon', 'Din position', 'Om du tipsar oss', 'Om du köper Premium', 'Dina rättigheter']),
     );
     expect(shown).toContain('Appen har inga konton.');
     expect(shown).toContain('Jag är i säkerhet:');
     expect(shown).toContain('Sms:et skickas från din egen telefon till de kontakter du själv väljer, och aldrig till oss.');
     expect(shown).toContain('Vatten i kris:');
+  });
+
+  test('köpet av Premium: Google Play, det som sparas, loggarna till Google och ordrarna', () => {
+    const text = POLICY.find((s) => s.title === 'Om du köper Premium')!.body.join(' ');
+    expect(text).toContain('Köpet och betalningen sköts av Google Play enligt Googles villkor. Vi ser aldrig dina kortuppgifter.');
+    expect(text).toContain('produktens id och tiden för den senaste kontrollen');
+    expect(text).toContain('När du påbörjar ett köp sparas bara starttiden');
+    for (const log of ['telefonmodell', 'Android-version', 'appversion', 'språk', 'land', 'nätverkstyp', 'resultatet av anropen']) {
+      expect(text).toContain(log);
+    }
+    expect(text).toContain('bara när du öppnar Nivåer, trycker på Återställ köp, köper Premium eller redan har Premium');
+    expect(text).toContain('Xactcuts AB kan se ordrarna');
+    expect(POLICY.find((s) => s.title === 'Dina rättigheter')!.body.join(' ')).toContain('dina ordrar i Google Play Console');
+  });
+
+  test('"ingen analys" och "bara på telefonen" står aldrig utan förbehåll', () => {
+    expect(shown).not.toMatch(/ingen analys|inget lämnar telefonen|lämnar aldrig telefonen/i);
+    const saved = POLICY.find((s) => s.title === 'Det du sparar finns på din telefon')!.body;
+    expect(saved.find((b) => b.includes('analyserar inte'))).toContain('Googles köpbibliotek');
+    expect(saved.find((b) => b.includes('finns bara på din telefon'))).toContain('om du inte själv delar det');
   });
 
   test('kontoavsnitten finns kvar i ACCOUNT_SECTIONS och visas inte', () => {
@@ -165,8 +185,12 @@ describe('Integritetspolicyn för första versionen utan konton (beslut 2026-12-
     expect(src).toMatch(/KONTROLLERA: Overpass/);
     expect(src).toMatch(/KONTROLLERA: OpenFreeMaps och AWS/);
     expect(src).toMatch(/KONTROLLERA: hur länge Google sparar raderad Firestore-data i säkerhetskopior/);
-    expect(src).toMatch(/KONTROLLERA: jurist/);
-    expect(shown).toContain('[Ange rättslig grund]');
+    expect(src).toMatch(/KONTROLLERA: jurist – rättslig grund för att behandla mejlen/);
+    expect(src).toMatch(/KONTROLLERA: vilka uppgifter om köparen och köpet som syns i Play Console/);
+    expect(src).toMatch(/KONTROLLERA: jurist – rättslig grund och lagringstid för ordrarna/);
+    expect(shown).toContain('Rättslig grund: [Ange rättslig grund].');
+    expect(shown).toContain('[Ange vilka uppgifter som syns där.]');
+    expect(shown).toContain('Rättslig grund för ordrarna: [Ange rättslig grund]. Så länge sparas de: [Ange lagringstid].');
     expect(shown).toContain('[Kontrollera tjänstens villkor och var servrarna finns.]');
     expect(shown).toContain('[Kontrollera tjänsternas villkor och var servrarna finns.]');
   });

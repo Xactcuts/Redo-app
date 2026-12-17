@@ -11,7 +11,7 @@ import { useStyles } from '../ThemeContext';
 type Props = StackScreenProps<RootStackParamList, 'Upgrade'>;
 
 const HOW: Record<(typeof TIERS)[number], string> = {
-  free: 'Ladda ner appen.',
+  free: 'Ingår i appen.',
   premium: 'Abonnemang i appen, per månad eller år.',
   enterprise: 'Avtal med REDO. Du går med via en kod eller ditt företagskonto.',
 };

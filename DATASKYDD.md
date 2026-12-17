@@ -8,7 +8,8 @@ Det som dokumentationen inte säger står som **Anges inte** – inget är gissa
 
 ## Vad REDO använder i dag
 
-- **Används:** Cloud Firestore och Firebase Authentication (e-post och lösenord). Firebase-projektet är inte skapat än (`firebaseConfig.js` har platshållare). **Firestore-regionen är beslutad: `eur3`** (2026-12-05).
+- **Används i första versionen:** Google Play Billing, för köp av Premium (se *Köp av Premium* nedan). Inga konton och ingen Firebase (beslut 2026-12-16).
+- **Används när konton slås på:** Cloud Firestore och Firebase Authentication (e-post och lösenord). Firebase-projektet är inte skapat än (`firebaseConfig.js` har platshållare). **Firestore-regionen är beslutad: `eur3`** (2026-12-05).
 - **Används inte än:** Cloud Messaging och Cloud Functions. De finns inte i koden. De står med i tabellen som underlag inför ett beslut.
 - **Ingen Firebase alls:** allt som bara sparas lokalt på telefonen (`LOCAL_PREFIXES` i `src/data/userData.ts`) – till exempel nödkortet, Min trygga krets och Jag är i säkerhet.
 
@@ -20,6 +21,20 @@ Det som dokumentationen inte säger står som **Anges inte** – inget är gissa
 | **Firebase Authentication** | E-postadress och lösenord. Firebase anger också: telefonnummer (används inte i REDO), user agent och IP-adresser [1]. | **Bara i USA.** "Firebase Authentication processes data exclusively in the United States." [1] | **Nej.** Tjänsten körs bara från datacenter i USA [1]. Överföringen sker under EU-U.S. Data Privacy Framework [1]. | IP-adresser: "a few weeks" [1]. Övriga inloggningsuppgifter: tills användaren raderas. Därefter tas de bort från drift- och backupsystem **inom 180 dagar** [1]. |
 | **Cloud Messaging (FCM)** – används inte | Firebase installation IDs, för att veta vilka enheter som ska få meddelanden [1]. Innehållet i de pushnotiser som skickas. | Global tjänst: kan behandlas i vilket som helst av Googles datacenter [1]. | **Anges inte** – ingen platsval nämns för FCM [1]. | Installation ID: tills appens ägare raderar det via API. Därefter tas det bort **inom 180 dagar** [1]. Meddelanden som inte kan levereras sparas **högst 4 veckor** (det är också standard) [4]. |
 | **Cloud Functions** – används inte | IP-adresser, för att köra funktioner när användaren gör något [1]. Plus den data som funktionen själv hanterar. | Varje funktion körs i den region som anges [5]. Utan val: oftast samma region som datakällan, annars `us-central1` [5]. | **Ja.** Region anges per funktion med `region` och kan ändras [5]. EU-regioner finns, bland annat `europe-west1` (Belgien) och `europe-north1` (Finland, bara 2:a generationen) [5]. Med `eur3` används `europe-west1` [5]. | IP-adresser: "only saves IP addresses temporarily" – ingen tid anges [1]. Loggar: **Anges inte**. |
+
+## Köp av Premium (Google Play Billing)
+
+Tillagt 2026-12-17. Underlaget är koden i `src/billing/` och `docs/PLAN_PREMIUM_BILLING.md`. Det som inte är kontrollerat står som KONTROLLERA.
+
+| | |
+|---|---|
+| **Köp och betalning** | Sköts av Google Play enligt Googles villkor. REDO ser aldrig kortuppgifter och har ingen egen server för köp. RevenueCat och bibliotekets tjänst för köpkontroll (IAPKit) används inte. |
+| **På telefonen** | `premium:device`: produkt-id och tid för senaste lyckade kontroll. `premium:started`: starttiden för ett påbörjat köp, högst 3 dagar. Inget kvitto och ingen köptoken. Följer med vid export och "Rensa data" (`LOCAL_PREFIXES`). |
+| **Till Google** | Googles köpbibliotek (9.1.0) skickar tekniska loggar via `datatransport`: telefonmodell, Android-version, appversion, språk, land, nätverkstyp, mobiloperatör och resultatet av anropen. |
+| **När** | Bara när användaren öppnar Nivåer, trycker på Återställ köp, köper, har påbörjat ett köp (högst 3 dagar) eller redan har Premium (en lyckad kontroll per dygn räcker). Loggarna kan skickas en stund efteråt. Övriga gratisanvändare berörs inte. |
+| **Hos Xactcuts AB** | Ordrarna syns i Google Play Console. KONTROLLERA: vilka uppgifter om köparen och köpet som syns där. |
+| **Rättslig grund och lagringstid för ordrarna** | KONTROLLERA: jurist. Även om en order kan raderas på begäran eller måste sparas (t.ex. för bokföringen). |
+| **Var loggarna lagras, hur länge och Googles roll** | Anges inte – inte kontrollerat än. KONTROLLERA: jurist. |
 
 ## Villkor och överföring till USA
 

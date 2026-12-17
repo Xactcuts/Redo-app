@@ -167,7 +167,7 @@ export default function PremiumPurchase({ onPrivacy }: { onPrivacy: () => void }
 
       <View style={styles.links}>
         {!owned && <TextLink label={restoring ? 'Söker efter köp …' : 'Återställ köp'} onPress={onRestore} disabled={busy} />}
-        <TextLink label="Hantera prenumeration" onPress={openManage} />
+        {source === 'play' && <TextLink label="Hantera prenumeration" onPress={openManage} />}
         {TERMS_URL && <TextLink label="Köpvillkor" onPress={() => Linking.openURL(TERMS_URL!).catch(() => {})} />}
         <TextLink label="Integritetspolicy" onPress={onPrivacy} />
       </View>

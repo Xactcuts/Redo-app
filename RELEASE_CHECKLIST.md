@@ -15,12 +15,13 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 - ~~Firebase-konsolen: skapa projektet i `eur3`, publicera `firestore.rules` och aktivera e-postinloggning (5. Firebase)~~ Väntar till efter första versionen (beslut 2026-12-16).
 - Play Console: Play App Signing, hälsodeklarationen, datasäkerheten, motiveringen av behörigheter, länk till policyn, åldersgräns och målgrupp, butikstext, skärmbilder och ikon (7. Google Play)
 - Prova app-release.aab i intern testning (7. Google Play)
+- Köp av Premium: betalningsprofil, prenumerationen `redo_premium` i Play Console och testköp på telefon (10. Köp av Premium)
 - Varumärket hos PRV och EUIPO (8. Varumärke och iOS)
 - Kontrollera i webbläsaren öppettiderna för Minds tre linjer (Självmordslinjen 90101, Äldrelinjen 020-22 22 33, Föräldralinjen 020-85 20 00) och Giftinformationscentralen 010-456 67 00, och att länken till Jourhavande präst fungerar (6. KONTROLLERA och GRANSKA)
 - Stäm av alla öppettider i stödlinjerna mot linjernas webbplatser strax före release (6. KONTROLLERA och GRANSKA)
 
 **Granskare utanför**
-- Jurist eller dataskyddsombud: integritetspolicyn och `DATASKYDD.md` (3. Integritetspolicy och dataskydd, CLAUDE.md Nästa steg 42)
+- Jurist eller dataskyddsombud: integritetspolicyn och `DATASKYDD.md` (3. Integritetspolicy och dataskydd, CLAUDE.md Nästa steg 42), och köpvillkoren (10. Köp av Premium)
 - Läkare eller sjuksköterska: första hjälpen, HLR och `medicalCare.ts` (6. KONTROLLERA och GRANSKA, Nästa steg 3, 19, 58)
 - Läkare: texterna i modul 51 Fästingar och TBE (händelsen `tick` i `naturalHazards.ts` och påminnelsen `ticks` i `reminders.ts`) före release, på samma sätt som för #45 (6. KONTROLLERA och GRANSKA)
 - Klinisk kompetens: psykisk ohälsa, Hjälp någon annan, Oro för omvärlden, barn och våld i nära relationer (6, Nästa steg 3, 20, 24, 28, 36, 45–47)
@@ -53,18 +54,26 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 - [x] Bygg release (`cd android && gradlew assembleRelease`) och kontrollera i Inställningar att Testa nivåer, Demoposition och "utvecklingsversion" inte syns. **Klart 2026-12-16, provat på telefon.**
 - [x] Larmmodulen (DEMO): ta ställning till om den ska finnas med i den publicerade appen. **Beslut 2026-12-16: nej** – larmet blir ett separat erbjudande till företag. Skärmarna, den dolda vägen, `src/alarm`, Kotlin-modulen och behörigheterna `USE_FULL_SCREEN_INTENT`, `ACCESS_NOTIFICATION_POLICY` och `WAKE_LOCK` är borttagna från `main`, och koden finns på grenen `enterprise-larm`. Nivån Företag visas inte på skärmen Nivåer (`SHOW_ENTERPRISE_TIER = false`).
 - [x] Efter nästa release-bygge: kontrollera i det sammanslagna manifestet (`android/app/build/intermediates/merged_manifests/release/`) att `USE_FULL_SCREEN_INTENT`, `ACCESS_NOTIFICATION_POLICY` och `WAKE_LOCK` inte har kommit tillbaka från något bibliotek. **Klart 2026-12-16:** de tre behörigheterna saknas. Kvar finns `INTERNET`, platsbehörigheterna, `VIBRATE`, `POST_NOTIFICATIONS` och `RECEIVE_BOOT_COMPLETED`, samt `ACCESS_NETWORK_STATE` och `ACCESS_WIFI_STATE` från bibliotek.
+  - [x] Samma kontroll efter att köpbiblioteket lades till. **Klart 2026-12-17** (gren `premium-billing`): den enda nya behörigheten jämfört med `main` är `com.android.vending.BILLING`, och de tre ovan saknas fortfarande. Debug-bygget har dessutom `SYSTEM_ALERT_WINDOW` och `ACCESS_LOCAL_NETWORK` från React Natives utvecklarläge. De finns inte i release. Biblioteket lägger också till Googles köprutor, tjänsterna för de tekniska loggarna (`datatransport`) och två `queries`, men de är inga behörigheter.
 
 ## 2. Version
 
-- [ ] Höj `APP_VERSION` och `APP_BUILD` i `src/appVersion.ts`.
-- [ ] Höj `versionName` och `versionCode` i `android/app/build.gradle` till samma värden. `versionCode` måste öka för varje uppladdning till Google Play. Testet i `__tests__/Feedback.test.tsx` kontrollerar att de två ställena stämmer.
+Nu: **1.1 (2)**, höjd 2026-12-17 för köp av Premium och inte uppladdad än. Nästa uppladdning till Google Play är alltså `versionCode` 2. Först uppladdningen efter den kräver `versionCode` 3. Gör punkterna igen inför varje uppladdning därefter.
+
+- [x] Höj `APP_VERSION` och `APP_BUILD` i `src/appVersion.ts`.
+- [x] Höj `versionName` och `versionCode` i `android/app/build.gradle` till samma värden. `versionCode` måste öka för varje uppladdning till Google Play. Testet i `__tests__/Feedback.test.tsx` kontrollerar att de två ställena stämmer.
 
 ## 3. Integritetspolicy och dataskydd
 
 - [x] **Skriv om policyn för första versionen utan konton** (beslut 2026-12-16). Klart 2026-12-16, läst av ägaren i appen, `PRIVACY_VERSION` höjd till `2026-12-16`. Kontoavsnitten ligger ordagrant i `ACCOUNT_SECTIONS` (visas inte) och ska tillbaka när Firebase kopplas in.
 - [ ] Rättslig grund för mejlen i Tipsa oss: fyll i `[Ange rättslig grund]` – `// KONTROLLERA: jurist` i `src/data/privacyPolicy.ts`.
+- [x] Avsnittet "Om du köper Premium", med förbehåll i "Det du sparar finns på din telefon" och "Dina rättigheter". Skrivet 2026-12-17, `PRIVACY_VERSION` höjd till `2026-12-17`.
+  - [ ] Ägaren läser den nya texten i appen.
+  - [ ] `[Ange vilka uppgifter som syns där.]`: öppna en testorder i Play Console och skriv vilka uppgifter om köparen och köpet som syns.
+  - [ ] `[Ange rättslig grund]` och `[Ange lagringstid]` för ordrarna – `// KONTROLLERA: jurist`. Fråga också om en order kan raderas på begäran eller måste sparas.
+  - [ ] Uppdatera policyns webbsida med samma text.
 
-- [ ] Fyll i alla `[hakparenteser]` i `src/data/privacyPolicy.ts` (delvis klart 2026-12-11, tre står kvar med `// KONTROLLERA`):
+- [ ] Fyll i alla `[hakparenteser]` i `src/data/privacyPolicy.ts` (delvis klart 2026-12-11, de som står kvar är märkta `// KONTROLLERA`):
   - [x] `CONTROLLER`: Xactcuts AB, org.nr, kontakt@getredo.app och postadress. Ifyllt 2026-12-11.
   - [x] Konton som inte har använts på 24 månader: påminnelse först, ingen automatisk radering. Ifyllt 2026-12-11.
   - [ ] Säkerhetskopior `[ange tid, t.ex. 30 dagar]` – `// KONTROLLERA` i Google Cloud-villkoren hur länge raderad Firestore-data finns kvar (Nästa steg 42).
@@ -72,7 +81,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
   - [x] Överföring till USA: inloggningen via Firebase Authentication behandlas i USA med stöd av EU–U.S. Data Privacy Framework och EU-kommissionens standardavtalsklausuler. Ifyllt 2026-12-11.
   - [ ] `[Kontrollera …]` om villkor och var servrarna finns – `// KONTROLLERA` för Overpass (hjärtstartarkartan) och för OpenFreeMap och Mapzen Terrain Tiles på AWS (Fjällkartan).
   - [ ] Kontrollera med `grep -n "\[" src/data/privacyPolicy.ts` att inga hakparenteser finns kvar i texterna.
-- [ ] Höj `PRIVACY_VERSION` när policyn är helt ifylld, så att användarna samtycker till den slutliga texten. Höjd till `2026-12-11c` för det som fylldes i 2026-12-11 och till `2026-12-13` för drönarrapportens karta och kartbild – höj igen när de tre `// KONTROLLERA` är klara.
+- [ ] Höj `PRIVACY_VERSION` när policyn är helt ifylld, så att användarna samtycker till den slutliga texten. Höjd till `2026-12-11c` för det som fylldes i 2026-12-11 och till `2026-12-13` för drönarrapportens karta och kartbild – höj igen när alla `// KONTROLLERA` i filen är klara. Nu `2026-12-17`.
 - [ ] Låt en jurist eller ett dataskyddsombud granska policyn.
 - [ ] Gör en konsekvensbedömning (DPIA), eftersom appen hanterar hälsodata. Utgå från `DATASKYDD.md`.
 - [ ] Gå igenom `DATASKYDD.md` igen (Nästa steg 42).
@@ -96,6 +105,7 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 
 | Fil | Märkningar | Granskas av / kontrolleras |
 |---|---|---|
+| `src/billing/premium.ts` | KONTROLLERA | Jurist – köpvillkoren behöver en webbsida (`TERMS_URL`, avsnitt 10). |
 | `src/data/firstAid.ts` | GRANSKA | Läkare eller sjuksköterska – de elva guiderna i Kroppen (Nästa steg 19). Även HLR i `cpr.ts`. |
 | `src/data/helpSomeone.ts` | GRANSKA ×2 | Klinisk kompetens (suicidprevention) och Röda Korset (psykologisk första hjälp) (20, 46). |
 | `src/data/conditions.ts` | GRANSKA ×4 | Klinisk kompetens – Utmattning, Sorg och förlust, Efter en svår händelse (36, 47). |
@@ -145,7 +155,8 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
   - [x] Nyckelfilen säkerhetskopieras på ett säkert ställe **utanför datorn** (USB-minne, 2026-12-11). **Tappas den kan appen inte uppdateras.**
   - [ ] Använd Play App Signing (Google håller appens signeringsnyckel, du laddar upp med en uppladdningsnyckel).
 - [ ] **Hälsodeklarationen** (Appinnehåll → Hälsoappar): REDO har psykisk hälsa, humörlogg, substanslogg och första hjälpen. Ange att appen inte ställer diagnos och inte ersätter vård.
-- [ ] **Datasäkerhet** (Appinnehåll → Datasäkerhet): i första versionen bara lokal data på telefonen (inga konton och ingen Firestore, beslut 2026-12-16), ungefärlig position till Overpass (hjärtstartare), kartområde till OpenFreeMap och AWS, och e-post när någon tipsar oss. Ingen analys, reklam eller spårning.
+- [ ] **Datasäkerhet** (Appinnehåll → Datasäkerhet): i första versionen bara lokal data på telefonen (inga konton och ingen Firestore, beslut 2026-12-16), ungefärlig position till Overpass (hjärtstartare), kartområde till OpenFreeMap och AWS, och e-post när någon tipsar oss. Ingen reklam eller spårning, och ingen egen analys.
+  - [ ] **Köp av Premium:** Googles köpbibliotek skickar tekniska loggar till Google. Förslag: Diagnostik samlas in och delas, syfte Analys, krypterad. Betalningsuppgifter: nej. Köphistorik: fråga Play-supporten (`docs/PLAN_PREMIUM_BILLING.md`, avsnitt 5).
   - [ ] **Öppen fråga för ägaren:** Kartorna (Fjällkartan, Vatten i kris, drönarrapportens flygväg) hämtar kartrutor från OpenFreeMap för området som visas. Avgör om det ska deklareras som ungefärlig plats som delas med tredje part.
 - [ ] **Behörigheter:** motivera position, vibration och notiser. Fullskärmslarm (`USE_FULL_SCREEN_INTENT`) behövs inte – larmdemon följer inte med (beslut 2026-12-16).
   - `POST_NOTIFICATIONS` används nu också för säsongspåminnelserna (frågas först när en påminnelse slås på).
@@ -165,3 +176,15 @@ Alla punkter nedan som inte är avbockade, sorterade efter vem som gör dem. Det
 
 - [ ] `npx tsc --noEmit`, `npx eslint .` och `npm test` går igenom.
 - [ ] Klicka igenom appen i releasebygget på en riktig telefon, i både ljust och mörkt tema.
+
+## 10. Köp av Premium (Google Play Billing)
+
+Detaljerna står i `docs/PLAN_PREMIUM_BILLING.md`, avsnitt 7 och 8. Gör punkterna i den här ordningen.
+
+- [ ] Betalningsprofil kopplad till utvecklarkontot, och uppgifter om bank, skatt och moms.
+- [ ] Ladda upp version 1.1 (2) till intern testning.
+- [ ] Skapa prenumerationen `redo_premium` med baspaketen `monthly` (29 kr) och `yearly` (249 kr), och sist provperioden på 7 dagar för nya kunder. **Id:n går aldrig att ändra eller återanvända.**
+- [ ] Lägg till testkonton som **både** interna testare och licenstestare.
+- [ ] Prova på telefon: köp med godkänt, nekat och långsamt testkort, uppsägning, utgång, flygplansläge, ominstallation följd av Återställ köp, och att appen stängs mitt i köpet.
+- [ ] Kontrollera att Hantera prenumeration syns i Nivåer och Inställningar efter köpet, men inte före.
+- [ ] Jurist: köpvillkor, ångerrätt och köp gjorda av barn. Lägg villkoren på en webbsida och fyll i `TERMS_URL`.

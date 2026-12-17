@@ -118,7 +118,7 @@ describe('Larmet följer inte med gratisversionen (beslut 2026-12-16, grenen ent
       </StaticEntitlement>,
     );
     const t = texts(r);
-    expect(t).toEqual(expect.arrayContaining(['Gratis', 'Premium']));
+    expect(t).toEqual(expect.arrayContaining(['Gratis', 'Ingår i appen.', 'Premium']));
     expect(t).not.toContain('Företag');
     expect(t).not.toContain(TIER_PERKS.enterprise);
     expect(t.some((x) => x.startsWith('REDO finns i två nivåer.'))).toBe(true);

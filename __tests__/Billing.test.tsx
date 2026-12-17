@@ -8,14 +8,20 @@ import { Alert, Linking, Platform, Text } from 'react-native';
 import ReactTestRenderer from 'react-test-renderer';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as iap from 'react-native-iap';
-import { EntitlementProvider } from '../src/access/EntitlementContext';
+import { DEV_TIER_KEY, EntitlementProvider } from '../src/access/EntitlementContext';
 import { MANAGE_URL, plansFrom, PREMIUM_KEY, PREMIUM_PRODUCT_ID, STARTED_KEY } from '../src/billing/premium';
 import { CANCEL_WAIT_MS } from '../src/billing/store';
 import { PENDING_TEXT } from '../src/billing/useRestorePurchase';
 import PremiumPurchase from '../src/components/PremiumPurchase';
 import { UpgradePrompt } from '../src/components/RequireTier';
+import SettingsScreen from '../src/screens/SettingsScreen';
 
-jest.mock('../src/access/override', () => ({ canOverrideTier: () => false }));
+let mockOverride = false;
+jest.mock('../src/access/override', () => ({ canOverrideTier: () => mockOverride }));
+jest.mock('../src/auth/AuthContext', () => {
+  const auth = { user: null, initializing: false, refreshUser: jest.fn() };
+  return { useAuth: () => auth };
+});
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
   useNavigation: () => ({ navigate: jest.fn(), goBack: jest.fn(), canGoBack: () => true }),
@@ -80,6 +86,7 @@ const press = (label: string) =>
 
 beforeEach(async () => {
   jest.useFakeTimers({ now: NOW });
+  mockOverride = false;
   setOS('android');
   await AsyncStorage.clear();
   init.mockReset().mockResolvedValue(true);
@@ -275,9 +282,41 @@ describe('Återställ köp och Hantera prenumeration', () => {
 
   test('Hantera prenumeration öppnar prenumerationen i Google Play', async () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    read.mockResolvedValue([bought()]);
     await show();
     await press('Hantera prenumeration');
     expect(open).toHaveBeenCalledWith(MANAGE_URL);
     expect(MANAGE_URL).toContain('package=app.getredo');
+  });
+
+  test('Hantera prenumeration visas i Nivåer bara när nivån kommer från ett köp', async () => {
+    forSale(base('monthly', '29,00 kr'));
+    await show();
+    expect(texts()).toContain('Återställ köp');
+    expect(texts()).not.toContain('Hantera prenumeration');
+
+    // Vald testnivå i utvecklarbygget är inget köp.
+    mockOverride = true;
+    await AsyncStorage.setItem(DEV_TIER_KEY, 'premium');
+    await ReactTestRenderer.act(async () => r.unmount());
+    await show();
+    expect(texts()).not.toContain('Hantera prenumeration');
+  });
+
+  test('Hantera prenumeration visas i Inställningar bara när nivån kommer från ett köp', async () => {
+    const settings = <SettingsScreen navigation={{ navigate: jest.fn() } as any} route={{ key: 's', name: 'Settings' } as any} />;
+    await show(settings);
+    expect(texts()).toContain('Din nivå: Gratis');
+    expect(texts()).not.toContain('Hantera prenumeration');
+
+    await AsyncStorage.setItem(PREMIUM_KEY, JSON.stringify({ productId: PREMIUM_PRODUCT_ID, checkedAt: NOW }));
+    await ReactTestRenderer.act(async () => r.unmount());
+    await show(settings);
+    expect(texts()).toContain('Din nivå: Premium');
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    await press('Hantera prenumeration');
+    expect(open).toHaveBeenCalledWith(MANAGE_URL);
+    // Inställningar kontaktar aldrig Google Play.
+    expect(init).not.toHaveBeenCalled();
   });
 });

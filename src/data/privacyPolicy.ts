@@ -11,7 +11,9 @@
 //   eur3, USA-överföringen, säkerhetskopior och 24 månader är flyttade till ACCOUNT_SECTIONS nedan. Nytt: "Det du
 //   sparar finns bara på din telefon" (med ansvaret för en nedladdad fil), Jag är i säkerhet och Vatten i kris
 //   under Din position, och en platshållare för den rättsliga grunden för mejlen i Tipsa oss.
-export const PRIVACY_VERSION = '2026-12-16';
+// 2026-12-17: köp av Premium via Google Play. Nytt avsnitt "Om du köper Premium" (Googles tekniska loggar och
+//   ordrarna i Play Console), och förbehåll i "Det du sparar finns på din telefon" och "Dina rättigheter".
+export const PRIVACY_VERSION = '2026-12-17';
 
 export const CONTROLLER = {
   name: 'Xactcuts AB',
@@ -30,13 +32,13 @@ export const POLICY: PolicySection[] = [
     ],
   },
   {
-    title: 'Det du sparar finns bara på din telefon',
+    title: 'Det du sparar finns på din telefon',
     body: [
-      'Appen har inga konton. Det du sparar – till exempel planer, loggar, nödkortet och checklistor – finns bara på din telefon. Vi kan inte se det, och det skickas aldrig till oss.',
+      'Appen har inga konton. Det du sparar – till exempel planer, loggar, nödkortet och checklistor – finns bara på din telefon, om du inte själv delar det. Vi kan inte se det, och appen skickar det aldrig till oss. Vad som gäller för köp står under "Om du köper Premium".',
       'En del av det kan vara hälsouppgifter, som enligt dataskyddsförordningen (GDPR) är känsliga personuppgifter.',
       'Under Inställningar → Dina data kan du ladda ner allt som en fil eller radera det. Det raderas också när du avinstallerar appen.',
       'På Android är appen inställd så att det du sparar inte följer med i telefonens säkerhetskopia till molnet.',
-      'Appen har ingen reklam, ingen analys och ingen spårning.',
+      'Appen har ingen reklam och ingen spårning, och vi analyserar inte hur du använder den. Ett undantag är Googles köpbibliotek, som skickar tekniska loggar till Google när det används. Läs mer under "Om du köper Premium".',
       'Laddar du ner dina data bestämmer du själv var filen sparas, och då ansvarar du för den.',
     ],
   },
@@ -64,16 +66,30 @@ export const POLICY: PolicySection[] = [
     ],
   },
   {
+    title: 'Om du köper Premium',
+    body: [
+      'Köpet och betalningen sköts av Google Play enligt Googles villkor. Vi ser aldrig dina kortuppgifter.',
+      'Om köpet sparar appen bara produktens id och tiden för den senaste kontrollen, och det finns bara på din telefon. När du påbörjar ett köp sparas bara starttiden, tills köpet är klart eller avbrutet, i högst 3 dagar.',
+      'För köp använder appen Googles köpbibliotek. Det skickar tekniska loggar till Google: telefonmodell, Android-version, appversion, språk, land, nätverkstyp, mobiloperatör och resultatet av anropen till Google Play.',
+      'Biblioteket används bara när du öppnar Nivåer, trycker på Återställ köp, köper Premium eller redan har Premium. Har du påbörjat ett köp kontrollerar appen det när du öppnar appen, i högst 3 dagar. Har du Premium räcker det med en kontroll per dygn när du öppnar appen. Loggarna kan skickas en stund efteråt.',
+      // KONTROLLERA: vilka uppgifter om köparen och köpet som syns i Play Console (gissa inte), ta sedan bort hakparentesen.
+      'Xactcuts AB kan se ordrarna för Premium i Google Play Console. [Ange vilka uppgifter som syns där.]',
+      // KONTROLLERA: jurist – rättslig grund och lagringstid för ordrarna (gissa inte), ta sedan bort hakparenteserna.
+      'Rättslig grund för ordrarna: [Ange rättslig grund]. Så länge sparas de: [Ange lagringstid].',
+    ],
+  },
+  {
     title: 'Dina rättigheter',
     body: [
-      `Du har rätt att få veta vilka uppgifter vi har om dig, och att få dem rättade eller raderade. I den här versionen gäller det bara mejl du har skickat till oss – kontakta oss på ${CONTROLLER.email}.`,
+      // KONTROLLERA: jurist – om en order kan raderas på begäran eller måste sparas (t.ex. för bokföringen).
+      `Du har rätt att få veta vilka uppgifter vi har om dig, och att få dem rättade eller raderade. I den här versionen gäller det mejl du har skickat till oss och, om du har köpt Premium, dina ordrar i Google Play Console. Kontakta oss på ${CONTROLLER.email}. För uppgifter som Google har om ditt köp vänder du dig till Google.`,
       'Det som finns sparat på telefonen bestämmer du själv över under Inställningar.',
       'Om du är missnöjd med hur vi behandlar dina uppgifter kan du klaga till Integritetsskyddsmyndigheten (IMY), imy.se.',
     ],
   },
   {
     title: 'Barn och unga',
-    body: ['Allt i appen fungerar utan konto, även för dig som är under 13 år.'],
+    body: ['Allt i appen fungerar utan konto hos REDO, även för dig som är under 13 år.'],
   },
   {
     title: 'Appen ersätter inte vård',
@@ -86,8 +102,8 @@ export const POLICY: PolicySection[] = [
 /**
  * Avsnitten om konton (policyn till och med version 2026-12-13), ordagrant.
  * Visas INTE i appen: första versionen har inga konton (beslut 2026-12-16, `ACCOUNTS_ENABLED = false`).
- * När konton och Firebase kopplas in: lägg tillbaka avsnitten i POLICY (efter "Om du tipsar oss"), anpassa
- * "Det du sparar finns bara på din telefon", "Dina rättigheter" och "Barn och unga" (originaltexterna står
+ * När konton och Firebase kopplas in: lägg tillbaka avsnitten i POLICY (efter "Om du köper Premium"), anpassa
+ * "Det du sparar finns på din telefon", "Dina rättigheter" och "Barn och unga" (originaltexterna står
  * sist här), kontrollera allt mot DATASKYDD.md och höj PRIVACY_VERSION.
  * Säkerhetsplanerna och substansloggen sparas bara lokalt även med konton (beslut 2026-12-16) –
  * ta bort dem ur listan "Det du själv för in" när avsnitten återinförs.

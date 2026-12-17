@@ -31,8 +31,8 @@
 
 | Nivå | För vem | Hur man får den |
 |---|---|---|
-| **Gratis** | Den moderna människan | Ladda ner appen |
-| **Premium** | Den som vill ta hand om sig mer, äventyraren, och företagaren och chefen | Abonnemang i appen, [PRIS] kr/mån eller [PRIS] kr/år |
+| **Gratis** | Den moderna människan | Ingår i appen |
+| **Premium** | Den som vill ta hand om sig mer, äventyraren, och företagaren och chefen | Abonnemang i appen via Google Play, 29 kr/mån eller 249 kr/år (beslut 2026-12-17) |
 | **Enterprise** | Större organisationer som vill skräddarsy appen | Avtal med REDO. Användaren går med via kod eller företagskonto |
 
 Rangordning: `free < premium < enterprise`. En högre nivå innehåller allt som finns i de lägre.
@@ -128,19 +128,21 @@ Regler som gäller alla nivåer:
 
 ## Fas 2 – Riktiga köp (Premium)
 
-- Använd **RevenueCat** (`react-native-purchases`). Det fungerar för både App Store och Google Play och hanterar kvitton, förnyelse och återställning.
-  - Rättigheten (entitlement) heter `premium`.
-  - Produkterna heter `redo_premium_monthly` och `redo_premium_yearly`.
-- Köp ska fungera **utan konto**, med RevenueCats anonyma id. När användaren loggar in kopplas köpet till Firebase-uid med `Purchases.logIn(uid)`.
-- `EntitlementContext` läser `customerInfo.entitlements.active` och lyssnar på uppdateringar.
-- Skärmen `Upgrade` blir en riktig betalvägg och ska innehålla:
-  - nivåerna, med priser från butiken (aldrig hårdkodade)
-  - "Återställ köp"
-  - text om förnyelse och hur man avslutar
-  - länkar till villkor och integritetspolicy, som butikerna kräver
-- Ta ställning till Apples familjedelning för Premium (den var tänkt för Plus, som togs bort 2026-12-11).
-- `privacyPolicy.ts`: lägg till RevenueCat som personuppgiftsbiträde.
-- `CLAUDE.md`: beskriv hur man testar med sandbox-konton.
+> **Beslut 2026-12-17: Google Play Billing direkt, i stället för RevenueCat.** RevenueCat skickar köpdata till en tredje parts server. Hela planen med besluten A–G står i `docs/PLAN_PREMIUM_BILLING.md`.
+
+- **Bibliotek:** `react-native-iap` med Play Billing 9. Ingen egen server.
+- **Produkten** heter `redo_premium` och har baspaketen `monthly` (29 kr/mån) och `yearly` (249 kr/år). Provperioden på 7 dagar är ett erbjudande för nya kunder.
+- Köp fungerar **utan konto** hos REDO. Köpet hör till användarens Google-konto och hämtas på en ny telefon med "Återställ köp".
+- `EntitlementContext` läser köpet från Google Play. Utan nät gäller Premium i högst 30 dagar efter senaste lyckade kontroll.
+- **Google Play kontaktas bara** när användaren öppnar Nivåer, trycker på Återställ köp, köper, har påbörjat ett köp eller redan har Premium.
+- Skärmen `Upgrade` är betalväggen och innehåller:
+  - nivåerna, med priser från Google Play (aldrig hårdkodade)
+  - "Återställ köp", och "Hantera prenumeration" för den som har köpt
+  - text om förnyelse och hur man säger upp
+  - länk till integritetspolicyn, och till köpvillkoren när de har en webbsida (`TERMS_URL`)
+- `privacyPolicy.ts`: avsnittet "Om du köper Premium" (2026-12-17).
+
+**Byggt 2026-12-17 (gren `premium-billing`).** Kvar: produkten i Play Console, intern testning på telefon (avsnitt 7 i planen), köpvillkor (jurist) och iOS. För iOS: välj lösning och ta ställning till Apples familjedelning för Premium.
 
 ---
 
